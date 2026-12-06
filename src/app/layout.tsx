@@ -5,10 +5,11 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "next-themes";
 import AdSenseScript from "@/components/AdSenseScript";
 import ConsentBanner from "@/components/ConsentBanner";
-import GoogleAnalytics from "@/components/GoogleAnalytics";
+import Script from "next/script";
 import Link from "next/link";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
+const ADSENSE_PUB_ID = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "";
 
 export const metadata: Metadata = {
   title: {
@@ -72,8 +73,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" translate="no" suppressHydrationWarning>
       <head>
+        {GTM_ID && (
+          <>
+            <Script
+              async
+              src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="gtm-init" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+              `}
+            </Script>
+          </>
+        )}
         <AdSenseScript />
-        <meta name="google-adsense-account" content="ca-pub-8677289489236814" />
+        {ADSENSE_PUB_ID && <meta name="google-adsense-account" content={ADSENSE_PUB_ID} />}
         <meta name="google-site-verification" content="7WcVhuBNo1oiwSX9jEsUn2sPCsyHNN6t3uCzElkt8Dg" />
         <meta name="impact-site-verification" content="c870a1b4-1728-43ac-8b3c-fac36d8c9a0a" />
         <link
@@ -128,7 +145,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <TooltipProvider>{children}</TooltipProvider>
           <Toaster />
           <ConsentBanner />
-          {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
         </ThemeProvider>
       </body>
     </html>

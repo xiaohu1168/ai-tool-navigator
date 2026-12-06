@@ -1,16 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ADSENSE_PUB_ID, isAdSenseEnabled } from "@/lib/adsense";
-
-function getConsent() {
-  try { return localStorage.getItem("consent_ads"); } catch { return null; }
-}
+import { ADSENSE_PUB_ID, ADSENSE_AD_SLOT, isAdSenseEnabled } from "@/lib/adsense";
 
 interface AdSlotProps {
   className?: string;
   adFormat?: string;
   adLayoutKey?: string;
+  adSlot?: string;
   showLabel?: boolean;
 }
 
@@ -18,6 +15,7 @@ function AdSlot({
   className = "",
   adFormat = "responsive",
   adLayoutKey,
+  adSlot,
   showLabel = true,
 }: AdSlotProps) {
   const adRef = useRef<HTMLDivElement>(null);
@@ -38,29 +36,27 @@ function AdSlot({
     }
   }, [consent]);
 
+  const slot = adSlot || ADSENSE_AD_SLOT;
   const dataAttrs: Record<string, string> = {
     "data-ad-client": ADSENSE_PUB_ID,
-    "data-ad-slot": "placeholder",
     "data-full-width-responsive": "true",
   };
+
+  if (slot) dataAttrs["data-ad-slot"] = slot;
 
   if (adFormat) dataAttrs["data-ad-format"] = adFormat;
   if (adLayoutKey) dataAttrs["data-ad-layout-key"] = adLayoutKey;
 
   const isEnabled = isAdSenseEnabled();
 
+  if (!isEnabled) return <div className={`my-6 ${className}`} style={{ minHeight: 200 }} aria-hidden />;
+
   return (
     <div className={`flex flex-col items-center ${className}`}>
-      {!isEnabled && (
-        <div className="w-full max-w-2xl bg-muted/50 border-2 border-dashed border-border rounded-lg p-8 text-center my-6">
-          <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Advertisement</div>
-          <div className="text-xs text-muted-foreground/40">Google AdSense — Replace pub-ID in .env.local</div>
-        </div>
-      )}
       <ins
         ref={adRef as unknown as React.RefObject<HTMLModElement>}
         className="adsbygoogle"
-        style={{ display: isEnabled ? "block" : "none" }}
+        style={{ display: "block" }}
         {...dataAttrs}
       />
     </div>

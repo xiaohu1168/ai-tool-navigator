@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
-import { X, Globe, Mail } from "lucide-react";
+import { X, Globe } from "lucide-react";
 
 interface FooterLink {
   label: string;
@@ -67,67 +67,6 @@ export default function Footer() {
   return (
     <footer className="border-t border-border bg-muted/30 mt-auto">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-        {/* Newsletter Section */}
-        <div className="py-10 md:py-14">
-          <div className="bg-primary/5 border border-primary/10 rounded-2xl p-6 md:p-8 text-center">
-            <Mail className="w-8 h-8 text-primary mx-auto mb-3" />
-            <h3 className="text-lg font-semibold text-foreground mb-2">
-              Stay Updated
-            </h3>
-            <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto">
-              Get weekly updates on the latest AI tools and industry insights delivered to your inbox.
-            </p>
-            <form
-              onSubmit={async (e) => {
-                e.preventDefault();
-                const form = e.currentTarget;
-                const emailInput = form.querySelector("input[type='email']") as HTMLInputElement;
-                const btn = form.querySelector("button");
-                if (!emailInput || !btn) return;
-
-                btn.disabled = true;
-                btn.textContent = "Sending...";
-
-                try {
-                  const res = await fetch("/api/newsletter", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ email: emailInput.value }),
-                  });
-
-                  if (res.ok) {
-                    btn.textContent = "✓ Subscribed!";
-                    emailInput.value = "";
-                  } else {
-                    btn.textContent = "Already subscribed!";
-                  }
-                } catch {
-                  btn.textContent = "Error, try again";
-                }
-
-                setTimeout(() => {
-                  btn.textContent = "Subscribe";
-                  btn.disabled = false;
-                }, 3000);
-              }}
-              className="flex max-w-sm mx-auto gap-2"
-            >
-              <input
-                type="email"
-                placeholder="your@email.com"
-                required
-                className="flex-1 px-4 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
-              >
-                Subscribe
-              </button>
-            </form>
-          </div>
-        </div>
-
         {/* Link Sections */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-12 md:py-16">
           {sections.map((section) => (

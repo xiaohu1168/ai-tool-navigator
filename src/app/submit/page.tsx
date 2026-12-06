@@ -2,7 +2,6 @@
 import { useState } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import AdInContent from "@/components/AdBanner";
 
 export default function SubmitPage() {
   const [form, setForm] = useState({ name: "", url: "", description: "", category_id: "coding", price: "", tags: "" });
@@ -44,7 +43,6 @@ export default function SubmitPage() {
           <div><label className="block text-sm font-medium mb-1">Tags (comma-separated)</label><input name="tags" value={form.tags} onChange={handleChange} className="w-full px-3 py-2 border border-border rounded-lg text-sm" placeholder="coding, ai, editor" /></div>
           <button type="submit" disabled={loading} className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-50 btn-solid">{loading ? "Submitting..." : "Submit Tool"}</button>
         </form>
-        <AdInContent />
       </main>
       <Footer />
     </div>

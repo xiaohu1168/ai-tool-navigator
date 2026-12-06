@@ -3,7 +3,6 @@ import { searchTools } from "@/lib/tools";
 import ToolCard from "@/components/ToolCard";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import AdInContent from "@/components/AdBanner";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -40,7 +39,6 @@ async function SearchResults({ query }: { query: string }) {
           <ToolCard key={tool.id} tool={tool} />
         ))}
       </div>
-      <AdInContent />
     </div>
   );
 }

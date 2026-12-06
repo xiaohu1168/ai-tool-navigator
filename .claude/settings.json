@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p ~/.claude/skills/agnes-ai-generation)",
+      "Bash(cp \"C:/Users/wangxiaoping/Desktop/agnes-ai-generation-skill-master/agnes-ai-generation-skill-master/SKILL.md\" ~/.claude/skills/agnes-ai-generation/)",
+      "Bash(cp \"C:/Users/wangxiaoping/Desktop/agnes-ai-generation-skill-master/agnes-ai-generation-skill-master/README.md\" ~/.claude/skills/agnes-ai-generation/)",
+      "Bash(cp \"C:/Users/wangxiaoping/Desktop/agnes-ai-generation-skill-master/agnes-ai-generation-skill-master/scripts/agnes_api.py\" ~/.claude/skills/agnes-ai-generation/)",
+      "Bash(cp \"C:/Users/wangxiaoping/Desktop/agnes-ai-generation-skill-master/agnes-ai-generation-skill-master/references/api.md\" ~/.claude/skills/agnes-ai-generation/)",
+      "Bash(ls -la \"C:/Users/wangxiaoping/Desktop/新建文件夹/\" 2>&1)",
+      "Read(//c/Users/wangxiaoping/Desktop/新建文件夹/**)"
+    ]
+  }
+}
