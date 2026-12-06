@@ -13,7 +13,7 @@ const DRY_RUN = !process.argv.includes('--run');
 
 async function main() {
   const posts = await prisma.blogPost.findMany({
-    select: { id: true, slug: true, title: true, views: true, createdAt: true },
+    select: { id: true, slug: true, title: true, views: true, created_at: true },
   });
 
   // Group by title (case-insensitive)
@@ -28,15 +28,15 @@ async function main() {
   const toDelete = [];
 
   for (const [title, group] of dupes) {
-    // Sort by createdAt desc — delete all but the oldest
-    group.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    // Sort by created_at desc — delete all but the oldest
+    group.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     for (const p of group.slice(1)) {
       toDelete.push({ id: p.id, slug: p.slug, title });
     }
     console.log(`\n[${title}]`);
-    console.log(`  keep: ${group[0].slug}  (created ${group[0].createdAt.toISOString()})`);
+    console.log(`  keep: ${group[0].slug}  (created ${group[0].created_at.toISOString()})`);
     for (const p of group.slice(1)) {
-      console.log(`  drop: ${p.slug}  (created ${p.createdAt.toISOString()})`);
+      console.log(`  drop: ${p.slug}  (created ${p.created_at.toISOString()})`);
     }
   }
 
