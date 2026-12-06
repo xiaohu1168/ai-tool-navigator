@@ -18,8 +18,20 @@ const newData = JSON.parse(fs.readFileSync(newDataPath, 'utf-8').replace(/^﻿/,
 const newData2Path = path.join(__dirname, '..', 'data', 'new_blog_posts_batch2.json');
 const newData2 = JSON.parse(fs.readFileSync(newData2Path, 'utf-8'));
 
+// ── Load new blog posts batch 3 (10 posts with full content) ──
+const newData3Path = path.join(__dirname, '..', 'data', 'new_blog_posts_batch3.json');
+const newData3 = JSON.parse(fs.readFileSync(newData3Path, 'utf-8'));
+
+// ── Load new blog posts batch 4 (10 posts with full content) ──
+const newData4Path = path.join(__dirname, '..', 'data', 'new_blog_posts_batch4.json');
+const newData4 = JSON.parse(fs.readFileSync(newData4Path, 'utf-8'));
+
+// ── Load new blog posts batch 5 (10 posts with full content) ──
+const newData5Path = path.join(__dirname, '..', 'data', 'new_blog_posts_batch5.json');
+const newData5 = JSON.parse(fs.readFileSync(newData5Path, 'utf-8'));
+
 // Merge all posts
-const allPosts = [...legacyPosts, ...newData.blog_posts, ...newData2];
+const allPosts = [...legacyPosts, ...newData.blog_posts, ...newData2, ...newData3, ...newData4, ...newData5];
 
 // ── Prisma sync ──
 async function syncBlogPosts(prisma) {
