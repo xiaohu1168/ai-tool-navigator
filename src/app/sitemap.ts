@@ -68,5 +68,50 @@ export default async function sitemap() {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...blogPages, ...bestOfPages, ...categoryPages, ...toolPages];
+  // Chinese site pages
+  const zhStaticPages = [
+    { url: baseUrl + '/zh', lastModified: new Date(), changeFrequency: 'daily' as const, priority: 0.9 },
+    { url: baseUrl + '/zh/search', lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.4 },
+    { url: baseUrl + '/zh/blog', lastModified: new Date(), changeFrequency: 'daily' as const, priority: 0.8 },
+    { url: baseUrl + '/zh/about', lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.3 },
+    { url: baseUrl + '/zh/contact', lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.3 },
+    { url: baseUrl + '/zh/faq', lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.5 },
+    { url: baseUrl + '/zh/privacy', lastModified: new Date(), changeFrequency: 'yearly' as const, priority: 0.2 },
+    { url: baseUrl + '/zh/terms', lastModified: new Date(), changeFrequency: 'yearly' as const, priority: 0.2 },
+    { url: baseUrl + '/zh/editorial', lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.3 },
+    { url: baseUrl + '/zh/submit', lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.3 },
+  ];
+
+  const zhBlogPages = blogPosts.map((post: any) => ({
+    url: baseUrl + '/zh/blog/' + post.slug,
+    lastModified: new Date(post.updated_at || post.created_at),
+    changeFrequency: 'weekly' as const,
+    priority: 0.6,
+  }));
+
+  const zhToolPages = tools.map((tool: any) => ({
+    url: baseUrl + '/zh/tools/' + tool.slug,
+    lastModified: new Date(tool.updated || '2026-06-08'),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
+
+  const zhCategoryPages = categories.map((cat: any) => ({
+    url: baseUrl + '/zh/category/' + cat.id,
+    lastModified: new Date('2026-06-08'),
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }));
+
+  const zhBestPages = categories.map((cat: any) => ({
+    url: baseUrl + '/zh/best/' + cat.id,
+    lastModified: new Date('2026-06-08'),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
+
+  return [
+    ...staticPages, ...blogPages, ...bestOfPages, ...categoryPages, ...toolPages,
+    ...zhStaticPages, ...zhBlogPages, ...zhToolPages, ...zhCategoryPages, ...zhBestPages,
+  ];
 }

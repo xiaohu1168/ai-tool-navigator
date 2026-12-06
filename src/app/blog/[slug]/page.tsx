@@ -3,6 +3,9 @@ import { Eye, ArrowLeft } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AdBanner from "@/components/AdBanner";
+import { getBlogPostBySlug, incrementBlogPostViews } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
 
 interface BlogPost {
   slug: string;
@@ -15,35 +18,25 @@ interface BlogPost {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  try {
-    const res = await fetch(
-      process.env.NEXT_PUBLIC_SITE_URL
-        ? `${process.env.NEXT_PUBLIC_SITE_URL}/api/blog?slug=${encodeURIComponent(slug)}`
-        : `http://localhost:3000/api/blog?slug=${encodeURIComponent(slug)}`,
-      { next: { revalidate: 300 } }
-    );
-    if (!res.ok) return { title: "Post Not Found" };
-    const post: BlogPost = await res.json();
-    return {
-      title: `${post.title} | Hey AI Hub`,
-      description: post.content.replace(/\*\*/g, '').replace(/#{1,6}\s/g, '').substring(0, 160).trim() + '...',
-      openGraph: {
-        images: [
-          {
-            url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://heyaihub.com'}/api/og?type=blog&title=${encodeURIComponent(post.title)}`,
-            width: 1200,
-            height: 630,
-            alt: post.title,
-          },
-        ],
-      },
-      alternates: {
-        canonical: `https://heyaihub.com/blog/${post.slug}`,
-      },
-    };
-  } catch {
-    return { title: "Post Not Found" };
-  }
+  const post = await getBlogPostBySlug(slug);
+  if (!post) return { title: "Post Not Found" };
+  return {
+    title: `${post.title} | Hey AI Hub`,
+    description: post.content.replace(/\*\*/g, '').replace(/#{1,6}\s/g, '').substring(0, 160).trim() + '...',
+    openGraph: {
+      images: [
+        {
+          url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://heyaihub.com'}/api/og?type=blog&title=${encodeURIComponent(post.title)}`,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+    alternates: {
+      canonical: `https://heyaihub.com/blog/${post.slug}`,
+    },
+  };
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -51,24 +44,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   let post: BlogPost | null = null;
   try {
-    const res = await fetch(
-      process.env.NEXT_PUBLIC_SITE_URL
-        ? `${process.env.NEXT_PUBLIC_SITE_URL}/api/blog?slug=${encodeURIComponent(slug)}`
-        : `http://localhost:3000/api/blog?slug=${encodeURIComponent(slug)}`,
-      { next: { revalidate: 300 } }
-    );
-    if (res.ok) post = await res.json();
+    const dbPost = await getBlogPostBySlug(slug);
+    if (dbPost) {
+      post = dbPost as unknown as BlogPost;
+      incrementBlogPostViews(slug).catch(() => {});
+    }
   } catch { /* ignore */ }
-
-  // Track view (fire-and-forget)
-  if (post) {
-    fetch(
-      process.env.NEXT_PUBLIC_SITE_URL
-        ? `${process.env.NEXT_PUBLIC_SITE_URL}/api/blog/${encodeURIComponent(slug)}/views`
-        : `http://localhost:3000/api/blog/${encodeURIComponent(slug)}/views`,
-      { method: "POST", signal: AbortSignal.timeout(3000) }
-    ).catch(() => {});
-  }
 
   if (!post) {
     return (

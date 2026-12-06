@@ -35,6 +35,7 @@ model Tool {
   slug            String          @unique
   name            String
   description     String
+  description_zh  String?
   url             String
   affiliate_url   String          @default("")
   price           String
@@ -92,6 +93,8 @@ model BlogPost {
   slug       String   @unique
   title      String
   content    String
+  title_zh   String?
+  content_zh String?
   category   String
   date       String
   views      Int      @default(0)

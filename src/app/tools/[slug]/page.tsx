@@ -8,6 +8,8 @@ import AffiliateLinkClickTracker from '@/components/AffiliateLinkClickTracker';
 import { Star, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const tool = await getToolBySlug(slug);

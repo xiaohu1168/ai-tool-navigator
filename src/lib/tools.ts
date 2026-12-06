@@ -2,7 +2,7 @@
 import { prisma } from "./db";
 
 export interface Tool {
-  id: string; slug: string; name: string; description: string; url: string;
+  id: string; slug: string; name: string; description: string; description_zh?: string | null; url: string;
   affiliate_url: string;
   price: string; price_type: string; rating: number; featured: boolean;
   tags: string[]; pros: string[]; cons: string[];
@@ -85,6 +85,7 @@ function toTool(db: unknown): Tool {
     privacy: getField(o, 'privacy', undefined) as string | undefined,
     updated: getField(o, 'updated', undefined) as string | undefined,
     category: String(getField(o, 'category_id', '')),
+    description_zh: getField(o, 'description_zh', null) as string | null,
   };
 }
 

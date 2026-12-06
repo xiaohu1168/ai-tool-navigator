@@ -1,6 +1,6 @@
 # Hey AI Hub - Deployed on Netlify
 [build]
-  command = "npx prisma generate && node seed_db3.js && node scripts/dedupe-blog-posts.js --run && npm run build"
+  command = "npx prisma generate && npx prisma db push && node seed_db3.js && node scripts/dedupe-blog-posts.js --run && node scripts/sync-blog-zh.js && node scripts/sync-tools-zh.js && npm run build"
   publish = ".next"
 
 [build.environment]

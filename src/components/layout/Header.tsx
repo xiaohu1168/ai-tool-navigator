@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Search, Menu, X, ChevronDown, Moon, Sun } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -14,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { toLocalePath } from "@/lib/i18n";
 
 interface CategoryItem {
   id: string;
@@ -47,7 +49,18 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
   const { theme, setTheme } = useTheme();
+
+  const isZh = pathname.startsWith("/zh");
+  const p = (href: string) => (isZh ? `/zh${href}` : href);
+
+  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
+
+  const toggleLang = () => {
+    const newPath = isZh ? toLocalePath(pathname, "en") : toLocalePath(pathname, "zh");
+    router.push(newPath || "/");
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
@@ -58,10 +71,11 @@ export default function Header() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const q = searchQuery.trim();
-    if (q) router.push(`/search?q=${encodeURIComponent(q)}`);
+    if (q) {
+      const basePath = isZh ? "/zh/search" : "/search";
+      router.push(`${basePath}?q=${encodeURIComponent(q)}`);
+    }
   };
-
-  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
 
   return (
     <header
@@ -76,7 +90,7 @@ export default function Header() {
         <div className="flex h-14 items-center gap-3 md:gap-4">
           {/* Logo */}
           <Link
-            href="/"
+            href={isZh ? "/zh" : "/"}
             className="flex items-center gap-2 flex-shrink-0"
             aria-label="Hey AI Hub Home"
           >
@@ -105,7 +119,7 @@ export default function Header() {
               <DropdownMenuContent align="start" className="w-[280px] p-2">
                 {categories.map((cat) => (
                   <DropdownMenuItem key={cat.id}>
-                    <Link href={cat.href} className="flex items-center gap-3 px-2 py-1.5 w-full">
+                    <Link href={p(cat.href)} className="flex items-center gap-3 px-2 py-1.5 w-full">
                       <span className="text-lg">{cat.icon}</span>
                       <span className="text-sm">{cat.name}</span>
                     </Link>
@@ -114,17 +128,17 @@ export default function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Link href="/best/coding">
+            <Link href={p("/best/coding")}>
               <Button variant="ghost" size="sm" className="text-sm font-medium">
                 Top Picks
               </Button>
             </Link>
-            <Link href="/blog">
+            <Link href={p("/blog")}>
               <Button variant="ghost" size="sm" className="text-sm font-medium">
                 Blog
               </Button>
             </Link>
-            <Link href="/submit">
+            <Link href={p("/submit")}>
               <Button variant="ghost" size="sm" className="text-sm font-medium">
                 Submit Tool
               </Button>
@@ -147,6 +161,16 @@ export default function Header() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-1 flex-shrink-0">
+            {/* Language toggle */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleLang}
+              aria-label={isZh ? "Switch to English" : "切换到中文"}
+            >
+              {isZh ? "EN" : "中文"}
+            </Button>
+
             {/* Theme toggle — visible on all screen sizes */}
             <Button
               variant="ghost"
@@ -230,7 +254,7 @@ export default function Header() {
             {categories.map((cat) => (
               <Link
                 key={cat.id}
-                href={cat.href}
+                href={p(cat.href)}
                 className="flex items-center gap-2 px-3 py-2 text-sm rounded-md hover:bg-muted"
                 onClick={() => setMobileMenuOpen(false)}
               >

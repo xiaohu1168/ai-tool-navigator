@@ -6,6 +6,8 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import AdSidebar, { AdInContent } from '@/components/AdBanner';
 
+export const dynamic = "force-dynamic";
+
 type CategoryKey = 'coding' | 'writing' | 'seo' | 'design' | 'marketing' | 'devops' | 'productivity' | 'voice' | 'video' | 'analytics' | 'education' | 'customer-service';
 
 const categoryGuides: Record<CategoryKey, string> = {

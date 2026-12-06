@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "next-themes";
 import AdSenseScript from "@/components/AdSenseScript";
 import ConsentBanner from "@/components/ConsentBanner";
+import LocaleHtml from "@/components/LocaleHtml";
 import Script from "next/script";
 import Link from "next/link";
 
@@ -91,6 +92,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
         <AdSenseScript />
         {ADSENSE_PUB_ID && <meta name="google-adsense-account" content={ADSENSE_PUB_ID} />}
+        {/* hreflang: EN ↔ ZH */}
+        <link rel="alternate" hrefLang="en" href={process.env.NEXT_PUBLIC_SITE_URL || "https://heyaihub.com"} />
+        <link rel="alternate" hrefLang="zh" href={`${process.env.NEXT_PUBLIC_SITE_URL || "https://heyaihub.com"}/zh`} />
+        <link rel="alternate" hrefLang="x-default" href={process.env.NEXT_PUBLIC_SITE_URL || "https://heyaihub.com"} />
         <meta name="google-site-verification" content="7WcVhuBNo1oiwSX9jEsUn2sPCsyHNN6t3uCzElkt8Dg" />
         <meta name="impact-site-verification" content="c870a1b4-1728-43ac-8b3c-fac36d8c9a0a" />
         <link
@@ -128,6 +133,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen bg-background antialiased font-sans text-foreground">
+        <LocaleHtml />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

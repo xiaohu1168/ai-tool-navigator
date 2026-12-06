@@ -6,6 +6,8 @@ import ToolCard from '@/components/ToolCard';
 import AdInContent from '@/components/AdBanner';
 import { Star } from 'lucide-react';
 
+export const dynamic = "force-dynamic";
+
 const bestOfGuides = {
   coding: { title: 'Best AI Coding Tools 2026', desc: 'Top AI coding assistants for developers', intro: 'AI coding tools have transformed how developers write, debug, and deploy code. Here are the best AI coding tools for 2026, ranked by ratings and real-world performance.' },
   writing: { title: 'Best AI Writing Tools 2026', desc: 'Top AI writing assistants for content creators', intro: 'AI writing tools help you create content faster than ever. From blog posts to marketing copy, these are the best AI writing tools available in 2026.' },

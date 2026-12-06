@@ -1,0 +1,746 @@
+[
+  {
+    "slug": "mixpanel",
+    "description_zh": "Mixpanel 是一款产品分析平台，事件追踪能力强，并支持 AI 驱动的智能洞察。免费版功能较为实用，大规模使用时成本较高。",
+    "for_whom_zh": "产品团队",
+    "not_for_zh": "简单的网页分析"
+  },
+  {
+    "slug": "amplitude",
+    "description_zh": "Amplitude 是一款深度产品分析平台，提供 AI 驱动的决策支持能力。可视化能力强，适合产品团队和大型企业的复杂分析需求。",
+    "for_whom_zh": "产品团队、大型企业",
+    "not_for_zh": "简单的分析需求"
+  },
+  {
+    "slug": "google-analytics",
+    "description_zh": "Google Analytics 4 是 Google 推出的免费网页分析工具，生态庞大，内置 AI 洞察功能。界面较为复杂，存在数据隐私方面的争议。",
+    "for_whom_zh": "所有有网站的团队",
+    "not_for_zh": "高级产品分析"
+  },
+  {
+    "slug": "plausible",
+    "description_zh": "Plausible 是一款轻量级隐私友好型网页分析工具，无需 Cookie，符合 GDPR 要求。仪表板简洁易读，但功能少于 GA4，仅支持付费使用。",
+    "for_whom_zh": "重视隐私的站点",
+    "not_for_zh": "复杂事件追踪"
+  },
+  {
+    "slug": "fathom",
+    "description_zh": "Fathom 是一款简单、隐私友好的网站分析工具，符合 GDPR 且加载速度快。功能较为基础，更适合博客和小型站点，不适合电商分析。",
+    "for_whom_zh": "博客作者、小型站点",
+    "not_for_zh": "电商分析"
+  },
+  {
+    "slug": "looker-studio",
+    "description_zh": "Looker Studio 是 Google 推出的免费数据可视化与报表工具，模板丰富，可整合 Google 生态内多种数据源。查询可能较慢，自定义可视化能力有限。",
+    "for_whom_zh": "市场营销人员、分析师",
+    "not_for_zh": "实时仪表板"
+  },
+  {
+    "slug": "tableau",
+    "description_zh": "Tableau 是行业领先的数据可视化与商业智能平台，分析深度和可视化质量都是标杆级表现。价格偏高，学习曲线较陡，适合企业级分析需求。",
+    "for_whom_zh": "大型企业、数据分析师",
+    "not_for_zh": "简单报表"
+  },
+  {
+    "slug": "power-bi",
+    "description_zh": "Power BI 是微软推出的商业智能与数据可视化平台，与 Excel 集成良好，功能强大且有免费版。与微软生态绑定较深，对新手有一定上手门槛。",
+    "for_whom_zh": "微软生态用户、企业客户",
+    "not_for_zh": "非微软技术栈团队"
+  },
+  {
+    "slug": "github-copilot",
+    "description_zh": "GitHub Copilot 是面向 VS Code 和 JetBrains 的 AI 结对编程工具，提供智能代码补全、对话辅助和终端建议。它与 IDE 深度集成并感知代码库上下文，学生可免费使用。",
+    "for_whom_zh": "每天写代码的职业开发者",
+    "not_for_zh": "随意写写脚本的人和零基础入门者"
+  },
+  {
+    "slug": "cursor",
+    "description_zh": "Cursor 是基于 VS Code 分支的 AI 原生代码编辑器，支持多文件编辑并具备代码库感知能力。它灵活的模型选择和出色的多文件编辑能力是核心卖点，有免费方案可用。",
+    "for_whom_zh": "独立开发者、全栈开发者",
+    "not_for_zh": "有企业合规要求的场景"
+  },
+  {
+    "slug": "windsurf",
+    "description_zh": "Windsurf 是 Codeium 推出的 AI 集成开发环境，支持多文件编辑和代理模式来处理复杂任务。它与 VS Code 有良好兼容性，适合追求 AI 优先开发体验的开发者。",
+    "for_whom_zh": "想要 AI 优先 IDE 的开发者",
+    "not_for_zh": "只用 VS Code 生态的人"
+  },
+  {
+    "slug": "replit",
+    "description_zh": "Replit 是基于浏览器的 AI IDE，支持 AI 构建和一键部署，让你完全在浏览器里开发全栈应用。代码即写即跑，内置托管服务，非常适合快速原型验证。",
+    "for_whom_zh": "初学者和需要快速做原型的场景",
+    "not_for_zh": "复杂的生产级代码库"
+  },
+  {
+    "slug": "codeium",
+    "description_zh": "Codeium 提供免费 AI 代码补全和跨 70 多款 IDE 的代码搜索功能。个人使用完全免费且内置聊天助手，对预算有限的开发者非常友好。",
+    "for_whom_zh": "注重性价比的开发者",
+    "not_for_zh": "需要企业级功能的团队"
+  },
+  {
+    "slug": "tabnine",
+    "description_zh": "Tabnine 是一款专注于企业安全与隐私的 AI 代码补全工具，支持自定义模型训练和企业 SSO。它的隐私承诺很强，但功能略少于 Copilot，定价体系稍复杂。",
+    "for_whom_zh": "企业团队",
+    "not_for_zh": "独立个人开发者"
+  },
+  {
+    "slug": "sourcegraph-cody",
+    "description_zh": "Sourcegraph Cody 是一款具备深层代码库理解和多仓库搜索能力的 AI 编程助手。它的代码库搜索是业界标杆，免费方案也比较慷慨，支持本地化部署。",
+    "for_whom_zh": "维护大型代码库的团队",
+    "not_for_zh": "只维护单一小仓库的项目"
+  },
+  {
+    "slug": "continue",
+    "description_zh": "Continue 是一款开源的 VS Code AI 代码自动补全插件，你可以接入自己的 API 密钥或使用本地模型。它 100% 免费开源、完全可定制，隐私保护好但需要自行配置。",
+    "for_whom_zh": "注重隐私的开发者",
+    "not_for_zh": "不想做任何配置的用户"
+  },
+  {
+    "slug": "aider",
+    "description_zh": "Aider 是一款基于命令行的 AI 编程助手，能在终端里直接编辑代码并具备 git 感知能力。它支持多种模型、学习曲线较陡，适合终端用户。",
+    "for_whom_zh": "命令行爱好者",
+    "not_for_zh": "喜欢图形界面的开发者"
+  },
+  {
+    "slug": "v0",
+    "description_zh": "v0 by Vercel 通过文字提示生成 UI 组件，输出的是可直接用于生产的 Tailwind + React 代码。它能即时生成界面、与 Next.js 集成良好，生成的代码不会被用于模型训练。",
+    "for_whom_zh": "前端开发者",
+    "not_for_zh": "后端开发者"
+  },
+  {
+    "slug": "bolt",
+    "description_zh": "bolt.new 是一款全栈 Web 应用生成器，让你在浏览器中借助 AI 构建完整应用。它能自动处理依赖、非常适合快速原型开发，但仅限 Web 项目且受限于浏览器性能。",
+    "for_whom_zh": "前端开发者和原型验证者",
+    "not_for_zh": "非 Web 类项目"
+  },
+  {
+    "slug": "lovable",
+    "description_zh": "Lovable 是一个 AI 驱动的全栈应用构建器，支持实时协作预览，交互体验良好、上手简单。它适合快速搭建应用，但属于较新的平台且技术栈有限。",
+    "for_whom_zh": "非技术背景的创业者和快速搭建者",
+    "not_for_zh": "需要定制企业级应用的场景"
+  },
+  {
+    "slug": "supermaven",
+    "description_zh": "Supermaven 是一款主打速度的 AI 代码补全工具，拥有 100 万 token 的上下文窗口，补全响应极快，支持 VS Code 和 JetBrains。它更专注补全本身，其他功能相对较少。",
+    "for_whom_zh": "追求开发速度的开发者",
+    "not_for_zh": "需要完整 AI 助手的团队"
+  },
+  {
+    "slug": "rize",
+    "description_zh": "Rize 是一款面向开发者的 AI 时间追踪与效率分析工具，能自动记录工作时间并提供专注度洞察。它还支持与 Slack 集成，数据存储在服务器端，采用订阅制收费。",
+    "for_whom_zh": "自由职业者和代理机构开发者",
+    "not_for_zh": "讨厌被追踪时间的人"
+  },
+  {
+    "slug": "codex-cli",
+    "description_zh": "OpenAI Codex CLI 是 OpenAI 推出的命令行 AI 编程代理，运行在终端中并使用 GPT-4o 模型。它能编写并执行代码，但需要 OpenAI 订阅，且仅支持 macOS 和 Linux。",
+    "for_whom_zh": "OpenAI 用户",
+    "not_for_zh": "非 OpenAI 用户"
+  },
+  {
+    "slug": "zendesk-ai",
+    "description_zh": "Zendesk AI 是一款 AI 驱动的客服平台，支持工单自动路由、智能回复和预测分析。帮助团队借助 AI 更高效地解决客户问题，适合客服量较大的业务。",
+    "for_whom_zh": "客服量较高的中大型企业",
+    "not_for_zh": "客服需求简单的团队"
+  },
+  {
+    "slug": "intercom",
+    "description_zh": "Intercom 是一款对话式 AI 平台，整合了聊天机器人、实时聊天和客服消息。借助 AI 自动回复客户问题，同时保持个性化体验，价格偏高。",
+    "for_whom_zh": "希望提供对话式支持的成长型企业",
+    "not_for_zh": "极简 FAQ 站点"
+  },
+  {
+    "slug": "freshdesk",
+    "description_zh": "Freshdesk 是一款 AI 增强的工单客服软件，支持自动建单、自助服务门户和客户反馈收集。价格亲民、上手快，对中小团队性价比高。",
+    "for_whom_zh": "中小型企业",
+    "not_for_zh": "企业级客服团队"
+  },
+  {
+    "slug": "drift",
+    "description_zh": "Drift 是一款对话式营销与销售平台，AI 聊天机器人可筛选潜客并自动预约会议，打通营销与销售之间的衔接。价格偏高，适合销售周期复杂的 B2B 企业。",
+    "for_whom_zh": "销售周期复杂的 B2B 公司",
+    "not_for_zh": "简单的客服需求"
+  },
+  {
+    "slug": "livechat",
+    "description_zh": "LiveChat 是一款客服软件，集成实时聊天、聊天机器人和知识库功能。以简单易用著称，AI 功能实用，集成生态相对有限。",
+    "for_whom_zh": "希望使用简洁但强大的实时聊天的企业",
+    "not_for_zh": "企业级客服团队"
+  },
+  {
+    "slug": "hubspot-service-hub",
+    "description_zh": "HubSpot Service Hub 是一款客服平台，支持 AI 工单、知识库和反馈收集，与 HubSpot 生态系统无缝集成。适合已在用 HubSpot CRM 的企业扩展客服能力。",
+    "for_whom_zh": "已在用 HubSpot CRM 的企业",
+    "not_for_zh": "未使用 HubSpot 生态的公司"
+  },
+  {
+    "slug": "servicenow-ai",
+    "description_zh": "ServiceNow 是一款企业级 IT 服务管理平台，支持 AI 故障解决、预测分析和自动化工作流。功能强大但价格高、配置复杂，适合大型企业的复杂 IT 需求。",
+    "for_whom_zh": "IT 需求复杂的大型企业",
+    "not_for_zh": "中小型企业"
+  },
+  {
+    "slug": "zoho-desk",
+    "description_zh": "Zoho Desk 是一款 AI 增强的客服软件，支持全渠道客服、自助门户和预测洞察。价格亲民，对成长中的中小团队性价比高，AI 功能深度有限。",
+    "for_whom_zh": "追求性价比的中小型企业",
+    "not_for_zh": "企业级客服团队"
+  },
+  {
+    "slug": "intercom-ai",
+    "description_zh": "Intercom AI 是一款 AI 驱动的客服消息与支持平台。",
+    "for_whom_zh": "适合 SaaS 公司和初创团队。",
+    "not_for_zh": "不适合简单网站。"
+  },
+  {
+    "slug": "tawk",
+    "description_zh": "Tawk.to 是一款免费的在线客服与帮助台工具。",
+    "for_whom_zh": "适合小型企业。",
+    "not_for_zh": "不适合企业级需求。"
+  },
+  {
+    "slug": "crisp",
+    "description_zh": "Crisp 是一款现代的客户聊天与帮助台工具。",
+    "for_whom_zh": "适合中小型企业。",
+    "not_for_zh": "不适合大型企业。"
+  },
+  {
+    "slug": "huly",
+    "description_zh": "Huly 是一款 AI 项目管理与问题跟踪工具。",
+    "for_whom_zh": "适合开发团队。",
+    "not_for_zh": "不适合非技术团队。"
+  },
+  {
+    "slug": "chatbase",
+    "description_zh": "Chatbase 可为你的网站创建定制 AI 聊天机器人。",
+    "for_whom_zh": "适合网站所有者和 SaaS 团队。",
+    "not_for_zh": "不适合复杂的企业级聊天场景。"
+  },
+  {
+    "slug": "midjourney",
+    "description_zh": "Midjourney 是目前画质顶尖的 AI 图像生成工具，可通过 Discord 或 Web 端使用。它有活跃的社区和频繁的模型更新，是创意视觉创作的热门选择，但没有免费方案。",
+    "for_whom_zh": "视觉创作者和设计师",
+    "not_for_zh": "需要像素级精确控制的用户"
+  },
+  {
+    "slug": "dall-e-3",
+    "description_zh": "DALL-E 3 是 OpenAI 通过 ChatGPT 提供的图像生成模型，可以自然对话式地产出图片，文字渲染能力也不错。它艺术表现力略逊于 Midjourney，定制选项有限，适合普通用户。",
+    "for_whom_zh": "ChatGPT 用户和营销人员",
+    "not_for_zh": "专业艺术创作"
+  },
+  {
+    "slug": "stable-diffusion",
+    "description_zh": "Stable Diffusion 是一款开源的 AI 图像生成工具，可以在本地运行。本地部署完全免费、数据不出本机、控制权完全在自己手里，但需要 GPU 且配置较复杂。",
+    "for_whom_zh": "懂技术的用户和注重隐私的人",
+    "not_for_zh": "非技术用户"
+  },
+  {
+    "slug": "canva-ai",
+    "description_zh": "Canva AI (Magic Studio) 是面向非设计师的 AI 设计平台，使用极其简单，拥有庞大的模板库和 Magic Write 等 AI 功能。它控制粒度不如专业工具，免费方案也有限。",
+    "for_whom_zh": "非设计师和营销人员",
+    "not_for_zh": "专业平面设计师"
+  },
+  {
+    "slug": "figma-ai",
+    "description_zh": "Figma AI 是在主流 UI/UX 设计工具 Figma 中加入的 AI 功能，能生成线框图并支持出色的团队协作。它是行业标准的设计工具，但 AI 功能仍在成熟中，对初学者偏复杂。",
+    "for_whom_zh": "UI/UX 设计师",
+    "not_for_zh": "非设计师"
+  },
+  {
+    "slug": "adobe-firefly",
+    "description_zh": "Adobe Firefly 是 Adobe 的生成式 AI 工具，支持图像和文字特效生成，基于 Adobe 素材库训练、商业使用安全。它深度集成 Creative Cloud，需要 Adobe 订阅，创造力上略逊于 Midjourney。",
+    "for_whom_zh": "Creative Cloud 用户",
+    "not_for_zh": "只用独立图像生成工具的用户"
+  },
+  {
+    "slug": "leonardo-ai",
+    "description_zh": "Leonardo AI 是一个 AI 图像生成平台，提供经过微调的模型和游戏素材生成功能，免费方案也很不错。它知名度不及 Midjourney、更新节奏偏慢，不太适合追求照片级写实的场景。",
+    "for_whom_zh": "游戏开发者和插画师",
+    "not_for_zh": "照片级写实需求"
+  },
+  {
+    "slug": "ideogram",
+    "description_zh": "Ideogram 是一款主打图中文字渲染的 AI 图像生成工具，文字生成效果是同类中最好的，界面清爽且免费方案友好。它是一个较新的平台，模型种类相对较少。",
+    "for_whom_zh": "需要在图片中呈现文字的设计师",
+    "not_for_zh": "通用艺术创作"
+  },
+  {
+    "slug": "recraft",
+    "description_zh": "Recraft 是一款可生成矢量与位图的 AI 设计工具，能输出 SVG 文件，非常适合制作图标和 Logo，风格一致性表现好。它知名度相对较低，可选模型不多，不适用于写实艺术。",
+    "for_whom_zh": "Logo 设计师和图标创作者",
+    "not_for_zh": "写实艺术创作"
+  },
+  {
+    "slug": "kittl",
+    "description_zh": "Kittl 是一个 AI 驱动的设计平台，专注于海报、Logo 和周边商品设计，模板优秀且提供 AI 文字特效。它的社区较小、灵活性有限，不适合 UI/UX 类工作。",
+    "for_whom_zh": "周边商品设计师和按需印刷（Print-on-Demand）用户",
+    "not_for_zh": "UI/UX 设计"
+  },
+  {
+    "slug": "photoroom",
+    "description_zh": "PhotoRoom 是一款 AI 抠图和商品照片编辑器，背景移除效果出色，对电商商品拍摄非常实用，还提供移动应用。它专注于照片编辑，不适用于创意艺术创作。",
+    "for_whom_zh": "电商卖家和摄影师",
+    "not_for_zh": "创意艺术创作"
+  },
+  {
+    "slug": "runway",
+    "description_zh": "Runway 是业内领先的 AI 视频生成与编辑平台，提供从生成到剪辑的全套创意工具。社区活跃，在影视和创意行业被广泛采用。",
+    "for_whom_zh": "视频创作者、影视工作者",
+    "not_for_zh": "简单视频剪辑"
+  },
+  {
+    "slug": "pika",
+    "description_zh": "Pika 是一款支持文生视频和图生视频的 AI 视频生成工具，使用门槛低，输出质量不错。生成的片段偏短，控制粒度有限，更适合社交媒体创作。",
+    "for_whom_zh": "社交媒体创作者",
+    "not_for_zh": "专业级制作"
+  },
+  {
+    "slug": "elevenlabs",
+    "description_zh": "ElevenLabs 是目前最出色的 AI 语音生成与语音克隆平台之一，生成的语音自然度居行业前列。支持多语言输出和高质量语音克隆，广泛用于有声内容、播客和配音场景。",
+    "for_whom_zh": "内容创作者、播客主",
+    "not_for_zh": "对隐私敏感的用途"
+  },
+  {
+    "slug": "descript",
+    "description_zh": "Descript 是一款像文字处理器一样工作的音视频编辑器，通过编辑文字即可剪辑视频，还提供 Studio Sound 和 Overdub AI 配音功能。要获得最佳体验需订阅，有一定学习成本。",
+    "for_whom_zh": "播客主和视频创作者",
+    "not_for_zh": "专业电影制作人"
+  },
+  {
+    "slug": "vercel",
+    "description_zh": "Vercel 提供 AI 预览和 Edge 函数来部署 Web 应用，零配置部署、开发体验极佳。它在前端和 Next.js 场景下非常流行，但存在厂商锁定问题，规模化后成本偏高。",
+    "for_whom_zh": "前端开发者和 Next.js 用户",
+    "not_for_zh": "以后端为主的应用"
+  },
+  {
+    "slug": "railway",
+    "description_zh": "Railway 是一款借助 AI 辅助、可在数秒内部署应用和数据库的平台，按量付费、定价友好。它在规模化后费用可能偏高，知名度也不如 Vercel。",
+    "for_whom_zh": "全栈开发者",
+    "not_for_zh": "企业级需求"
+  },
+  {
+    "slug": "fly-io",
+    "description_zh": "Fly.io 通过边缘计算把应用部署到离用户更近的地方，支持全球部署、Docker 原生且有不错的免费方案。它的定价较复杂、学习曲线更陡。",
+    "for_whom_zh": "后端开发者",
+    "not_for_zh": "纯前端项目"
+  },
+  {
+    "slug": "supabase",
+    "description_zh": "Supabase 是一款开源的 Firebase 替代方案，基于 PostgreSQL 并提供 AI 功能，免费方案比较慷慨。它成熟度不及 Firebase，规模化后管理会更复杂。",
+    "for_whom_zh": "全栈开发者和初创团队",
+    "not_for_zh": "有企业合规要求的场景"
+  },
+  {
+    "slug": "render",
+    "description_zh": "Render 是一个统一构建和运行各类应用与站点的云平台，支持静态站和后端服务，界面简单、免费方案不错。它的冷启动偏慢，规模较大时不如更专业的平台。",
+    "for_whom_zh": "初创团队和独立开发者",
+    "not_for_zh": "大规模应用"
+  },
+  {
+    "slug": "cloudflare-ai",
+    "description_zh": "Cloudflare AI 是一个基于 Workers AI 的边缘 AI 计算平台，依托全球边缘网络、速度极快，有免费方案并按量付费。它的配置较复杂，对初学者不够友好。",
+    "for_whom_zh": "后端开发者和 API 构建者",
+    "not_for_zh": "纯前端项目"
+  },
+  {
+    "slug": "claude",
+    "description_zh": "Claude 是 Anthropic 推出的 AI 助手，专注于安全、可靠的推理能力。支持超长上下文窗口，推理质量出色，适合科研写作和复杂任务。",
+    "for_whom_zh": "研究者、写作者",
+    "not_for_zh": "需要图像生成"
+  },
+  {
+    "slug": "duolingo-max",
+    "description_zh": "Duolingo Max 是 Duolingo 的 AI 语言学习增强版，可与 AI 角色进行对话练习。学习方式趣味性强，但内容限于 Duolingo 体系内，价格偏高。",
+    "for_whom_zh": "语言学习者",
+    "not_for_zh": "学术级进阶学习"
+  },
+  {
+    "slug": "quizlet-ai",
+    "description_zh": "Quizlet 是一款 AI 驱动的闪卡和学习工具，提供多种 AI 学习模式。免费版功能不错，但免费版有广告，学习效果因人而异。",
+    "for_whom_zh": "学生",
+    "not_for_zh": "职业发展学习"
+  },
+  {
+    "slug": "khan-mastery",
+    "description_zh": "Khan Academy 是一个免费的在线教育平台，提供 AI 辅导功能。内容质量高、完全免费，AI 功能相对基础，主要面向 K-12 教育阶段。",
+    "for_whom_zh": "学生、家长",
+    "not_for_zh": "职业继续教育"
+  },
+  {
+    "slug": "tome",
+    "description_zh": "Tome 是一款 AI 驱动演示文稿和故事创作工具，可快速生成美观的演示内容。导出选项有限，平台相对较新，适合快速制作简洁展示。",
+    "for_whom_zh": "演示者、市场营销人员",
+    "not_for_zh": "复杂幻灯片制作"
+  },
+  {
+    "slug": "gamma",
+    "description_zh": "Gamma 是一款 AI 演示文稿和文档创作工具，基于网页端使用，可快速生成美观模板。导出功能有限，较适合轻量演示场景，难以完全替代 PowerPoint。",
+    "for_whom_zh": "演示者、教育工作者",
+    "not_for_zh": "PowerPoint 替代需求"
+  },
+  {
+    "slug": "hubspot-ai",
+    "description_zh": "HubSpot AI 是一款 AI 驱动的 CRM 与营销自动化工具，提供一体化平台、出色的免费方案和强大的邮件工具。高级方案价格较高，功能也可能偏复杂。",
+    "for_whom_zh": "中小型企业",
+    "not_for_zh": "仅面向大型企业的复杂需求"
+  },
+  {
+    "slug": "hootsuite-ai",
+    "description_zh": "Hootsuite AI 是一款带 AI 内容建议的社交媒体管理工具，支持多平台管理、内容分析和 AI 建议。它功能全面但价格昂贵、界面较复杂。",
+    "for_whom_zh": "社交媒体运营人员",
+    "not_for_zh": "个人独立创作者"
+  },
+  {
+    "slug": "buffer-ai",
+    "description_zh": "Buffer AI 是一款简化版社交媒体排期工具，内置 AI 写作建议，界面简单、价格亲民且免费方案不错。相比 Hootsuite，它功能和分析能力都更有限。",
+    "for_whom_zh": "小企业和独立创作者",
+    "not_for_zh": "企业级社交媒体团队"
+  },
+  {
+    "slug": "convertkit-ai",
+    "description_zh": "ConvertKit AI 是面向创作者的电子邮件营销工具，提供 AI 写作助手、标签系统和创作者专属功能。它的设计选项有限，高级方案价格不低，更适合内容创作者而非电商邮件。",
+    "for_whom_zh": "博主和课程创作者",
+    "not_for_zh": "电商类邮件营销"
+  },
+  {
+    "slug": "activecampaign",
+    "description_zh": "ActiveCampaign 是一款营销自动化工具，主打 AI 驱动的邮件个性化，自动化能力是同类中最好的，还内置 CRM。它没有免费方案且价格较高，不适合简单的邮件列表管理。",
+    "for_whom_zh": "成长型企业",
+    "not_for_zh": "只需简单邮件列表的用户"
+  },
+  {
+    "slug": "mailchimp-ai",
+    "description_zh": "Mailchimp AI 是一款带 AI 内容与设计的电子邮件营销平台，易用、免费方案不错，拖拽式编辑器上手很快。它价格上升较快、功能深度不及部分竞品。",
+    "for_whom_zh": "小企业和初创公司",
+    "not_for_zh": "复杂营销自动化需求"
+  },
+  {
+    "slug": "crazyegg",
+    "description_zh": "Crazy Egg 是一款热图与用户行为分析工具，提供可视化热图、A/B 测试和会话录屏。它功能实用但知名度不高，按功能计价格也偏贵。",
+    "for_whom_zh": "网站管理员和营销人员",
+    "not_for_zh": "电商数据分析"
+  },
+  {
+    "slug": "hotjar",
+    "description_zh": "Hotjar 是一款结合行为分析与用户反馈的 AI 工具，提供热图、调查和便捷的设置，免费方案很给力。它的方案选项有限，尚未提供预测性 AI，企业级需求可能不够。",
+    "for_whom_zh": "产品团队和营销人员",
+    "not_for_zh": "企业级需求"
+  },
+  {
+    "slug": "joe-robot",
+    "description_zh": "Joe Robot 是一款专注电子邮件营销活动的 AI 写作工具，提供优秀的邮件文案模板。它是一个较小众的工具，知名度不高，适合专门做邮件营销的人群。",
+    "for_whom_zh": "电子邮件营销人员",
+    "not_for_zh": "做综合营销的用户"
+  },
+  {
+    "slug": "surfer-ads",
+    "description_zh": "Surfer Ads 是一款 AI 驱动的广告制作与优化平台，支持 AI 生成广告素材和跨平台投放。它是一个较新的平台，输出质量存在波动。",
+    "for_whom_zh": "付费广告营销人员",
+    "not_for_zh": "做自然流量的营销者"
+  },
+  {
+    "slug": "notion-ai",
+    "description_zh": "Notion AI 是在热门一体化工作区 Notion 中加入的 AI 功能，提供 AI 写作助手和模板库。它功能全面但比专用工具慢，离线使用受限，不适合重度数据处理。",
+    "for_whom_zh": "团队和个人用户",
+    "not_for_zh": "重度数据工作"
+  },
+  {
+    "slug": "mem-ai",
+    "description_zh": "Mem AI 是一款 AI 优先的工作区，能自动组织内容并提供 AI 建议和出色的搜索功能。它比 Notion 成熟度低一些，有一定学习成本，更偏个人使用。",
+    "for_whom_zh": "知识工作者",
+    "not_for_zh": "团队协作场景"
+  },
+  {
+    "slug": "craft",
+    "description_zh": "Craft 是一款面向 Mac/iOS 的文档与笔记应用，设计精美、运行流畅，采用块状编辑方式。它仅限苹果生态、协作功能有限，适合个人使用。",
+    "for_whom_zh": "设计师和个人用户",
+    "not_for_zh": "需要跨平台协作的团队"
+  },
+  {
+    "slug": "obsidian-ai",
+    "description_zh": "Obsidian 是一款本地优先的知识库，基于 Markdown、100% 本地运行，拥有庞大的插件生态和 AI 插件支持。它并非 AI 原生，同步功能需额外付费，对非技术用户不友好。",
+    "for_whom_zh": "研究者和写作者",
+    "not_for_zh": "非技术用户"
+  },
+  {
+    "slug": "surfer-seo",
+    "description_zh": "Surfer SEO 是一款 AI 驱动的内容与站内优化工具，可实时分析 SERP 并为内容打分。它能自动优化文章内容，帮助快速提升页面在搜索结果中的排名。",
+    "for_whom_zh": "SEO 从业者和代理机构",
+    "not_for_zh": "完全不熟悉 SEO 的入门者"
+  },
+  {
+    "slug": "frase",
+    "description_zh": "Frase 是一款 AI 内容优化工具，能分析搜索结果中的高排名页面并据此优化你的内容。它提供强大的研究功能和用于撰写内容大纲的 AI 助手，性价比很高。",
+    "for_whom_zh": "内容营销人员",
+    "not_for_zh": "从事技术 SEO 的用户"
+  },
+  {
+    "slug": "clearscope",
+    "description_zh": "Clearscope 是一个基于关键词研究的内容优化平台，能推荐高质量关键词并精准评估内容质量。它在内容评分方面表现出色，但价格非常昂贵且没有免费方案。",
+    "for_whom_zh": "企业级 SEO 团队",
+    "not_for_zh": "中小企业"
+  },
+  {
+    "slug": "semrush-ai",
+    "description_zh": "Semrush AI 是一套集成 AI 功能的全能 SEO 工具箱，涵盖关键词研究、SEO 审计等内容工具。它拥有庞大的关键词数据库和行业标准的工具生态，功能非常全面。",
+    "for_whom_zh": "SEO 从业者和代理机构",
+    "not_for_zh": "预算有限的入门者"
+  },
+  {
+    "slug": "ahrefs",
+    "description_zh": "Ahrefs 是一款 SEO 工具箱，拥有业内最优质的外链数据和出色的关键词探索器。它还内置 AI 驱动的内容分析功能，整体数据精度非常高。",
+    "for_whom_zh": "SEO 从业者",
+    "not_for_zh": "预算有限的用户"
+  },
+  {
+    "slug": "content-at-scale",
+    "description_zh": "Content at Scale 是一个面向 SEO 文章的 AI 内容平台，支持批量生成内容并内置 SEO 优化工具。价格亲民，适合大规模内容生产，但生成质量仍需人工润色。",
+    "for_whom_zh": "内容工厂和代理机构",
+    "not_for_zh": "追求高端内容品质的品牌"
+  },
+  {
+    "slug": "marketmuse",
+    "description_zh": "MarketMuse 是一个 AI 驱动的内容策略与优化平台，擅长深层内容分析和优秀的主题建模。它能帮助你规划内容策略，但价格高昂且搭建较为复杂。",
+    "for_whom_zh": "企业级内容团队",
+    "not_for_zh": "小型团队"
+  },
+  {
+    "slug": "outranking",
+    "description_zh": "Outranking 是一款 AI 驱动的 SEO 内容平台，提供强大的 SERP 分析并生成优质内容大纲。它功能实用，但作为较新的平台，生态成熟度还有提升空间。",
+    "for_whom_zh": "SEO 团队",
+    "not_for_zh": "完全的入门者"
+  },
+  {
+    "slug": "neuronizer",
+    "description_zh": "Neuronizer 是一款 AI SEO 写作助手，具备关键词智能功能，能在写作时实时给出优化建议。价格亲民，功能相对精简，适合小团队使用。",
+    "for_whom_zh": "小型 SEO 团队",
+    "not_for_zh": "企业级需求"
+  },
+  {
+    "slug": "rankranger",
+    "description_zh": "Rank Ranger 是一个 SEO 平台，提供 AI 驱动的关键词与内容工具以及排名追踪功能。功能全面，对代理机构很友好，但搭建复杂且价格不低。",
+    "for_whom_zh": "SEO 代理机构",
+    "not_for_zh": "个人独立用户"
+  },
+  {
+    "slug": "chatgpt",
+    "description_zh": "ChatGPT 是 OpenAI 推出的通用 AI 助手，用于写作、推理等各类任务，是目前最通用的 AI 之一，免费方案也很优秀。它的输出有时偏通用、需要人工修改，免费方案存在频率限制。",
+    "for_whom_zh": "所有人",
+    "not_for_zh": "需要领域专业知识的人"
+  },
+  {
+    "slug": "jasper",
+    "description_zh": "Jasper 是一个面向营销文案和营销活动的 AI 内容平台，品牌语调控制能力出色、营销模板全面，并支持团队协作。它对个人用户来说偏贵，输出也需要打磨。",
+    "for_whom_zh": "营销团队和代理机构",
+    "not_for_zh": "预算有限的独立创作者"
+  },
+  {
+    "slug": "copy-ai",
+    "description_zh": "Copy.ai 是一款面向社交媒体、广告和商品描述的 AI 文案工具，模板丰富、上手容易，数据加密处理。它在长文本写作方面能力较弱，免费方案有限。",
+    "for_whom_zh": "社交媒体运营人员",
+    "not_for_zh": "学术写作"
+  },
+  {
+    "slug": "writesonic",
+    "description_zh": "Writesonic 是一款面向 SEO 内容、广告和文章的 AI 写作助手，内置 SEO 功能、文章生成能力强大，性价比高。它的输出质量随模板有所波动，免费方案有限。",
+    "for_whom_zh": "SEO 写作者和博主",
+    "not_for_zh": "高端代理级内容"
+  },
+  {
+    "slug": "quillbot",
+    "description_zh": "QuillBot 是一款 AI 改写和语法检查工具，改写效果出色、语法检查可靠，免费方案也能用。它不适合从零创建内容，高级方案价格不低。",
+    "for_whom_zh": "学生和编辑",
+    "not_for_zh": "从零创作内容的人"
+  },
+  {
+    "slug": "wordtune",
+    "description_zh": "Wordtune 是一款用于改写和语气调整的 AI 写作伙伴，界面美观、邮件改写效果好，提供多种语气选项。它的免费方案非常有限，不适合长文档写作。",
+    "for_whom_zh": "邮件密集型职场人士",
+    "not_for_zh": "长文档写作"
+  },
+  {
+    "slug": "sudowrite",
+    "description_zh": "Sudowrite 是一款面向创意小说与叙事的 AI 写作工具，提供情节头脑风暴和角色塑造功能，故事内容不会被用于模型训练。它价格偏高、使用场景较专一。",
+    "for_whom_zh": "小说作者",
+    "not_for_zh": "营销或商务写作"
+  },
+  {
+    "slug": "rytr",
+    "description_zh": "Rytr 是一款价格亲民的 AI 写作助手，支持 40 多种语言和 40 多个模板，适合各种内容创作。它的输出质量不如高端工具，打磨程度有限。",
+    "for_whom_zh": "预算有限的创作者",
+    "not_for_zh": "对质量有较高要求的人"
+  },
+  {
+    "slug": "perplexity",
+    "description_zh": "Perplexity AI 是一款带引用来源的 AI 搜索引擎，回答附带来源、支持追问，非常适合研究。它不是传统写作工具，高级功能需要订阅。",
+    "for_whom_zh": "研究者和写作者",
+    "not_for_zh": "大规模内容生成"
+  },
+  {
+    "slug": "grammarly",
+    "description_zh": "Grammarly 是一款 AI 写作助手，擅长语法、语气和清晰度检查，浏览器扩展随处可用，建议清晰易懂。它的高级功能偏贵，有时纠错会比较激进。",
+    "for_whom_zh": "所有需要写邮件的人",
+    "not_for_zh": "代码或技术写作"
+  },
+  {
+    "slug": "jenni",
+    "description_zh": "Jenni AI 是一款面向学术与专业内容的 AI 写作助手，支持自动引用、专注学术场景，写论文很方便。它通用性有限，定位较专一。",
+    "for_whom_zh": "学者和研究人员",
+    "not_for_zh": "营销类内容"
+  },
+  {
+    "slug": "rewind",
+    "description_zh": "Rewind AI 是一款 Mac 应用，会记录你的屏幕内容并支持搜索所有你看过的东西，提供 AI 摘要和本地处理。它价格较高且仅限 Mac，不适合 Windows 用户。",
+    "for_whom_zh": "需要强大回忆能力职场人士",
+    "not_for_zh": "Windows 用户"
+  },
+  {
+    "slug": "superhuman",
+    "description_zh": "Superhuman 是速度最快的邮件客户端之一，支持 AI 撰写与改写、大量键盘快捷键，体验极佳。它价格昂贵且仅支持 Gmail，不适合多邮箱用户。",
+    "for_whom_zh": "邮件密集型高管",
+    "not_for_zh": "使用多个邮箱的用户"
+  },
+  {
+    "slug": "motion",
+    "description_zh": "Motion 是一款 AI 驱动的项目管理与排期工具，支持自动排期、团队协作和日历集成。它价格较高、免费方案有限，不适合简单的待办清单。",
+    "for_whom_zh": "项目经理和团队",
+    "not_for_zh": "只需要简单待办清单的人"
+  },
+  {
+    "slug": "clockify",
+    "description_zh": "Clockify 是一款免费的时间追踪与工时记录应用，用户数不限、报告功能不错。它的 AI 功能较基础、界面偏旧，不适合需要高级分析的场景。",
+    "for_whom_zh": "自由职业者和团队",
+    "not_for_zh": "需要高级分析的场景"
+  },
+  {
+    "slug": "microsoft-copilot",
+    "description_zh": "Microsoft Copilot 是一款深度集成 Microsoft 365 的 AI 助手，支持多模态、有免费方案，并与 Office 紧密集成。它输出质量有波动且需要 Microsoft 账户。",
+    "for_whom_zh": "Microsoft 365 用户",
+    "not_for_zh": "非 Microsoft 生态用户"
+  },
+  {
+    "slug": "google-gemini",
+    "description_zh": "Google Gemini 是 Google 的 AI 助手，深度集成 Google Workspace，免费方案不错且支持长上下文。它的创意能力略逊于 Claude，也存在隐私追踪方面的顾虑。",
+    "for_whom_zh": "Google Workspace 用户",
+    "not_for_zh": "隐私优先的用户"
+  },
+  {
+    "slug": "anytype",
+    "description_zh": "Anytype 是一款本地优先、注重隐私的生产力工具套件，100% 私密、采用块状编辑。它仍处于测试阶段、同步较慢，不适合需要同步的团队。",
+    "for_whom_zh": "注重隐私的用户",
+    "not_for_zh": "需要同步功能的团队"
+  },
+  {
+    "slug": "affinity",
+    "description_zh": "Affinity AI 是 Affinity 设计套件中加入 AI 功能的版本，一次性买断、专业品质、运行速度快。它没有订阅制的 AI 功能，知名度也相对较低，对新手不太友好。",
+    "for_whom_zh": "专业设计师",
+    "not_for_zh": "新手"
+  },
+  {
+    "slug": "murf",
+    "description_zh": "Murf AI 是一款专注于旁白和配音的 AI 语音工作室，提供工作室级质量的语音输出。内置语音设计器，支持多语言，适合制作视频解说、培训材料和有声内容。",
+    "for_whom_zh": "视频创作者、教育者",
+    "not_for_zh": "随手快用型场景"
+  },
+  {
+    "slug": "speechify",
+    "description_zh": "Speechify 是一款 AI 驱动的文本转语音阅读器，支持名人语音和多种音色。可朗读几乎任何格式的内容，移动端 App 体验出色，适合阅读辅助和无障碍场景。",
+    "for_whom_zh": "阅读者、学生、阅读障碍用户",
+    "not_for_zh": "语音生成需求"
+  },
+  {
+    "slug": "naturalreader",
+    "description_zh": "NaturalReader 是一款语音自然度较高的文本转语音阅读工具，可朗读任意文本内容。免费版功能足够日常使用，付费版提供更多语音选项，适合学生和专业人士提升阅读效率。",
+    "for_whom_zh": "学生、专业人士",
+    "not_for_zh": "语音克隆需求"
+  },
+  {
+    "slug": "playht",
+    "description_zh": "PlayHT 是一款支持语音克隆的 AI 语音生成工具，音色选择范围广，并提供 API 接口供开发者集成。语音质量因所选音色而异，大规模使用时成本较高。",
+    "for_whom_zh": "内容创作者、开发者",
+    "not_for_zh": "休闲用户"
+  },
+  {
+    "slug": "resemble",
+    "description_zh": "Resemble AI 是面向企业的语音克隆与语音生成平台，支持实时克隆并内置深度伪造检测功能。定价为企业级定制方案，适合大型公司和游戏开发商。",
+    "for_whom_zh": "企业客户、游戏开发商",
+    "not_for_zh": "个人创作者"
+  },
+  {
+    "slug": "voicemod",
+    "description_zh": "VoiceMod 是一款实时变声工具，内置丰富的 AI 语音效果库，特别适合游戏和直播场景。仅支持 Windows 平台，语音自然度不及 ElevenLabs 等产品。",
+    "for_whom_zh": "游戏玩家、主播",
+    "not_for_zh": "专业配音用途"
+  },
+  {
+    "slug": "podcastle",
+    "description_zh": "Podcastle 是一款 AI 播客制作工作室，集录音、剪辑、降噪于一体。支持多轨道编辑和 AI 降噪功能，是播客制作的轻量级一站式工具。",
+    "for_whom_zh": "播客创作者",
+    "not_for_zh": "音乐制作需求"
+  },
+  {
+    "slug": "kling",
+    "description_zh": "Kling 是面向中文市场的高级 AI 视频生成模型，生成质量出色，支持较长片段，并提供免费额度。基于中国，可能存在语言和服务门槛。",
+    "for_whom_zh": "中文市场创作者",
+    "not_for_zh": "非中文用户"
+  },
+  {
+    "slug": "sora",
+    "description_zh": "Sora 是 OpenAI 推出的文生视频模型，视频质量处于当前最高水平，支持较长片段生成。目前尚未大规模开放，价格较高，需要 ChatGPT 订阅才能使用。",
+    "for_whom_zh": "追求最高画质视频的创作者",
+    "not_for_zh": "快速社交媒体出片"
+  },
+  {
+    "slug": "capcut",
+    "description_zh": "CapCut 是一款免费视频编辑工具，内置 AI 功能，特别适合社交媒体短视频制作。完全免费、上手快，但专业影视制作能力有限。",
+    "for_whom_zh": "社交媒体创作者",
+    "not_for_zh": "专业影视制作"
+  },
+  {
+    "slug": "opus-clip",
+    "description_zh": "Opus Clip 是一款 AI 视频内容再创作工具，可将长视频自动剪辑为短视频片段。支持自动字幕和智能选段，适合将播客或长内容拆分为多平台短片。",
+    "for_whom_zh": "内容再创作者",
+    "not_for_zh": "原创视频制作"
+  },
+  {
+    "slug": "vizard",
+    "description_zh": "Vizard 是一款 AI 视频编辑工具，可自动将长视频生成短视频。支持自动字幕和 AI 剪辑，操作简便，免费版本带水印。",
+    "for_whom_zh": "YouTuber、播客主",
+    "not_for_zh": "专业剪辑"
+  },
+  {
+    "slug": "invideo",
+    "description_zh": "InVideo 支持通过文字提示直接生成视频，内置大型模板库，制作门槛低。适合营销场景快速出片，免费版本带水印，素材库有限。",
+    "for_whom_zh": "市场营销人员、YouTuber",
+    "not_for_zh": "专业影视制作"
+  },
+  {
+    "slug": "pictory",
+    "description_zh": "Pictory 可将博客文章和图文内容自动转为视频，支持自动字幕生成。适合营销人员批量生产内容，模板质量参差不齐，价格偏高。",
+    "for_whom_zh": "博客作者、市场营销人员",
+    "not_for_zh": "自定义视频制作"
+  },
+  {
+    "slug": "synthesia",
+    "description_zh": "Synthesia 是一款 AI 虚拟人视频生成工具，无需真人出镜即可制作演示和培训视频。支持多语言，虚拟人略显机械，适合企业内训场景。",
+    "for_whom_zh": "企业培训、教育工作者",
+    "not_for_zh": "创意内容制作"
+  },
+  {
+    "slug": "devin",
+    "description_zh": "Devin 是 Cognition Labs 推出的 AI 软件工程师，可自主完成整个编码任务。功能强大但价格高昂，目前开放范围有限，更适合企业级自动化开发场景。",
+    "for_whom_zh": "需要自主编码能力的企业",
+    "not_for_zh": "个人开发者"
+  },
+  {
+    "slug": "grok",
+    "description_zh": "Grok 是 xAI 推出的对话式 AI，具备实时知识能力，与 X 平台深度集成。回复风格幽默，但综合能力不及 GPT-4 和 Claude，需 X Premium+ 订阅才能使用。",
+    "for_whom_zh": "X 平台用户",
+    "not_for_zh": "专业用途"
+  },
+  {
+    "slug": "phind",
+    "description_zh": "Phind 是一款面向开发者的 AI 搜索引擎，答案对代码内容有深度理解，并支持代码感知的搜索体验。专注细分领域，通用研究场景不如其他工具全面。",
+    "for_whom_zh": "搜索代码解决方案的开发者",
+    "not_for_zh": "通用研究"
+  }
+]

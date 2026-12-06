@@ -1,0 +1,153 @@
+import Link from 'next/link';
+import { getToolBySlug, getCategories, type Category, getAffiliateLinksByToolSlug, getPromptsByToolSlug, type AffiliateLink, type Prompt } from '@/lib/tools';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
+import AdInContent from '@/components/AdBanner';
+import { CopyButton, PromptSection } from '@/components/PromptSection';
+import AffiliateLinkClickTracker from '@/components/AffiliateLinkClickTracker';
+import { Star, ExternalLink } from 'lucide-react';
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const tool = await getToolBySlug(slug);
+  if (!tool) return { title: '工具未找到' };
+  return {
+    title: tool.name + ' - 评测与价格',
+    description: tool.description,
+    openGraph: {
+      images: [
+        {
+          url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://heyaihub.com'}/api/og?type=tool&title=${encodeURIComponent(tool.name)}`,
+          width: 1200,
+          height: 630,
+          alt: tool.name,
+        },
+      ],
+    },
+    alternates: {
+      canonical: `https://heyaihub.com/tools/${tool.slug}`,
+    },
+  };
+}
+
+export default async function ZhToolDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const tool = await getToolBySlug(slug);
+  if (!tool) return (
+    <div className='min-h-screen flex flex-col'>
+      <Header />
+      <main className='flex-1 flex items-center justify-center'><p className='text-muted-foreground'>工具未找到</p></main>
+      <Footer />
+    </div>
+  );
+  const categories = await getCategories();
+  const category = categories.find((c: any) => c.id === tool.category);
+  const affiliateLinks = await getAffiliateLinksByToolSlug(slug);
+  const prompts = await getPromptsByToolSlug(slug);
+  return (
+    <div className='min-h-screen flex flex-col'>
+      <Header />
+      <main className='flex-1 max-w-4xl mx-auto px-3 md:px-4 py-5 md:py-8 w-full'>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "首页", item: "https://heyaihub.com/" },
+                ...(category ? [{ "@type": "ListItem", position: 2, name: category.name, item: "https://heyaihub.com/category/" + category.id }] : []),
+              ],
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              name: tool.name,
+              description: tool.description,
+              url: tool.url,
+              applicationCategory: category?.name || "AI Tool",
+              operatingSystem: "Web",
+              offers: { "@type": "Offer", price: tool.price || "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+              aggregateRating: { "@type": "AggregateRating", ratingValue: String(tool.rating), bestRating: "5", worstRating: "1" },
+            }),
+          }}
+        />
+        <nav className='text-xs md:text-sm text-muted-foreground mb-4 md:mb-6'>
+          <Link href='/zh' className='hover:text-primary transition-colors'>首页</Link> {' > '}
+          {category ? <Link href={'/zh/category/' + category.id} className='hover:text-primary transition-colors'>{category.name}</Link> : '工具'} {' > '}
+          <span className='text-foreground font-medium'>{tool.name}</span>
+        </nav>
+        <div className='mb-5 md:mb-8'>
+          <h1 className='text-2xl md:text-3xl font-bold mb-2'>{tool.name}</h1>
+          <p className='text-sm md:text-lg text-muted-foreground'>{tool.description_zh || tool.description}</p>
+        </div>
+        <div className='flex items-center gap-2 mb-5 md:mb-6'>
+          <div className='flex'>{[1,2,3,4,5].map(s => (<Star key={s} className={s <= Math.round(tool.rating) ? 'fill-yellow-400 text-yellow-400' : 'text-muted'} />))}</div>
+          <span className='text-xs md:text-sm text-muted-foreground'>评分 {tool.rating}/5</span>
+        </div>
+        <div className='flex flex-wrap gap-3 mb-6 md:mb-8'>
+          {affiliateLinks.length > 0 ? (
+            <>
+              {affiliateLinks.map(link => (
+                <a key={link.id} id={'affiliate-link-' + link.id} href={'/api/track/affiliate?linkId=' + link.id} target='_blank' rel='noopener noreferrer' className='bg-green-600 text-white px-5 md:px-6 py-3 rounded-lg font-semibold hover:bg-green-700 flex items-center gap-2 text-sm transition-colors shadow-sm'>
+                  {link.label} <ExternalLink className='w-4 h-4' />
+                </a>
+              ))}
+              <a href={tool.url} target='_blank' rel='noopener noreferrer' className='bg-background border-2 border-border text-foreground px-4 py-3 rounded-lg font-medium hover:bg-muted/50 flex items-center gap-2 text-sm transition-colors'>
+                官方网站 <ExternalLink className='w-4 h-4' />
+              </a>
+            </>
+          ) : (
+            <a href={tool.url} target='_blank' rel='noopener noreferrer' className='bg-green-600 text-white px-5 md:px-6 py-3 rounded-lg font-semibold hover:bg-green-700 flex items-center gap-2 text-sm transition-colors shadow-sm'>
+              免费试用 {tool.name} <ExternalLink className='w-4 h-4' />
+            </a>
+          )}
+        </div>
+        <div className='grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8'>
+          <div className='bg-muted/50 rounded-lg p-3 md:p-4 border border-border'><div className='text-xs text-muted-foreground mb-1'>价格</div><div className='font-semibold text-sm text-foreground'>{tool.price}</div></div>
+          <div className='bg-muted/50 rounded-lg p-3 md:p-4 border border-border'><div className='text-xs text-muted-foreground mb-1'>分类</div><div className='font-semibold text-sm text-foreground'>{category?.name || tool.category}</div></div>
+          <div className='bg-muted/50 rounded-lg p-3 md:p-4 border border-border'><div className='text-xs text-muted-foreground mb-1'>评分</div><div className='font-semibold text-sm text-foreground'>{tool.rating}/5</div></div>
+          <div className='bg-muted/50 rounded-lg p-3 md:p-4 border border-border'><div className='text-xs text-muted-foreground mb-1'>更新时间</div><div className='font-semibold text-sm text-foreground'>{tool.updated || '2026'}</div></div>
+        </div>
+        {affiliateLinks.length > 0 && (
+          <div className='bg-green-50 dark:bg-green-950/20 rounded-xl p-4 border border-green-200 dark:border-green-900/40 mb-6 md:mb-8'>
+            <p className='text-xs text-green-800 dark:text-green-400 font-medium'>
+              💰 特惠活动进行中 — 点击上方任意按钮即可享受 {tool.name} 的专属优惠价格
+            </p>
+          </div>
+        )}
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8'>
+          <div className='border border-green-200 dark:border-green-900/40 rounded-xl p-4 md:p-5'><h2 className='font-semibold text-green-700 dark:text-green-400 mb-3 text-sm'>优点</h2>
+            <ul className='space-y-2'>{(tool.pros || []).map(p => (<li key={p} className='text-xs text-foreground flex items-start gap-2'><span className='text-green-600'>+</span> {p}</li>))}</ul>
+          </div>
+          <div className='border border-red-200 dark:border-red-900/40 rounded-xl p-4 md:p-5'><h2 className='font-semibold text-red-700 dark:text-red-400 mb-3 text-sm'>缺点</h2>
+            <ul className='space-y-2'>{(tool.cons || []).map(c => (<li key={c} className='text-xs text-foreground flex items-start gap-2'><span className='text-red-500'>-</span> {c}</li>))}</ul>
+          </div>
+        </div>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 md:mb-8'>
+          <div className='bg-blue-50 dark:bg-blue-950/30 rounded-xl p-4 border border-blue-200 dark:border-blue-900/40'><h2 className='font-semibold text-blue-900 dark:text-blue-300 mb-2 text-sm'>适合人群</h2><p className='text-xs text-blue-800 dark:text-blue-400'>{tool.for_whom}</p></div>
+          <div className='bg-muted/50 rounded-xl p-4 border border-border'><h2 className='font-semibold text-muted-foreground mb-2 text-sm'>不适合</h2><p className='text-xs text-muted-foreground'>{tool.not_for}</p></div>
+        </div>
+        {tool.alternatives && <div className='mb-5 md:mb-8'><h2 className='font-semibold mb-2 text-sm text-foreground'>类似工具</h2><p className='text-xs text-muted-foreground'>{tool.alternatives}</p></div>}
+        {prompts.length > 0 && (
+          <div className='mb-5 md:mb-8'>
+            <h2 className='font-semibold mb-4 text-base text-foreground'>{tool.name}</h2>
+            {prompts.map((p, i) => (
+              <PromptSection key={i} prompt={{ title: p.title, prompt_text: p.prompt_text, use_case: p.use_case }} index={i} />
+            ))}
+          </div>
+        )}
+        <AffiliateLinkClickTracker links={affiliateLinks} toolSlug={slug} />
+        <AdInContent />
+      </main>
+      <Footer />
+    </div>
+  );
+}

@@ -96,7 +96,7 @@ export default function AdminDashboard({
   loading: boolean;
 }) {
   const totalViews = stats?.total_views ?? 0;
-  const totalClicks = tools.reduce((s, t) => s + (t.click_count || 0), 0);
+  const totalClicks = stats?.tool_clicks?.reduce((s, c) => s + (c.count || 0), 0) ?? 0;
   const pendingSubs = subs.filter((s) => s.status === "pending").length;
 
   // Chart data from clicks

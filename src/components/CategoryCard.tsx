@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 interface CategoryCardProps { category: { id: string; name: string; icon: string; description: string; count: number }; }
 export default function CategoryCard({ category }: CategoryCardProps) {
-  const href = "/category/" + category.id;
+  const pathname = usePathname();
+  const prefix = pathname.startsWith("/zh") ? "/zh/category" : "/category";
+  const href = prefix + "/" + category.id;
   return (
     <Link href={href} className="block border border-gray-200 rounded-xl p-3 md:p-5 hover:shadow-md transition-shadow hover:border-blue-300 group">
       <div className="text-2xl md:text-3xl mb-1 md:mb-2">{category.icon}</div>

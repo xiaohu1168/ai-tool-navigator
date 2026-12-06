@@ -6,11 +6,14 @@ import AdBanner from "@/components/AdBanner";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { Metadata } from "next";
+import { getBlogPosts as dbGetBlogPosts } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Blog — AI Tools Insights, Rankings & Comparisons",
   description: "Expert guides, comparisons, and rankings of the best AI tools for coding, writing, design, SEO, marketing, and more.",
 };
+
+export const dynamic = "force-dynamic";
 
 interface BlogPost {
   id: string;
@@ -24,15 +27,8 @@ interface BlogPost {
 
 async function getBlogPosts(): Promise<BlogPost[]> {
   try {
-    const res = await fetch(
-      process.env.NEXT_PUBLIC_SITE_URL
-        ? `${process.env.NEXT_PUBLIC_SITE_URL}/api/blog`
-        : "http://localhost:3000/api/blog",
-      { next: { revalidate: 300 } }
-    );
-    if (!res.ok) return [];
-    const data = await res.json();
-    return Array.isArray(data) ? data : [];
+    const posts = await dbGetBlogPosts();
+    return posts as unknown as BlogPost[];
   } catch {
     return [];
   }

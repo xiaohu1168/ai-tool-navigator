@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Search, Star, ExternalLink, ArrowRight, ChevronRight, Eye, Clock } from "lucide-react";
 import { getFeaturedTools, getCategories, getAllTools, type Tool, type Category } from "@/lib/tools";
+import { getBlogPosts as dbGetBlogPosts } from "@/lib/db";
 
 interface HomeBlogPost {
   id: string;
@@ -40,14 +41,8 @@ const categoryGuideIcons: Record<string, { emoji: string; gradient: string }> = 
 
 async function getBlogPosts(): Promise<HomeBlogPost[]> {
   try {
-    const res = await fetch(process.env.NEXT_PUBLIC_SITE_URL
-      ? `${process.env.NEXT_PUBLIC_SITE_URL}/api/blog`
-      : "http://localhost:3000/api/blog",
-      { next: { revalidate: 300 } }
-    );
-    if (!res.ok) return [];
-    const data = await res.json();
-    return Array.isArray(data) ? data.slice(0, 3) : [];
+    const posts = await dbGetBlogPosts();
+    return (posts as unknown as HomeBlogPost[]).slice(0, 3);
   } catch {
     return [];
   }

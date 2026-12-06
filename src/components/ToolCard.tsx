@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Star, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +13,9 @@ interface ToolCardProps {
 
 export default function ToolCard({ tool }: ToolCardProps) {
   const hasValidUrl = tool.url && (tool.url.startsWith("http://") || tool.url.startsWith("https://"));
+  const pathname = usePathname();
+  const toolPrefix = pathname.startsWith("/zh") ? "/zh/tools" : "/tools";
+  const toolHref = `${toolPrefix}/${tool.slug}`;
 
   return (
     <article className="group relative border border-border/60 rounded-xl overflow-hidden hover:shadow-lg hover:border-primary/20 transition-all duration-200 bg-card" role="article" aria-label={`Tool: ${tool.name}`}>
@@ -20,7 +26,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
         {/* Header */}
         <div className="flex items-start justify-between gap-2 mb-2">
           <h3 className="font-semibold text-base md:text-lg group-hover:text-primary transition-colors line-clamp-1">
-            <Link href={`/tools/${tool.slug}`}>{tool.name}</Link>
+            <Link href={toolHref}>{tool.name}</Link>
           </h3>
           {tool.featured && (
             <Badge variant="secondary" className="bg-yellow-50 text-yellow-700 border-yellow-200 text-[10px] px-1.5 py-0 h-5" aria-label="Featured tool">
@@ -31,9 +37,9 @@ export default function ToolCard({ tool }: ToolCardProps) {
 
         {/* Description */}
         <p className="text-sm text-muted-foreground mb-3 line-clamp-2 leading-relaxed" aria-describedby={`desc-${tool.slug}`}>
-          {tool.description}
+          {pathname.startsWith("/zh") ? (tool.description_zh || tool.description) : tool.description}
         </p>
-        <span id={`desc-${tool.slug}`} className="sr-only">{tool.description}</span>
+        <span id={`desc-${tool.slug}`} className="sr-only">{tool.description_zh || tool.description}</span>
 
         {/* Rating */}
         <div className="flex items-center gap-1.5 mb-3" aria-label={`Rating: ${tool.rating} out of 5 stars`}>
@@ -62,7 +68,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
           <span className="text-xs font-medium text-muted-foreground">{tool.price}</span>
           <div className="flex items-center gap-2">
             <Link
-              href={`/tools/${tool.slug}`}
+              href={toolHref}
               className="text-xs font-medium text-primary hover:underline"
               aria-label={`Read full review of ${tool.name}`}
             >
@@ -80,7 +86,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
               </a>
             ) : (
               <Link
-                href={`/tools/${tool.slug}`}
+                href={toolHref}
                 className="flex items-center gap-1 text-xs font-medium text-muted-foreground"
                 aria-label={`View details for ${tool.name}`}
               >

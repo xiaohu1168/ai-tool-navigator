@@ -160,11 +160,12 @@ export async function incrementToolClick(slug: string) {
 }
 
 export async function getToolClicks(): Promise<{ slug: string; count: number }[]> {
-  return (await prisma.tool.findMany({
+  const tools = await prisma.tool.findMany({
     select: { slug: true, click_count: true },
     orderBy: { click_count: 'desc' },
     take: 50
-  })) as unknown as { slug: string; count: number }[];
+  });
+  return tools.map(t => ({ slug: t.slug, count: t.click_count }));
 }
 
 // --- Page View ---
@@ -195,17 +196,23 @@ export async function addSearchQuery(query: string, results: number) {
 export async function getPageStats() {
   const views = await prisma.pageView.count() as unknown as number;
   const tools = await getToolClicks();
-  const queries = await prisma.searchQuery.groupBy({
-    by: ['query'],
-    _count: { query: true },
-    orderBy: { _count: { query: 'desc' } },
-    take: 50
-  }) as unknown as { query: string; cnt: number }[];
+  // Fetch all search queries, count by query in JS
+  const allQueries = await prisma.searchQuery.findMany({
+    select: { query: true },
+  });
+  const queryCount: Record<string, number> = {};
+  for (const q of allQueries) {
+    queryCount[q.query] = (queryCount[q.query] || 0) + 1;
+  }
+  const topQueries = Object.entries(queryCount)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 50)
+    .map(([query, count]) => ({ query, count }));
 
   return {
     total_views: views,
     tool_clicks: tools,
-    search_queries: queries.map(q => ({ query: q.query, count: q.cnt }))
+    search_queries: topQueries,
   };
 }
 
