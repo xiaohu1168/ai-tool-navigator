@@ -74,8 +74,10 @@ async function subscribe(email: string): Promise<NextResponse> {
     data: { email },
   });
 
-  // Fire-and-forget: 发欢迎邮件，失败不影响订阅结果
-  sendWelcomeEmail(email).catch(() => {});
+  // 必须 await：Netlify Serverless 在响应返回后可能立刻冻结实例，
+  // fire-and-forget 的异步任务会被中断，导致欢迎邮件偶发丢失。
+  // sendWelcomeEmail 内部已捕获异常，不会影响订阅结果。
+  await sendWelcomeEmail(email);
 
   return NextResponse.json(
     { message: "Subscribed successfully!", email },

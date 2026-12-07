@@ -3,6 +3,7 @@ import { Eye } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AdBanner from "@/components/AdBanner";
+import NewsletterSubscribe from "@/components/NewsletterSubscribe";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { Metadata } from "next";
@@ -49,9 +50,14 @@ export default async function BlogPage() {
       <Header />
 
       <main className="flex-1 max-w-4xl mx-auto px-4 md:px-6 py-8 md:py-12">
-        <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold mb-2">Blog</h1>
-          <p className="text-muted-foreground">Insights, rankings, and comparisons for the AI tool landscape.</p>
+        <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl md:text-4xl font-bold mb-2">Blog</h1>
+            <p className="text-muted-foreground">Insights, rankings, and comparisons for the AI tool landscape.</p>
+          </div>
+          <div className="shrink-0">
+            <NewsletterSubscribe isZh={false} compact title="Get weekly updates" />
+          </div>
         </div>
 
         {posts.length === 0 && (
@@ -90,6 +96,13 @@ export default async function BlogPage() {
         </div>
 
         <AdBanner />
+
+        <div className="mt-8 rounded-xl border border-border/60 bg-card p-5 md:p-6 shadow-sm">
+          <NewsletterSubscribe
+            isZh={false}
+            title="Subscribe for weekly AI tool updates"
+          />
+        </div>
       </main>
 
       <Footer />

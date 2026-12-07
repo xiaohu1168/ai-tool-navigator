@@ -3,6 +3,7 @@ import { Eye } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AdBanner from "@/components/AdBanner";
+import NewsletterSubscribe from "@/components/NewsletterSubscribe";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { Metadata } from "next";
@@ -51,9 +52,14 @@ export default async function ZhBlogPage() {
       <Header />
 
       <main className="flex-1 max-w-4xl mx-auto px-4 md:px-6 py-8 md:py-12">
-        <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold mb-2">博客</h1>
-          <p className="text-muted-foreground">AI 工具领域的深度洞察、排名与对比评测。</p>
+        <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl md:text-4xl font-bold mb-2">博客</h1>
+            <p className="text-muted-foreground">AI 工具领域的深度洞察、排名与对比评测。</p>
+          </div>
+          <div className="shrink-0">
+            <NewsletterSubscribe isZh={true} compact title="订阅周报" />
+          </div>
         </div>
 
         {posts.length === 0 && (
@@ -92,6 +98,10 @@ export default async function ZhBlogPage() {
         </div>
 
         <AdBanner />
+
+        <div className="mt-8 rounded-xl border border-border/60 bg-card p-5 md:p-6 shadow-sm">
+          <NewsletterSubscribe isZh={true} title="订阅 AI 工具周报" />
+        </div>
       </main>
 
       <Footer />
