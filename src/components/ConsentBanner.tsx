@@ -25,6 +25,8 @@ export default function ConsentBanner() {
       try {
         localStorage.setItem("consent_ads", value);
       } catch { /* ignore */ }
+      // 通知广告组件立即响应（无需刷新页面）
+      window.dispatchEvent(new Event("consent-changed"));
       setShow(false);
       setConsent(value);
     }, 300);

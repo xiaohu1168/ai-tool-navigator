@@ -1,9 +1,18 @@
 /**
  * Google AdSense 配置
- * 将下面的 PUB-ID 替换为你自己的 AdSense 发布商 ID
- * 例如: "pub-1234567890123456"
+ * 环境变量可填 ca-pub-XXXX 或 pub-XXXX，统一规范化为 ca-pub-XXXX
+ * （AdSense 脚本的 client 参数要求带 ca- 前缀）
  */
-export const ADSENSE_PUB_ID = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "";
+function normalizePubId(raw: string): string {
+  const id = raw.trim();
+  if (id.startsWith("ca-pub-")) return id;
+  if (id.startsWith("pub-")) return `ca-${id}`;
+  return id;
+}
+
+export const ADSENSE_PUB_ID = normalizePubId(
+  process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || ""
+);
 
 // 广告单元 ID（可选，用于响应式广告）
 export const ADSENSE_AD_SLOT = process.env.NEXT_PUBLIC_ADSENSE_AD_SLOT || "";

@@ -3,14 +3,13 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "next-themes";
-import AdSenseScript from "@/components/AdSenseScript";
 import ConsentBanner from "@/components/ConsentBanner";
 import LocaleHtml from "@/components/LocaleHtml";
 import Script from "next/script";
 import Link from "next/link";
+import { ADSENSE_PUB_ID } from "@/lib/adsense";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
-const ADSENSE_PUB_ID = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "";
 
 export const metadata: Metadata = {
   title: {
@@ -90,7 +89,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Script>
           </>
         )}
-        <AdSenseScript />
+        {/* AdSense 脚本始终加载（SSR 可见，供 Google 爬虫识别），广告单元显示由 consent 控制 */}
+        {ADSENSE_PUB_ID && (
+          <Script
+            async
+            crossOrigin="anonymous"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_PUB_ID}`}
+            strategy="beforeInteractive"
+          />
+        )}
         {ADSENSE_PUB_ID && <meta name="google-adsense-account" content={ADSENSE_PUB_ID} />}
         {/* hreflang: EN ↔ ZH */}
         <link rel="alternate" hrefLang="en" href={process.env.NEXT_PUBLIC_SITE_URL || "https://heyaihub.com"} />

@@ -13,7 +13,7 @@ interface AdSlotProps {
 
 function AdSlot({
   className = "",
-  adFormat = "responsive",
+  adFormat = "auto",
   adLayoutKey,
   adSlot,
   showLabel = true,
@@ -21,9 +21,19 @@ function AdSlot({
   const adRef = useRef<HTMLDivElement>(null);
   const hasHydrated = useRef(false);
 
-  const [consent] = useState<string | null>(() => {
+  const [consent, setConsent] = useState<string | null>(() => {
     try { return localStorage.getItem("consent_ads"); } catch { return null; }
   });
+
+  // 用户当场点击 Accept/Decline 后同步状态，无需刷新页面
+  useEffect(() => {
+    const onConsentChange = () => {
+      try { setConsent(localStorage.getItem("consent_ads")); } catch { /* ignore */ }
+    };
+    window.addEventListener("consent-changed", onConsentChange);
+    return () => window.removeEventListener("consent-changed", onConsentChange);
+  }, []);
+
   useEffect(() => {
     if (!isAdSenseEnabled() || !adRef.current) return;
     if (consent !== "yes") return;
@@ -47,7 +57,8 @@ function AdSlot({
   if (adFormat) dataAttrs["data-ad-format"] = adFormat;
   if (adLayoutKey) dataAttrs["data-ad-layout-key"] = adLayoutKey;
 
-  const isEnabled = isAdSenseEnabled();
+  // 没有 slot ID 时 AdSense 无法填充广告单元，渲染占位而不是无效的 <ins>
+  const isEnabled = isAdSenseEnabled() && Boolean(slot);
 
   if (!isEnabled) return <div className={`my-6 ${className}`} style={{ minHeight: 200 }} aria-hidden />;
 
@@ -66,12 +77,7 @@ function AdSlot({
 export default function AdBanner(props: AdSlotProps) {
   return (
     <div className="my-6">
-      <AdSlot
-        className="max-w-4xl mx-auto"
-        adFormat="rectangle"
-        adLayoutKey="-+feed"
-        {...props}
-      />
+      <AdSlot className="max-w-4xl mx-auto" adFormat="auto" {...props} />
     </div>
   );
 }
@@ -81,7 +87,7 @@ export function AdSidebar(props: Omit<AdSlotProps, "showLabel">) {
     <div className="sticky top-24">
       <AdSlot
         className="max-w-xs mx-auto lg:mx-0"
-        adFormat="vertical"
+        adFormat="auto"
         showLabel={false}
         {...props}
       />
@@ -92,12 +98,7 @@ export function AdSidebar(props: Omit<AdSlotProps, "showLabel">) {
 export function AdInContent(props: AdSlotProps) {
   return (
     <div className="my-8 py-6 border-y border-gray-100">
-      <AdSlot
-        className="max-w-3xl mx-auto"
-        adFormat="responsive"
-        adLayoutKey="-+feed+2"
-        {...props}
-      />
+      <AdSlot className="max-w-3xl mx-auto" adFormat="auto" {...props} />
     </div>
   );
 }
