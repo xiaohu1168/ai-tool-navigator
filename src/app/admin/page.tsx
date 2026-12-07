@@ -8,6 +8,7 @@ import AdminSubmissions from "@/components/admin/AdminSubmissions";
 import AdminCategories from "@/components/admin/AdminCategories";
 import AdminAnalytics from "@/components/admin/AdminAnalytics";
 import AdminUsers from "@/components/admin/AdminUsers";
+import AdminSubscribers from "@/components/admin/AdminSubscribers";
 import AdminBlog from "@/components/admin/AdminBlog";
 import { toast } from "sonner";
 
@@ -84,6 +85,11 @@ interface DbUser {
   updatedAt: string;
 }
 
+interface Subscriber {
+  email: string;
+  created_at: string;
+}
+
 interface BlogPost {
   id: string;
   slug: string;
@@ -104,15 +110,16 @@ export default function AdminPage() {
   const [stats, setStats] = useState<PageStats | null>(null);
   const [users, setUsers] = useState<DbUser[]>([]);
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
+  const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [currentUserRole, setCurrentUserRole] = useState<string>("");
-  const [activeSection, setActiveSection] = useState<"overview" | "tools" | "submissions" | "categories" | "blog" | "analytics" | "users">("overview");
+  const [activeSection, setActiveSection] = useState<"overview" | "tools" | "submissions" | "categories" | "blog" | "analytics" | "users" | "subscribers">("overview");
 
   // Sync activeSection from URL hash on mount and hash change
   useEffect(() => {
-    const fromHash = (): "overview" | "tools" | "submissions" | "categories" | "blog" | "analytics" | "users" => {
+    const fromHash = (): "overview" | "tools" | "submissions" | "categories" | "blog" | "analytics" | "users" | "subscribers" => {
       const hash = window.location.hash.replace("#", "") as typeof activeSection;
-      if (["tools", "submissions", "categories", "blog", "analytics", "users"].includes(hash)) return hash;
+      if (["tools", "submissions", "categories", "blog", "analytics", "users", "subscribers"].includes(hash)) return hash;
       return "overview";
     };
     setActiveSection(fromHash());
@@ -133,7 +140,7 @@ export default function AdminPage() {
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      const [tRes, sRes, cRes, stRes, uRes, meRes, bRes] = await Promise.all([
+      const [tRes, sRes, cRes, stRes, uRes, meRes, bRes, subRes] = await Promise.all([
         authFetch("/api/tools"),
         authFetch("/api/admin-submissions"),
         authFetch("/api/categories"),
@@ -141,6 +148,7 @@ export default function AdminPage() {
         authFetch("/api/users"),
         authFetch("/api/auth/me"),
         authFetch("/api/blog"),
+        authFetch("/api/subscribers"),
       ]);
 
       if (!tRes.ok || !sRes.ok || !cRes.ok || !stRes.ok) {
@@ -153,9 +161,10 @@ export default function AdminPage() {
         return;
       }
 
-      const [t, s, c, st, usersData, meData, bData] = await Promise.all([
+      const [t, s, c, st, usersData, meData, bData, subData] = await Promise.all([
         tRes.json(), sRes.json(), cRes.json(), stRes.json(),
         uRes.json(), meRes.json(), bRes.json(),
+        subRes.ok ? subRes.json() : Promise.resolve([]),
       ]);
 
       setTools(t);
@@ -164,6 +173,7 @@ export default function AdminPage() {
       setStats(st as PageStats);
       setUsers(usersData as DbUser[]);
       setBlogPosts(bData as BlogPost[]);
+      setSubscribers(Array.isArray(subData) ? (subData as Subscriber[]) : []);
       setCurrentUserId((meData as DbUser | null)?.id ?? null);
       setCurrentUserRole((meData as DbUser | null)?.role ?? "");
     } catch {
@@ -286,6 +296,7 @@ export default function AdminPage() {
           subs={subs}
           cats={cats}
           stats={stats}
+          subscribersCount={subscribers.length}
           loading={loading}
         />
       )}
@@ -338,6 +349,14 @@ export default function AdminPage() {
           posts={blogPosts}
           onSave={handleSaveBlogPost}
           onDelete={handleDeleteBlogPost}
+          loading={loading}
+        />
+      )}
+
+      {activeSection === "subscribers" && (
+        <AdminSubscribers
+          subscribers={subscribers}
+          total={subscribers.length}
           loading={loading}
         />
       )}

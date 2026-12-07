@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation';
-import { getToolBySlug, getCategories, type Category, getAffiliateLinksByToolSlug, getPromptsByToolSlug, type AffiliateLink, type Prompt } from '@/lib/tools';
+import { getToolBySlug, getCategories, type Category, getAffiliateLinksByToolSlug, getPromptsByToolSlug, type AffiliateLink, type Prompt, getAllTools } from '@/lib/tools';
+import ToolCard from '@/components/ToolCard';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import AdInContent from '@/components/AdBanner';
+import SponsoredSlot from '@/components/SponsoredSlot';
 import { CopyButton, PromptSection } from '@/components/PromptSection';
 import AffiliateLinkClickTracker from '@/components/AffiliateLinkClickTracker';
 import { Star, ExternalLink } from 'lucide-react';
@@ -47,6 +49,17 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ slu
   const category = categories.find((c: any) => c.id === tool.category);
   const affiliateLinks = await getAffiliateLinksByToolSlug(slug);
   const prompts = await getPromptsByToolSlug(slug);
+  const allTools = await getAllTools();
+  const relatedTools = allTools.filter((t) => t.category === tool.category && t.slug !== slug).slice(0, 3);
+
+  // Build a map of tool name (lowercase) → slug for linking alternatives
+  const toolNameToSlug = new Map(allTools.map((t) => [t.name.toLowerCase(), t.slug]));
+  const altNames = tool.alternatives ? tool.alternatives.split(/,\s*/).map((s) => s.trim()).filter(Boolean) : [];
+  const altLinks = altNames.map((name) => {
+    const slug = toolNameToSlug.get(name.toLowerCase()) || null;
+    return { name, slug };
+  });
+
   return (
     <div className='min-h-screen flex flex-col'>
       <Header />
@@ -101,12 +114,12 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ slu
                   {link.label} <ExternalLink className='w-4 h-4' />
                 </a>
               ))}
-              <a href={tool.url} target='_blank' rel='noopener noreferrer' className='bg-background border-2 border-border text-foreground px-4 py-3 rounded-lg font-medium hover:bg-muted/50 flex items-center gap-2 text-sm transition-colors'>
+              <a href={`/api/track/click?slug=${slug}`} target='_blank' rel='noopener noreferrer' className='bg-background border-2 border-border text-foreground px-4 py-3 rounded-lg font-medium hover:bg-muted/50 flex items-center gap-2 text-sm transition-colors'>
                 Official Site <ExternalLink className='w-4 h-4' />
               </a>
             </>
           ) : (
-            <a href={tool.url} target='_blank' rel='noopener noreferrer' className='bg-green-600 text-white px-5 md:px-6 py-3 rounded-lg font-semibold hover:bg-green-700 flex items-center gap-2 text-sm transition-colors shadow-sm'>
+            <a href={`/api/track/click?slug=${slug}`} target='_blank' rel='noopener noreferrer' className='bg-green-600 text-white px-5 md:px-6 py-3 rounded-lg font-semibold hover:bg-green-700 flex items-center gap-2 text-sm transition-colors shadow-sm'>
               Try {tool.name} Free <ExternalLink className='w-4 h-4' />
             </a>
           )}
@@ -136,13 +149,45 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ slu
           <div className='bg-blue-50 dark:bg-blue-950/30 rounded-xl p-4 border border-blue-200 dark:border-blue-900/40'><h2 className='font-semibold text-blue-900 dark:text-blue-300 mb-2 text-sm'>Best For</h2><p className='text-xs text-blue-800 dark:text-blue-400'>{tool.for_whom}</p></div>
           <div className='bg-muted/50 rounded-xl p-4 border border-border'><h2 className='font-semibold text-muted-foreground mb-2 text-sm'>Not For</h2><p className='text-xs text-muted-foreground'>{tool.not_for}</p></div>
         </div>
-        {tool.alternatives && <div className='mb-5 md:mb-8'><h2 className='font-semibold mb-2 text-sm text-foreground'>Similar Tools</h2><p className='text-xs text-muted-foreground'>{tool.alternatives}</p></div>}
+        <SponsoredSlot />
+        {altLinks.length > 0 && (
+          <div className='mb-5 md:mb-8'>
+            <h2 className='font-semibold mb-2 text-sm text-foreground'>Similar Tools</h2>
+            <div className='flex flex-wrap gap-2'>
+              {altLinks.map((alt) => (
+                alt.slug ? (
+                  <Link
+                    key={alt.name}
+                    href={`/tools/${alt.slug}`}
+                    className='text-xs bg-muted text-foreground px-3 py-1.5 rounded-full hover:bg-primary/10 hover:text-primary transition-colors'
+                  >
+                    {alt.name}
+                  </Link>
+                ) : (
+                  <span key={alt.name} className='text-xs bg-muted text-muted-foreground px-3 py-1.5 rounded-full'>
+                    {alt.name}
+                  </span>
+                )
+              ))}
+            </div>
+          </div>
+        )}
         {prompts.length > 0 && (
           <div className='mb-5 md:mb-8'>
             <h2 className='font-semibold mb-4 text-base text-foreground'>{tool.name}</h2>
             {prompts.map((p, i) => (
               <PromptSection key={i} prompt={{ title: p.title, prompt_text: p.prompt_text, use_case: p.use_case }} index={i} />
             ))}
+          </div>
+        )}
+        {relatedTools.length > 0 && (
+          <div className="mb-6 md:mb-8">
+            <h2 className="text-base font-semibold mb-4 text-foreground">You might also like</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {relatedTools.map((t) => (
+                <ToolCard key={t.id} tool={t} />
+              ))}
+            </div>
           </div>
         )}
         <AffiliateLinkClickTracker links={affiliateLinks} toolSlug={slug} />

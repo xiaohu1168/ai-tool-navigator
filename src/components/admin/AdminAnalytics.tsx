@@ -69,7 +69,6 @@ export default function AdminAnalytics({
     );
   }
 
-  const totalViews = stats?.total_views ?? 0;
   const totalClicks = (stats?.tool_clicks ?? []).reduce((s, c) => s + (c.count ?? 0), 0);
   const uniqueSearches = (stats?.search_queries ?? []).length;
 
@@ -89,7 +88,7 @@ export default function AdminAnalytics({
       <div>
         <h1 className="text-2xl font-bold text-foreground">Analytics</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Track page views, tool clicks, and search trends
+          Tool clicks and search trends. Page views are tracked in Google Analytics.
         </p>
       </div>
 
@@ -102,8 +101,15 @@ export default function AdminAnalytics({
                 <Eye className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-2xl font-bold">{totalViews.toLocaleString()}</p>
-                <p className="text-xs text-muted-foreground">Total Page Views</p>
+                <p className="text-sm font-semibold text-foreground">Google Analytics</p>
+                <a
+                  href="https://analytics.google.com/analytics/web/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-primary hover:underline"
+                >
+                  Open GA4 reports →
+                </a>
               </div>
             </div>
           </CardContent>

@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Star, ExternalLink } from "lucide-react";
+import { Star, ExternalLink, Bookmark, BookmarkCheck } from "lucide-react";
+import { useState, useEffect } from "react";
+import { getBookmarkedTools, toggleBookmark, isBookmarked } from "@/lib/bookmarks";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Tool } from "@/lib/tools";
@@ -16,6 +18,16 @@ export default function ToolCard({ tool }: ToolCardProps) {
   const pathname = usePathname();
   const toolPrefix = pathname.startsWith("/zh") ? "/zh/tools" : "/tools";
   const toolHref = `${toolPrefix}/${tool.slug}`;
+  const [bookmarked, setBookmarked] = useState(false);
+
+  useEffect(() => {
+    setBookmarked(isBookmarked(tool.slug));
+  }, [tool.slug]);
+
+  const handleToggleBookmark = () => {
+    setBookmarked(!isBookmarked(tool.slug));
+    toggleBookmark(tool.slug);
+  };
 
   return (
     <article className="group relative border border-border/60 rounded-xl overflow-hidden hover:shadow-lg hover:border-primary/20 transition-all duration-200 bg-card" role="article" aria-label={`Tool: ${tool.name}`}>
@@ -28,11 +40,27 @@ export default function ToolCard({ tool }: ToolCardProps) {
           <h3 className="font-semibold text-base md:text-lg group-hover:text-primary transition-colors line-clamp-1">
             <Link href={toolHref}>{tool.name}</Link>
           </h3>
-          {tool.featured && (
-            <Badge variant="secondary" className="bg-yellow-50 text-yellow-700 border-yellow-200 text-[10px] px-1.5 py-0 h-5" aria-label="Featured tool">
-              Featured
-            </Badge>
-          )}
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            {tool.featured && (
+              <Badge variant="secondary" className="bg-yellow-50 text-yellow-700 border-yellow-200 text-[10px] px-1.5 py-0 h-5" aria-label="Featured tool">
+                Featured
+              </Badge>
+            )}
+            <button
+              type="button"
+              onClick={handleToggleBookmark}
+              aria-label={bookmarked ? "Remove from bookmarks" : "Add to bookmarks"}
+              className={`p-1.5 rounded-md transition-colors ${
+                bookmarked ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {bookmarked ? (
+                <BookmarkCheck className="w-4 h-4 fill-primary/20" />
+              ) : (
+                <Bookmark className="w-4 h-4" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Description */}
@@ -76,7 +104,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
             </Link>
             {hasValidUrl ? (
               <a
-                href={tool.url}
+                href={`/api/track/click?slug=${encodeURIComponent(tool.slug)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"

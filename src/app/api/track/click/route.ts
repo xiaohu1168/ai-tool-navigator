@@ -1,38 +1,40 @@
 import { NextResponse } from "next/server";
-import { incrementToolClick } from "@/lib/db";
+import { getToolBySlug, incrementToolClick } from "@/lib/db";
 
+/**
+ * Outbound tool click tracking.
+ *
+ * GET /api/track/click?slug=xxx
+ * Increments Tool.click_count, then redirects to the tool's website.
+ * The redirect target is looked up from the database by slug, so this
+ * endpoint cannot be abused as an open redirect.
+ */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const slug = searchParams.get("slug");
-  if (!slug) return NextResponse.json({ error: "Missing slug" }, { status: 400 });
-  
+  const home = new URL("/", request.url);
+
+  if (!slug) return NextResponse.redirect(home);
+
   try {
+    const tool = await getToolBySlug(slug);
+    if (!tool) return NextResponse.redirect(home);
+
+    // Await the increment: Netlify Serverless may freeze the instance
+    // immediately after the response is returned.
     await incrementToolClick(slug);
-  } catch {
-    // Silently ignore — don't break the user experience
-  }
-  
-  // Look for redirect URL in query
-  const { searchParams: origSearchParams } = new URL(request.url);
-  const redirect = origSearchParams.get("redirect");
-  if (redirect) {
-    // Open redirect protection: validate redirect URL is on the same origin
+
     try {
-      const redirectUrl = new URL(redirect);
-      // Reject protocol-relative (//evil.com) and absolute URLs to other domains
-      if (redirectUrl.protocol !== "http:" && redirectUrl.protocol !== "https:") {
-        return NextResponse.redirect(new URL("/", request.url));
+      const target = new URL(tool.url);
+      if (target.protocol === "http:" || target.protocol === "https:") {
+        return NextResponse.redirect(target);
       }
-      // Compare hostname+protocol against the request's origin
-      const requestOrigin = new URL(request.url).origin;
-      if (redirectUrl.origin !== requestOrigin) {
-        return NextResponse.redirect(new URL("/", request.url));
-      }
-      return NextResponse.redirect(redirectUrl);
     } catch {
-      return NextResponse.redirect(new URL("/", request.url));
+      // Invalid tool.url — fall through to home
     }
+    return NextResponse.redirect(home);
+  } catch (err) {
+    console.error("[track/click] failed:", err);
+    return NextResponse.redirect(home);
   }
-  
-  return NextResponse.redirect(new URL("/", request.url));
 }

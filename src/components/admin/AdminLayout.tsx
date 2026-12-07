@@ -12,6 +12,7 @@ import {
   Users,
   LogOut,
   FileText,
+  Mail,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -53,6 +54,7 @@ const navItems = (
     { id: "categories", label: "Categories", icon: <FolderOpen className="w-4 h-4" />, href: "/admin#categories", minRole: "ADMIN" },
     { id: "blog", label: "Blog", icon: <FileText className="w-4 h-4" />, href: "/admin#blog", minRole: "ADMIN" },
     { id: "analytics", label: "Analytics", icon: <BarChart3 className="w-4 h-4" />, href: "/admin#analytics", minRole: "ADMIN" },
+    { id: "subscribers", label: "Mail List", icon: <Mail className="w-4 h-4" />, href: "/admin#subscribers", minRole: "ADMIN" },
     { id: "users", label: "Users", icon: <Users className="w-4 h-4" />, href: "/admin#users", minRole: "ADMIN" },
   ].filter((item) => {
     // If no minRole specified, show to all
