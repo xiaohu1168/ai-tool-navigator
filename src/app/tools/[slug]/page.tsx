@@ -91,7 +91,13 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ slu
               applicationCategory: category?.name || "AI Tool",
               operatingSystem: "Web",
               offers: { "@type": "Offer", price: tool.price || "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
-              aggregateRating: { "@type": "AggregateRating", ratingValue: String(tool.rating), bestRating: "5", worstRating: "1" },
+              review: {
+                "@type": "Review",
+                reviewRating: { "@type": "Rating", ratingValue: String(tool.rating), bestRating: "5", worstRating: "1" },
+                author: { "@type": "Organization", name: "Hey AI Hub" },
+                publisher: { "@type": "Organization", name: "Hey AI Hub" },
+                reviewBody: `Editorial rating from the Hey AI Hub team: ${tool.rating} out of 5.`,
+              },
             }),
           }}
         />

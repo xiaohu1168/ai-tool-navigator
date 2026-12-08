@@ -98,7 +98,13 @@ export default async function ZhToolDetailPage({ params }: { params: Promise<{ s
               applicationCategory: category?.name || "AI Tool",
               operatingSystem: "Web",
               offers: { "@type": "Offer", price: tool.price || "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
-              aggregateRating: { "@type": "AggregateRating", ratingValue: String(tool.rating), bestRating: "5", worstRating: "1" },
+              review: {
+                "@type": "Review",
+                reviewRating: { "@type": "Rating", ratingValue: String(tool.rating), bestRating: "5", worstRating: "1" },
+                author: { "@type": "Organization", name: "Hey AI Hub" },
+                publisher: { "@type": "Organization", name: "Hey AI Hub" },
+                reviewBody: `Hey AI Hub 编辑团队评分：${tool.rating}/5。`,
+              },
             }),
           }}
         />
