@@ -3,7 +3,7 @@ import Footer from '@/components/layout/Footer';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '编辑政策 — Hey AI Hub',
+  title: '编辑政策',
   description: 'Hey AI Hub 的编辑政策：评测流程、评分体系与广告政策。',
 };
 

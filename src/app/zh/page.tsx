@@ -51,7 +51,7 @@ async function getBlogPosts(): Promise<HomeBlogPost[]> {
 }
 
 export const metadata: { title: string; description: string } = {
-  title: "Hey AI Hub 中文版 — 精选 AI 工具目录",
+  title: "AI 工具导航 — 精选 AI 工具目录",
   description: "发现、比较并选择最适合编码、写作、设计、SEO 等领域的 AI 工具。",
 };
 

@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 
   return {
-    title: `${post.title_zh || post.title} | Hey AI Hub`,
+    title: post.title_zh || post.title,
     description: (post.content_zh || post.content).replace(/\*\*/g, '').replace(/#{1,6}\s/g, '').substring(0, 160).trim() + '...',
     robots,
     openGraph: {

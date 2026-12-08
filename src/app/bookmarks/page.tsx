@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "My Bookmarks — Hey AI Hub",
+  title: "My Bookmarks",
   description: "Your saved AI tools, stored in your browser.",
 };
 

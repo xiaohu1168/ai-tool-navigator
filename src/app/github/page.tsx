@@ -6,7 +6,7 @@ import GithubHubView from "@/components/github/GithubHubView";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://heyaihub.com";
 
 export const metadata: Metadata = {
-  title: "GitHub Open-Source AI Rankings — Updated Weekly | Hey AI Hub",
+  title: "GitHub Open-Source AI Rankings — Updated Weekly",
   description:
     "A curated, weekly-updated leaderboard of the most-starred open-source AI projects for coding, agents, local LLMs, and RAG. Compare stars, forks, licenses, and recent activity.",
   alternates: {

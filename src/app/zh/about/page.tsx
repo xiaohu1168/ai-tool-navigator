@@ -2,7 +2,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 
 export const metadata: { title: string; description: string } = {
-  title: "关于 Hey AI Hub — 精选 AI 工具目录",
+  title: "关于我们 — 精选 AI 工具目录",
   description: "了解 Hey AI Hub 如何人工评测、筛选并为你呈现最实用的 AI 工具。",
 };
 

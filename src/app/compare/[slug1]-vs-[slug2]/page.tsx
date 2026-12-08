@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const page = await getComparePageBySlug(slug);
   if (!page) return { title: 'Comparison Not Found' };
-  return { title: page.title + ' | Hey AI Hub', description: 'Compare two AI tools side by side' };
+  return { title: page.title, description: 'Compare two AI tools side by side' };
 }
 
 /**

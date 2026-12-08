@@ -24,9 +24,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { category } = await params;
   const content = githubCategoryContent[category];
-  if (!content) return { title: "GitHub Ranking | Hey AI Hub" };
+  if (!content) return { title: "GitHub Ranking" };
   return {
-    title: `${content.title} — GitHub Open-Source AI Rankings | Hey AI Hub`,
+    title: `${content.title} — GitHub Open-Source AI Rankings`,
     description: content.subtitle,
     alternates: {
       canonical: `${SITE}/github/${category}`,

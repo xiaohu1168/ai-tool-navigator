@@ -3,7 +3,7 @@ import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "常见问题 — Hey AI Hub",
+  title: "常见问题",
   description: "关于 Hey AI Hub 的一切：工具评选方式、评分标准、联盟链接与联系我们。",
 };
 

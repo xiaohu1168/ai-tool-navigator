@@ -3,7 +3,7 @@ import Footer from '@/components/layout/Footer';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '服务条款 — Hey AI Hub',
+  title: '服务条款',
   description: 'Hey AI Hub 服务条款：网站使用规则、内容知识产权、联盟链接与责任限制。',
 };
 
