@@ -120,6 +120,7 @@ export default async function ZhBlogPostPage({ params }: { params: Promise<{ slu
               url: `https://heyaihub.com/zh/blog/${post.slug}`,
               datePublished: post.date,
               dateModified: post.date,
+              image: [`https://heyaihub.com/api/og?type=blog&title=${encodeURIComponent(post.title_zh || post.title)}`],
               author: { "@type": "Organization", name: "Hey AI Hub" },
               publisher: { "@type": "Organization", name: "Hey AI Hub", url: "https://heyaihub.com" },
               articleSection: zhBlogCategory(post.category),

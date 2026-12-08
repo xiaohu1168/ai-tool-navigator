@@ -96,6 +96,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               url: `https://heyaihub.com/blog/${post.slug}`,
               datePublished: post.date,
               dateModified: post.date,
+              image: [`https://heyaihub.com/api/og?type=blog&title=${encodeURIComponent(post.title)}`],
               author: { "@type": "Organization", name: "Hey AI Hub" },
               publisher: { "@type": "Organization", name: "Hey AI Hub", url: "https://heyaihub.com" },
               articleSection: post.category,
