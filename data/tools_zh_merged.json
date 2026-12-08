@@ -742,5 +742,17 @@
     "description_zh": "Phind 是一款面向开发者的 AI 搜索引擎，答案对代码内容有深度理解，并支持代码感知的搜索体验。专注细分领域，通用研究场景不如其他工具全面。",
     "for_whom_zh": "搜索代码解决方案的开发者",
     "not_for_zh": "通用研究"
+  },
+  {
+    "slug": "seo-wizard",
+    "description_zh": "一款强大的 AI SEO 工具。",
+    "for_whom_zh": "普通用户",
+    "not_for_zh": "企业团队"
+  },
+  {
+    "slug": "codepilot-ai",
+    "description_zh": "一款强大的 AI 编程工具。",
+    "for_whom_zh": "普通用户",
+    "not_for_zh": "企业团队"
   }
 ]

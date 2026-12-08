@@ -70,12 +70,20 @@ src/
 - **UI**: Tailwind CSS + shadcn/ui
 - **图标**: Lucide React
 
+## 🐙 GitHub 开源榜单
+- `/github` — AI 编程、Agent、本地大模型、RAG 四个分类的精选开源项目榜单（中英文）
+- 数据文件：`data/github_repos_seed.json`（人工精选）→ `data/github_rankings.json`（每周快照）
+- 每周一由 `.github/workflows/refresh-github-rankings.yml` 自动刷新 star、许可证与提交时间
+- 运维与扩展说明见 [docs/github-rankings.md](docs/github-rankings.md)
+
 ## 🛠 可用脚本
 - `npm run dev` - 启动开发服务器
 - `npm run build` - 构建生产版本
 - `npm run start` - 启动生产服务器
 - `npx prisma db push` - 同步数据库模式
 - `npx prisma generate` - 生成 Prisma 客户端
+- `node scripts/github/refresh.js` - 手动刷新 GitHub 榜单快照
+- `node scripts/github/build-charts.js` - 重建文章图表（仅在更新文章时运行）
 
 ## 📖 文档
 - [数据库配置指南](./DATABASE_SETUP_GUIDE.md)

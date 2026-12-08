@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
+import { referrerHostname } from "@/lib/url";
 
 interface Submission {
   id: string;
@@ -22,6 +23,10 @@ interface Submission {
   price: string | null;
   tags: string | null;
   status: string;
+  email?: string | null;
+  ip?: string | null;
+  user_agent?: string | null;
+  referrer?: string | null;
   created_at: string;
 }
 
@@ -90,6 +95,7 @@ export default function AdminSubmissions({
       <div className="space-y-3">
         {filtered.map((sub) => {
           const cat = categories.find((c) => c.id === sub.category_id);
+          const source = referrerHostname(sub.referrer);
           return (
             <Card key={sub.id} className="border-border/60 hover:shadow-sm transition-shadow">
               <CardContent className="p-4 md:p-5">
@@ -126,6 +132,16 @@ export default function AdminSubmissions({
                       )}
                       {cat && <span>Category: {cat.name}</span>}
                       {sub.price && <span>Price: {sub.price}</span>}
+                      {sub.email && (
+                        <span>
+                          Email:{" "}
+                          <a href={`mailto:${sub.email}`} className="text-primary hover:underline">
+                            {sub.email}
+                          </a>
+                        </span>
+                      )}
+                      {source && <span>From: {source}</span>}
+                      {sub.ip && <span title={sub.user_agent || undefined}>IP: {sub.ip}</span>}
                       <span>{new Date(sub.created_at).toLocaleDateString()}</span>
                     </div>
                   </div>

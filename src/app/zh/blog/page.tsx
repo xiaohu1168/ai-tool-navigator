@@ -8,6 +8,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { Metadata } from "next";
 import { getBlogPosts as dbGetBlogPosts } from "@/lib/db";
+import { formatPostDate } from "@/lib/format";
+import { zhBlogCategory } from "@/lib/blogCategories";
 
 export const metadata: Metadata = {
   title: "博客 — AI 工具洞察、排名与对比评测",
@@ -75,9 +77,11 @@ export default async function ZhBlogPage() {
                 <CardContent className="p-5 md:p-6">
                   <div className="flex items-center gap-3 mb-3">
                     <Badge variant="secondary" className={categoryBadge[post.category] || "bg-muted text-muted-foreground"}>
-                      {post.category}
+                      {zhBlogCategory(post.category)}
                     </Badge>
-                    <span className="text-xs text-muted-foreground">{post.date}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {formatPostDate(post.date, true)}
+                    </span>
                     <span className="text-xs text-muted-foreground flex items-center gap-1 ml-auto">
                       <Eye className="w-3 h-3" /> {post.views}
                     </span>

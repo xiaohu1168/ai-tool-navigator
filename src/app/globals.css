@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@plugin "@tailwindcss/typography";
+
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -31,6 +33,10 @@
   /* Neutral palette */
   --background: #ffffff;
   --foreground: #0f172a;
+  --card: #ffffff;
+  --card-fg: #0f172a;
+  --popover: #ffffff;
+  --popover-fg: #0f172a;
   --muted: #f1f5f9;
   --muted-fg: #64748b;
   --accent: #f8fafc;
@@ -76,6 +82,10 @@
 .dark {
   --background: #0f172a;
   --foreground: #f1f5f9;
+  --card: #1e293b;
+  --card-fg: #f1f5f9;
+  --popover: #1e293b;
+  --popover-fg: #f1f5f9;
   --muted: #1e293b;
   --muted-fg: #94a3b8;
   --accent: #1e293b;
@@ -95,6 +105,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-fg);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-fg);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-fg);
   --color-accent: var(--accent);

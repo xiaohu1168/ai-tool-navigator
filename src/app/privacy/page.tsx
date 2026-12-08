@@ -17,7 +17,7 @@ export default function PrivacyPage() {
             <li><strong>Non-personally identifiable information</strong> — server log data including your IP address, browser type, operating system, referring URLs, and pages visited. This data is used to understand traffic and improve site performance.</li>
             <li><strong>Analytics data</strong> — we use Google Analytics to track how visitors interact with the site (pages viewed, time on site, search queries). Google Analytics sets its own cookies to recognize your browser or device.</li>
             <li><strong>Advertising data</strong> — we display ads served by Google AdSense. AdSense may set cookies, including a DoubleClick cookie (DRT), to serve ads relevant to you. Google's use of these cookies is governed by Google's own privacy policy (google.com/policies/privacy).</li>
-            <li><strong>Submissions</strong> — if you submit a tool via our form, we store the tool name, URL, description, category, and tags you provide. We do not ask for your name or email. Submissions are held for editorial review before publication.</li>
+            <li><strong>Submissions</strong> — if you submit a tool via our form, we store the tool name, URL, description, category, and tags you provide, plus an optional email address if you choose to include one (used only to contact you about the submission). We also record basic technical data — IP address, browser user agent, and referring page — to prevent spam and abuse. Submissions are held for editorial review before publication.</li>
           </ul>
 
           <h2 className="text-xl font-semibold text-foreground">Cookies</h2>
@@ -53,7 +53,7 @@ export default function PrivacyPage() {
             <li><strong>Right to object</strong> — object to processing (e.g. disable AdSense/Analytics cookies via our consent banner).</li>
             <li><strong>Data portability</strong> — request a portable copy of your data.</li>
           </ul>
-          <p>To exercise any of these rights, or to ask any privacy question, email <a href="mailto:hello@heyaihub.com" className="underline">hello@heyaihub.com</a>. We respond within 30 days.</p>
+          <p>To exercise any of these rights, or to ask any privacy question, email <a href="mailto:wangxiaoping618@gmail.com" className="underline">wangxiaoping618@gmail.com</a>. We respond within 30 days.</p>
 
           <h2 className="text-xl font-semibold text-foreground">Changes to This Policy</h2>
           <p>We may update this policy from time to time. Changes will be posted on this page with an updated &quot;Last updated&quot; date. Continued use of the site after changes constitutes acceptance of the new policy.</p>

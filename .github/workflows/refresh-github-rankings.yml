@@ -1,0 +1,42 @@
+name: Refresh GitHub rankings
+
+on:
+  schedule:
+    # Every Monday at 03:17 UTC — off the hour to avoid GitHub's busy window.
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch latest stars and append snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/github/refresh.js
+
+      # Article charts are pinned to the article's snapshot date. Regenerate them
+      # with `node scripts/github/build-charts.js` only when updating the articles.
+      - name: Commit updated snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github_rankings.json
+          if git diff --cached --quiet; then
+            echo "No ranking changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: refresh GitHub rankings snapshot"
+          git push

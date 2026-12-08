@@ -1,4 +1,4 @@
-﻿import { getAllTools as dbGetAllTools, getToolsByCategory as dbGetByCat, getToolBySlug as dbGetBySlug, searchTools as dbSearch, getFeaturedTools as dbGetFeatured, getCategories as dbGetCats } from "./db";
+﻿import { getAllTools as dbGetAllTools, getToolsByCategory as dbGetByCat, getToolBySlug as dbGetBySlug, searchTools as dbSearch, getFeaturedTools as dbGetFeatured, getCategories as dbGetCats, getLatestTools as dbGetLatest, getMostClickedTools as dbGetMostClicked, getToolCount as dbGetToolCount, getCategoryCounts as dbGetCategoryCounts } from "./db";
 import { prisma } from "./db";
 
 export interface Tool {
@@ -8,6 +8,7 @@ export interface Tool {
   tags: string[]; pros: string[]; cons: string[];
   for_whom: string; not_for: string; alternatives: string;
   privacy?: string; updated?: string; category?: string;
+  click_count?: number; created_at?: string | null;
 }
 
 export interface AffiliateLink {
@@ -86,6 +87,10 @@ function toTool(db: unknown): Tool {
     updated: getField(o, 'updated', undefined) as string | undefined,
     category: String(getField(o, 'category_id', '')),
     description_zh: getField(o, 'description_zh', null) as string | null,
+    click_count: typeof o.click_count === 'number' ? (o.click_count as number) : 0,
+    created_at: o.created_at
+      ? new Date(o.created_at as string | Date).toISOString()
+      : null,
   };
 }
 
@@ -130,6 +135,28 @@ export async function searchTools(query: string): Promise<Tool[]> {
 export async function getFeaturedTools(count = 6): Promise<Tool[]> {
   try { const db = await dbGetFeatured(count); return db.map(toTool).filter(Boolean) as Tool[]; }
   catch { return []; }
+}
+
+export async function getLatestTools(count = 6): Promise<Tool[]> {
+  try { const db = await dbGetLatest(count); return db.map(toTool).filter(Boolean) as Tool[]; }
+  catch { return []; }
+}
+
+export async function getMostClickedTools(count = 6): Promise<Tool[]> {
+  try { const db = await dbGetMostClicked(count); return db.map(toTool).filter(Boolean) as Tool[]; }
+  catch { return []; }
+}
+
+export async function getToolCount(): Promise<number> {
+  try { return await dbGetToolCount(); }
+  catch { return 0; }
+}
+
+export async function getCategoryCounts(): Promise<Record<string, number>> {
+  try {
+    const rows = await dbGetCategoryCounts();
+    return Object.fromEntries(rows.map((r) => [r.category_id, r.count]));
+  } catch { return {}; }
 }
 
 export async function getAffiliateLinksByToolSlug(slug: string): Promise<AffiliateLink[]> {

@@ -55,7 +55,7 @@ export default function TermsPage() {
           <p>If any provision of these Terms is held to be unenforceable, that provision will be modified to the minimum extent necessary to make it enforceable, and the remaining provisions will continue in full effect.</p>
 
           <h2 className="text-xl font-semibold text-foreground">13. Contact</h2>
-          <p>Questions about these Terms can be sent to <a href="mailto:hello@heyaihub.com" className="underline">hello@heyaihub.com</a>.</p>
+          <p>Questions about these Terms can be sent to <a href="mailto:wangxiaoping618@gmail.com" className="underline">wangxiaoping618@gmail.com</a>.</p>
         </div>
       </main>
       <Footer />

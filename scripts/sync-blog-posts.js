@@ -30,8 +30,12 @@ const newData4 = JSON.parse(fs.readFileSync(newData4Path, 'utf-8'));
 const newData5Path = path.join(__dirname, '..', 'data', 'new_blog_posts_batch5.json');
 const newData5 = JSON.parse(fs.readFileSync(newData5Path, 'utf-8'));
 
+// ── Load new blog posts batch 6 (GitHub ranking + coding assistant comparison) ──
+const newData6Path = path.join(__dirname, '..', 'data', 'new_blog_posts_batch6.json');
+const newData6 = JSON.parse(fs.readFileSync(newData6Path, 'utf-8'));
+
 // Merge all posts
-const allPosts = [...legacyPosts, ...newData.blog_posts, ...newData2, ...newData3, ...newData4, ...newData5];
+const allPosts = [...legacyPosts, ...newData.blog_posts, ...newData2, ...newData3, ...newData4, ...newData5, ...newData6];
 
 // ── Prisma sync ──
 async function syncBlogPosts(prisma) {

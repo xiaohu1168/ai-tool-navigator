@@ -7,6 +7,7 @@ import AdInContent from '@/components/AdBanner';
 import SponsoredSlot from '@/components/SponsoredSlot';
 import { CopyButton, PromptSection } from '@/components/PromptSection';
 import AffiliateLinkClickTracker from '@/components/AffiliateLinkClickTracker';
+import RecordToolView from '@/components/RecordToolView';
 import { Star, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 
@@ -64,6 +65,7 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ slu
     <div className='min-h-screen flex flex-col'>
       <Header />
       <main className='flex-1 max-w-4xl mx-auto px-3 md:px-4 py-5 md:py-8 w-full'>
+        <RecordToolView slug={slug} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -5,6 +5,7 @@ import ToolCard from '@/components/ToolCard';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import AdSidebar, { AdInContent } from '@/components/AdBanner';
+import SponsoredSlot from '@/components/SponsoredSlot';
 
 export const dynamic = "force-dynamic";
 
@@ -63,13 +64,16 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       <main className='flex-1 max-w-7xl mx-auto px-3 md:px-4 py-5 md:py-8 w-full'>
         <div className='flex items-center justify-between mb-2'>
           <span className='text-xs text-gray-400'>
-            <Link href={'/best/' + slug} className='hover:text-blue-600'>View ranked list -</Link>
+            <Link href={'/best/' + slug} className='hover:text-primary'>
+              {slug === 'voice' || slug === 'video' ? 'Read the editor review' : 'View ranked list'} -
+            </Link>
           </span>
         </div>
         <div className='mb-5 md:mb-8'>
           <h1 className='text-2xl md:text-3xl font-bold mb-2'>{category.icon} {category.name}</h1>
           <p className='text-sm md:text-base text-muted-foreground'>{category.description}</p>
         </div>
+        <SponsoredSlot />
         <div className='bg-gray-50 rounded-xl p-4 md:p-6 mb-5 md:mb-8 border border-border'>
           <h2 className='font-semibold mb-3 text-base md:text-lg'>About {category.name} Tools</h2>
           <p className='text-xs md:text-sm text-foreground leading-relaxed'>{guide}</p>

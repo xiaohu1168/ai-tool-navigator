@@ -23,7 +23,7 @@ export default function ZhPrivacyPage() {
             <li><strong>不可识别个人身份的信息</strong> — 服务器日志数据，包括您的 IP 地址、浏览器类型、操作系统、来源网址和访问的页面。这些数据用于分析流量并改进网站性能。</li>
             <li><strong>分析数据</strong> — 我们使用 Google Analytics 追踪访客与网站的互动情况（浏览页面、停留时长、搜索关键词）。Google Analytics 会设置其自身的 Cookie 以识别您的浏览器或设备。</li>
             <li><strong>广告数据</strong> — 我们展示由 Google AdSense 投放的广告。AdSense 可能会设置 Cookie（包括 DoubleClick Cookie（DRT）），以便向您投放相关广告。Google 对此类 Cookie 的使用受其自身的隐私政策约束（google.com/policies/privacy）。</li>
-            <li><strong>用户提交内容</strong> — 如果您通过我们的表单提交工具，我们会存储您提供的工具名称、网址、描述、分类和标签。我们不要求提供您的姓名或邮箱。提交内容将留存待编辑团队审核后才予以发布。</li>
+            <li><strong>用户提交内容</strong> — 如果您通过我们的表单提交工具，我们会存储您提供的工具名称、网址、描述、分类和标签；您可以选择填写邮箱（仅用于就该提交与您联系）。为防止垃圾提交和滥用，我们还会记录基础技术数据（IP 地址、浏览器 User-Agent 和来源页面）。提交内容将留存待编辑团队审核后才予以发布。</li>
           </ul>
 
           <h2 className="text-xl font-semibold text-foreground">Cookie</h2>
@@ -59,7 +59,7 @@ export default function ZhPrivacyPage() {
             <li><strong>反对权</strong> — 反对对您的数据进行处理（例如通过我们的同意横幅禁用 AdSense/Analytics 的 Cookie）。</li>
             <li><strong>数据可携权</strong> — 索取可移植格式的个人数据副本。</li>
           </ul>
-          <p>如需行使上述任何权利或提出隐私相关问题，请致信 <a href="mailto:hello@heyaihub.com" className="underline">hello@heyaihub.com</a>。我们将在 30 日内回复。</p>
+          <p>如需行使上述任何权利或提出隐私相关问题，请致信 <a href="mailto:wangxiaoping618@gmail.com" className="underline">wangxiaoping618@gmail.com</a>。我们将在 30 日内回复。</p>
 
           <h2 className="text-xl font-semibold text-foreground">本政策的变更</h2>
           <p>我们可能会不时更新本政策。变更将在本页面发布，并更新"最后更新"日期。在变更后继续使用本网站即视为您接受新的政策。</p>

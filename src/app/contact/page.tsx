@@ -11,7 +11,7 @@ export default function ContactPage() {
           <p>Have a question, suggestion, or want to discuss a partnership? We&#39;d love to hear from you.</p>
           <div className="bg-muted/30 rounded-xl p-6 border border-border">
             <h2 className="font-semibold mb-3">Email</h2>
-            <a href="mailto:hello@heyaihub.com" className="text-blue-600">hello@heyaihub.com</a>
+            <a href="mailto:wangxiaoping618@gmail.com" className="text-blue-600">wangxiaoping618@gmail.com</a>
           </div>
           <div className="bg-muted/30 rounded-xl p-6 border border-border">
             <h2 className="font-semibold mb-3">Social</h2>

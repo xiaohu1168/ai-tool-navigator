@@ -17,7 +17,7 @@ export default function ZhContactPage() {
           <p>有任何问题、建议，或想讨论合作？我们期待听到您的声音。</p>
           <div className="bg-muted/30 rounded-xl p-6 border border-border">
             <h2 className="font-semibold mb-3">邮箱</h2>
-            <a href="mailto:hello@heyaihub.com" className="text-blue-600">hello@heyaihub.com</a>
+            <a href="mailto:wangxiaoping618@gmail.com" className="text-blue-600">wangxiaoping618@gmail.com</a>
           </div>
           <div className="bg-muted/30 rounded-xl p-6 border border-border">
             <h2 className="font-semibold mb-3">社交媒体</h2>

@@ -58,6 +58,9 @@ export const createSubmissionSchema = z.object({
   category_id: z.string().min(1),
   price: z.string().nullable().optional(),
   tags: z.string().nullable().optional(),
+  email: z.union([z.string().email("Invalid email address").max(200), z.literal("")]).optional(),
+  // Honeypot: real users never see or fill this field.
+  website: z.string().max(500).optional(),
 });
 
 // --- Stats / analytics validation ---

@@ -1,8 +1,11 @@
 import Link from 'next/link';
-import { getAllTools, getCategories, type Tool, type Category } from '@/lib/tools';
+import { getAllTools } from '@/lib/tools';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import AdInContent from '@/components/AdBanner';
+import SponsoredSlot from '@/components/SponsoredSlot';
+import CategoryReviewModule from '@/components/best/CategoryReviewModule';
+import { getCategoryReview } from '@/lib/categoryReviews';
 import { Star } from 'lucide-react';
 
 export const dynamic = "force-dynamic";
@@ -26,9 +29,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const guide = bestOfGuidesZh[slug as keyof typeof bestOfGuidesZh];
   if (!guide) return { title: '最佳 AI 工具' };
+  const review = getCategoryReview(slug);
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://heyaihub.com';
   return {
     title: guide.title,
-    description: guide.desc,
+    description: review ? review.metaDescription.zh : guide.desc,
+    alternates: {
+      canonical: `${siteUrl}/zh/best/${slug}`,
+      languages: {
+        en: `${siteUrl}/best/${slug}`,
+        zh: `${siteUrl}/zh/best/${slug}`,
+      },
+    },
     openGraph: {
       images: [
         {
@@ -54,33 +66,48 @@ export default async function ZhBestOfPage({ params }: { params: Promise<{ slug:
       </div>
     );
   }
+  const review = getCategoryReview(slug);
   const allTools = await getAllTools();
   const categoryTools = allTools.filter(t => t.category && t.category.toLowerCase().replace(/\s+/g, '-') === slug).sort((a, b) => b.rating - a.rating);
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <div className="bg-amber-50 border-b border-amber-200 text-amber-800 text-sm py-2 text-center">
-        中文内容正在翻译中，工具描述和博客暂时显示英文原文。
-      </div>
       <main className="flex-1 max-w-7xl mx-auto px-3 md:px-4 py-5 md:py-8 w-full">
         <div className="mb-5 md:mb-8">
           <h1 className="text-2xl md:text-3xl font-bold mb-2">{guide.title}</h1>
-          <p className="text-sm text-muted-foreground mb-4">我们的精选推荐 · 按评分与品质排名</p>
-          <div className="bg-blue-50 rounded-xl p-4 md:p-5 border border-primary/20">
-            <p className="text-sm text-blue-800 leading-relaxed">{guide.intro}</p>
-          </div>
+          <p className="text-sm text-muted-foreground mb-4">
+            {review ? '编辑评测 · 按评分与场景匹配度排序' : '我们的精选推荐 · 按评分与品质排名'}
+          </p>
+          {review ? (
+            <CategoryReviewModule review={review} isZh={true} />
+          ) : (
+            <div className="bg-primary/5 rounded-xl p-4 md:p-5 border border-primary/20">
+              <p className="text-sm text-foreground leading-relaxed">{guide.intro}</p>
+            </div>
+          )}
         </div>
+
+        <SponsoredSlot />
+
+        {review && <AdInContent />}
+
+        {review && (
+          <div className="mb-4 md:mb-5">
+            <h2 className="text-lg md:text-xl font-bold text-foreground">{review.toolListTitle.zh}</h2>
+            <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{review.toolListNote.zh}</p>
+          </div>
+        )}
 
         <div className="space-y-4 md:space-y-6 mb-6 md:mb-8">
           {categoryTools.map((tool, index) => (
-            <div key={tool.id} className="border border-border rounded-xl p-4 md:p-5 hover:shadow-md transition-shadow bg-white">
+            <div key={tool.id} className="border border-border rounded-xl p-4 md:p-5 hover:shadow-md transition-shadow bg-card">
               <div className="flex items-start gap-3 md:gap-4">
-                <div className="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm md:text-base">{index + 1}</div>
+                <div className="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm md:text-base">{index + 1}</div>
                 <div className="flex-1">
                   <div className="flex items-start justify-between mb-1">
                     <div>
-                      <h3 className="font-semibold text-base md:text-lg"><Link href={'/zh/tools/' + tool.slug} className="hover:text-blue-600">{tool.name}</Link></h3>
+                      <h3 className="font-semibold text-base md:text-lg"><Link href={'/zh/tools/' + tool.slug} className="hover:text-primary">{tool.name}</Link></h3>
                       <p className="text-xs md:text-sm text-muted-foreground mt-0.5">{tool.description_zh || tool.description}</p>
                     </div>
                     <div className="flex items-center gap-1 ml-3 flex-shrink-0">
@@ -89,8 +116,8 @@ export default async function ZhBestOfPage({ params }: { params: Promise<{ slug:
                     </div>
                   </div>
                   <div className="flex items-center gap-3 mt-2">
-                    <Link href={'/zh/tools/' + tool.slug} className="text-xs text-blue-600 hover:underline !text-blue-600">查看评测</Link>
-                    <a href={tool.url} target="_blank" rel="noopener noreferrer" className="text-xs bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 inline-flex items-center gap-1 !text-white">免费试用 &rarr;</a>
+                    <Link href={'/zh/tools/' + tool.slug} className="text-xs text-primary hover:underline !text-primary">查看评测</Link>
+                    <a href={tool.url} target="_blank" rel="noopener noreferrer" className="text-xs bg-primary text-primary-foreground px-3 py-1 rounded hover:bg-primary/90 inline-flex items-center gap-1 !text-primary-foreground">免费试用 &rarr;</a>
                     <span className="text-xs text-muted-foreground ml-auto">{tool.price}</span>
                   </div>
                 </div>
@@ -99,16 +126,18 @@ export default async function ZhBestOfPage({ params }: { params: Promise<{ slug:
           ))}
         </div>
 
-        <AdInContent />
+        {!review && <AdInContent />}
 
-        <div className="bg-gray-50 rounded-xl p-4 md:p-5 mb-5 md:mb-8 border border-border">
-          <h2 className="font-semibold mb-3 text-sm">我们的排名方式</h2>
-          <ul className="text-xs text-foreground space-y-1.5 list-disc list-inside">
-            <li><strong>评分</strong>：基于整体用户满意度和功能品质</li>
-            <li><strong>价格性价比</strong>：综合考虑免费套餐与成本效益</li>
-            <li><strong>易用性</strong>：用户能多快获得实际价值</li>
-          </ul>
-        </div>
+        {!review && (
+          <div className="bg-muted/40 rounded-xl p-4 md:p-5 mb-5 md:mb-8 border border-border">
+            <h2 className="font-semibold mb-3 text-sm">我们的排名方式</h2>
+            <ul className="text-xs text-foreground space-y-1.5 list-disc list-inside">
+              <li><strong>评分</strong>：基于整体用户满意度和功能品质</li>
+              <li><strong>价格性价比</strong>：综合考虑免费套餐与成本效益</li>
+              <li><strong>易用性</strong>：用户能多快获得实际价值</li>
+            </ul>
+          </div>
+        )}
       </main>
       <Footer />
     </div>

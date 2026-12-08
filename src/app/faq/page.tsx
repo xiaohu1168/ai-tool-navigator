@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "How can I contact you?",
-    a: "You can reach us at hello@heyaihub.com for questions, suggestions, or partnership inquiries.",
+    a: "You can reach us at wangxiaoping618@gmail.com for questions, suggestions, or partnership inquiries.",
   },
 ];
 

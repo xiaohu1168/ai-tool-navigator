@@ -82,6 +82,10 @@ model Submission {
   price       String?
   tags        String?
   status      String   @default("pending")
+  email       String?
+  ip          String?
+  user_agent  String?
+  referrer    String?
   created_at  DateTime @default(now())
   updated_at  DateTime @updatedAt
 

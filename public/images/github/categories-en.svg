@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="294" viewBox="0 0 880 294" role="img" aria-label="Total stars by category">
+  <rect x="0.5" y="0.5" width="879" height="293" rx="12" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
+  <text x="24" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" fill="#191919">Total stars by category</text>
+  <text x="24" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#666666">Combined stars of the projects tracked here · Dec 8, 2026</text>
+  <line x1="24" y1="74" x2="856" y2="74" stroke="#e7e7e7" stroke-width="1"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+
+    <g>
+      <text x="24" y="106" font-size="12.5" font-weight="500" fill="#191919" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">AI Agents</text>
+      <text x="24" y="119" font-size="10.5" fill="#666666" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">10 projects</text>
+      <path d="M 214 99 H 760 Q 764 99 764 103 V 113 Q 764 117 760 117 H 214 Z" fill="#257de0"/>
+      <text x="774" y="112.5" font-size="12" fill="#191919" font-variant-numeric="tabular-nums" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">989k</text>
+    </g>
+    <g>
+      <text x="24" y="154" font-size="12.5" font-weight="500" fill="#191919" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Local LLM</text>
+      <text x="24" y="167" font-size="10.5" fill="#666666" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">10 projects</text>
+      <path d="M 214 147 H 748.5201920646955 Q 752.5201920646955 147 752.5201920646955 151 V 161 Q 752.5201920646955 165 748.5201920646955 165 H 214 Z" fill="#257de0"/>
+      <text x="762.5201920646955" y="160.5" font-size="12" fill="#191919" font-variant-numeric="tabular-nums" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">969k</text>
+    </g>
+    <g>
+      <text x="24" y="202" font-size="12.5" font-weight="500" fill="#191919" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">AI Coding</text>
+      <text x="24" y="215" font-size="10.5" fill="#666666" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">10 projects</text>
+      <path d="M 214 195 H 595.3769522365428 Q 599.3769522365428 195 599.3769522365428 199 V 209 Q 599.3769522365428 213 595.3769522365428 213 H 214 Z" fill="#257de0"/>
+      <text x="609.3769522365428" y="208.5" font-size="12" fill="#191919" font-variant-numeric="tabular-nums" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">693k</text>
+    </g>
+    <g>
+      <text x="24" y="250" font-size="12.5" font-weight="500" fill="#191919" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">RAG &amp; Knowledge</text>
+      <text x="24" y="263" font-size="10.5" fill="#666666" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">10 projects</text>
+      <path d="M 214 243 H 532.889057366692 Q 536.889057366692 243 536.889057366692 247 V 257 Q 536.889057366692 261 532.889057366692 261 H 214 Z" fill="#257de0"/>
+      <text x="546.889057366692" y="256.5" font-size="12" fill="#191919" font-variant-numeric="tabular-nums" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">581k</text>
+    </g>
+  </g>
+</svg>

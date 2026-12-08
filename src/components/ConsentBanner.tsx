@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
 
 export default function ConsentBanner() {
+  const isZh = usePathname().startsWith("/zh");
   const [consent, setConsent] = useState<string | null>(null);
   const [show, setShow] = useState(false);
   const [exiting, setExiting] = useState(false);
@@ -43,9 +45,13 @@ export default function ConsentBanner() {
       <div className="max-w-sm md:max-w-md bg-card border border-border rounded-xl shadow-xl p-5">
         <div className="flex items-start gap-3">
           <div className="flex-1">
-            <h4 className="text-sm font-semibold mb-1">Cookie & Ad Preferences</h4>
+            <h4 className="text-sm font-semibold mb-1">
+              {isZh ? "Cookie 与广告偏好" : "Cookie & Ad Preferences"}
+            </h4>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              We use cookies and ad tracking to support this site and improve your experience.
+              {isZh
+                ? "我们使用 Cookie 和广告追踪来维持本站运营并改善你的体验。"
+                : "We use cookies and ad tracking to support this site and improve your experience."}
             </p>
             <div className="flex items-center gap-2 mt-3">
               <Button
@@ -53,7 +59,7 @@ export default function ConsentBanner() {
                 className="h-7 px-3 text-xs bg-primary hover:bg-primary/90"
                 onClick={() => handleAction("yes")}
               >
-                Accept
+                {isZh ? "同意" : "Accept"}
               </Button>
               <Button
                 variant="outline"
@@ -61,7 +67,7 @@ export default function ConsentBanner() {
                 className="h-7 px-3 text-xs"
                 onClick={() => handleAction("no")}
               >
-                Decline
+                {isZh ? "拒绝" : "Decline"}
               </Button>
             </div>
           </div>
@@ -75,7 +81,7 @@ export default function ConsentBanner() {
               }, 300);
             }}
             className="text-muted-foreground hover:text-foreground transition-colors"
-            aria-label="Close banner"
+            aria-label={isZh ? "关闭提示" : "Close banner"}
           >
             <X className="w-4 h-4" />
           </button>

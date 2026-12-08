@@ -14,7 +14,7 @@
                  ],
         "name":  "ElevenLabs",
         "featured":  true,
-        "price":  "Free / /month",
+        "price":  "Free / paid plans",
         "description":  "Best-in-class AI voice generation and voice cloning.",
         "pros":  [
                      "Most realistic voices",
@@ -43,7 +43,7 @@
                  ],
         "name":  "Murf AI",
         "featured":  false,
-        "price":  "/month",
+        "price":  "Free / paid plans",
         "description":  "AI studio for voiceovers and narration.",
         "pros":  [
                      "Studio-quality voices",
@@ -54,7 +54,7 @@
         "url":  "https://murf.ai",
         "rating":  4.2,
         "alternatives":  "ElevenLabs, Speechify",
-        "price_type":  "paid",
+        "price_type":  "freemium",
         "updated":  "2026-06-08"
     },
     {
@@ -72,7 +72,7 @@
                  ],
         "name":  "Speechify",
         "featured":  false,
-        "price":  "Free / /year",
+        "price":  "Free / paid plans",
         "description":  "AI-powered text-to-speech reader.",
         "pros":  [
                      "Celebrity voices",
@@ -101,7 +101,7 @@
                  ],
         "name":  "NaturalReader",
         "featured":  false,
-        "price":  "Free / .99/year",
+        "price":  "Free / paid plans",
         "description":  "Natural-sounding text-to-speech reader.",
         "pros":  [
                      "Good free tier",
@@ -130,7 +130,7 @@
                  ],
         "name":  "PlayHT",
         "featured":  false,
-        "price":  "Free / /month",
+        "price":  "Free / paid plans",
         "description":  "AI voice generator with voice cloning.",
         "pros":  [
                      "Wide voice selection",
@@ -188,7 +188,7 @@
                  ],
         "name":  "VoiceMod",
         "featured":  false,
-        "price":  "Free / .99/month",
+        "price":  "Free / paid plans",
         "description":  "Real-time voice changer and AI voice effects.",
         "pros":  [
                      "Real-time changing",
@@ -217,7 +217,7 @@
                  ],
         "name":  "Podcastle",
         "featured":  false,
-        "price":  "Free / /month",
+        "price":  "Free / paid plans",
         "description":  "AI podcast production studio.",
         "pros":  [
                      "All-in-one podcast tool",

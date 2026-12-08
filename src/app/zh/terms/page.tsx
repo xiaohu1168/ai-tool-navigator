@@ -61,7 +61,7 @@ export default function ZhTermsPage() {
           <p>如本条款任何条款被认定不可执行，该条款将在最小必要范围内进行修改使其可执行，其余条款继续完全有效。</p>
 
           <h2 className="text-xl font-semibold text-foreground">13. 联系我们</h2>
-          <p>关于本条款的问题，可发送至 <a href="mailto:hello@heyaihub.com" className="underline">hello@heyaihub.com</a>。</p>
+          <p>关于本条款的问题，可发送至 <a href="mailto:wangxiaoping618@gmail.com" className="underline">wangxiaoping618@gmail.com</a>。</p>
         </div>
       </main>
       <Footer />

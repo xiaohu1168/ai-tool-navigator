@@ -3,7 +3,9 @@ import { Eye, ArrowLeft } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AdBanner from "@/components/AdBanner";
-import { getBlogPostBySlug, incrementBlogPostViews } from "@/lib/db";
+import SponsoredSlot from "@/components/SponsoredSlot";
+import MarkdownContent from "@/components/MarkdownContent";
+import { getBlogPostBySlug, getBlogPosts, incrementBlogPostViews } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +37,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     alternates: {
       canonical: `https://heyaihub.com/blog/${post.slug}`,
+      languages: {
+        en: `https://heyaihub.com/blog/${post.slug}`,
+        zh: `https://heyaihub.com/zh/blog/${post.slug}`,
+      },
     },
   };
 }
@@ -50,6 +56,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       incrementBlogPostViews(slug).catch(() => {});
     }
   } catch { /* ignore */ }
+
+  let relatedArticles: BlogPost[] = [];
+  if (post) {
+    try {
+      const allPosts = await getBlogPosts();
+      relatedArticles = allPosts.filter((p: any) => p.category === post.category && p.slug !== post.slug).slice(0, 3);
+    } catch { /* ignore */ }
+  }
 
   if (!post) {
     return (
@@ -106,11 +120,30 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         </div>
 
-        <article className="prose prose-sm md:prose-base prose-slate max-w-none leading-relaxed text-muted-foreground whitespace-pre-line">
-          {post.content}
-        </article>
+        <MarkdownContent content={post.content} />
+
+        <SponsoredSlot />
 
         <AdBanner />
+
+        {relatedArticles.length > 0 && (
+          <div className="mt-8">
+            <h2 className="text-lg font-semibold mb-4 text-foreground">Related articles</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {relatedArticles.map((a: any) => (
+                <Link
+                  key={a.slug}
+                  href={`/blog/${a.slug}`}
+                  className="block border border-border rounded-lg p-4 hover:border-primary transition-colors"
+                >
+                  <div className="text-xs font-medium text-primary mb-1">{a.category}</div>
+                  <div className="text-sm font-medium text-foreground line-clamp-2">{a.title}</div>
+                  <div className="text-xs text-muted-foreground mt-1">{a.date}</div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="mt-8 pt-6 border-t border-border">
           <Link href="/blog" className="text-sm text-primary hover:underline inline-flex items-center gap-1">

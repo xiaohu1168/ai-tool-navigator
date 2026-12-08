@@ -47,6 +47,7 @@ const sections: FooterSection[] = [
     title: "Resources",
     titleZh: "资源",
     links: [
+      { label: "GitHub Rankings", labelZh: "GitHub 开源榜", href: "/github" },
       { label: "Blog", labelZh: "博客", href: "/blog" },
       { label: "FAQ", labelZh: "常见问题", href: "/faq" },
       { label: "Submit a Tool", labelZh: "提交工具", href: "/submit" },

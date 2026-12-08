@@ -56,6 +56,10 @@ interface Submission {
   price: string | null;
   tags: string | null;
   status: string;
+  email?: string | null;
+  ip?: string | null;
+  user_agent?: string | null;
+  referrer?: string | null;
   created_at: string;
   updated_at?: string;
 }
@@ -221,10 +225,12 @@ export default function AdminPage() {
 
   // ── Submission handlers ─────────────────────────────
   const handleSubmissionStatus = async (id: string, status: "approved" | "rejected") => {
-    await authFetch("/api/admin-submissions", {
+    const res = await authFetch("/api/admin-submissions", {
       method: "POST",
       body: JSON.stringify({ id, status }),
     });
+    const data = await res.json().catch(() => ({}));
+    if (data.warning) toast.warning(data.warning);
     setSubs((prev) => prev.map((s) => (s.id === id ? { ...s, status } : s)));
   };
 

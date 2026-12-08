@@ -67,6 +67,10 @@ export interface DbSubmission {
   price: string | null;
   tags: string | null;
   status: string;
+  email: string | null;
+  ip: string | null;
+  user_agent: string | null;
+  referrer: string | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -95,6 +99,35 @@ export async function getFeaturedTools(count = 6): Promise<DbTool[]> {
   })) as unknown as DbTool[];
 }
 
+// Newest by insertion date — NOT rating. "Latest additions" must actually be latest.
+export async function getLatestTools(count = 6): Promise<DbTool[]> {
+  return (await prisma.tool.findMany({
+    orderBy: { created_at: 'desc' },
+    take: count
+  })) as unknown as DbTool[];
+}
+
+// Cumulative click leaderboard. Honest label: "Most clicked", not "trending",
+// because Tool.click_count has no time window.
+export async function getMostClickedTools(count = 6): Promise<DbTool[]> {
+  return (await prisma.tool.findMany({
+    orderBy: { click_count: 'desc' },
+    take: count
+  })) as unknown as DbTool[];
+}
+
+export async function getToolCount(): Promise<number> {
+  return await prisma.tool.count();
+}
+
+export async function getCategoryCounts(): Promise<{ category_id: string; count: number }[]> {
+  const rows = await prisma.tool.groupBy({
+    by: ['category_id'],
+    _count: { _all: true }
+  });
+  return rows.map((r) => ({ category_id: r.category_id, count: r._count._all }));
+}
+
 export async function searchTools(query: string): Promise<DbTool[]> {
   if (!query) return getAllTools();
   return (await prisma.tool.findMany({
@@ -115,7 +148,53 @@ export async function getCategories(): Promise<DbCategory[]> {
 }
 
 // --- Submission ---
+let submissionColumnsEnsure: Promise<void> | null = null;
+
+/**
+ * Self-heal the Submission metadata columns.
+ *
+ * netlify.toml runs `prisma db push` at build time, but the command is allowed
+ * to fail ("db push skipped"). These lazy migrations keep the submit and admin
+ * endpoints working even when the push was skipped.
+ */
+export async function ensureSubmissionColumns(): Promise<void> {
+  if (!submissionColumnsEnsure) {
+    submissionColumnsEnsure = (async () => {
+      try {
+        await prisma.$executeRawUnsafe(
+          `CREATE TABLE IF NOT EXISTS "Submission" (
+             id TEXT PRIMARY KEY,
+             name TEXT NOT NULL,
+             url TEXT NOT NULL,
+             description TEXT NOT NULL,
+             category_id TEXT NOT NULL,
+             price TEXT,
+             tags TEXT,
+             status TEXT NOT NULL DEFAULT 'pending',
+             email TEXT,
+             ip TEXT,
+             user_agent TEXT,
+             referrer TEXT,
+             created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+             updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+           );`
+        );
+        await prisma.$executeRawUnsafe(`ALTER TABLE "Submission" ADD COLUMN IF NOT EXISTS "email" TEXT;`);
+        await prisma.$executeRawUnsafe(`ALTER TABLE "Submission" ADD COLUMN IF NOT EXISTS "ip" TEXT;`);
+        await prisma.$executeRawUnsafe(`ALTER TABLE "Submission" ADD COLUMN IF NOT EXISTS "user_agent" TEXT;`);
+        await prisma.$executeRawUnsafe(`ALTER TABLE "Submission" ADD COLUMN IF NOT EXISTS "referrer" TEXT;`);
+      } catch (err) {
+        submissionColumnsEnsure = null;
+        console.error("[db] failed to ensure Submission columns:", err);
+        throw err;
+      }
+    })();
+  }
+  return submissionColumnsEnsure;
+}
+
 export async function getSubmissions(): Promise<DbSubmission[]> {
+  await ensureSubmissionColumns();
   return (await prisma.submission.findMany({ orderBy: { created_at: 'desc' } })) as unknown as DbSubmission[];
 }
 
@@ -126,7 +205,12 @@ export async function addSubmission(data: {
   category_id: string;
   price?: string;
   tags?: string;
+  email?: string;
+  ip?: string;
+  user_agent?: string;
+  referrer?: string;
 }): Promise<string> {
+  await ensureSubmissionColumns();
   const submission = await prisma.submission.create({
     data: {
       name: data.name,
@@ -135,7 +219,11 @@ export async function addSubmission(data: {
       category_id: data.category_id,
       price: data.price || null,
       tags: data.tags || null,
-      status: 'pending'
+      status: 'pending',
+      email: data.email || null,
+      ip: data.ip || null,
+      user_agent: data.user_agent || null,
+      referrer: data.referrer || null
     }
   });
   return submission.id;
@@ -145,6 +233,7 @@ export async function updateSubmissionStatus(
   id: string,
   status: 'approved' | 'rejected'
 ) {
+  await ensureSubmissionColumns();
   await prisma.submission.update({
     where: { id },
     data: { status }

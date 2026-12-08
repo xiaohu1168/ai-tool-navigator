@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search, Menu, X, ChevronDown, Moon, Sun } from "lucide-react";
+import { Search, Menu, X, ChevronDown, Moon, Sun, Bookmark } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -43,6 +43,21 @@ const categories: CategoryItem[] = [
     href: "/category/customer-service",
   },
 ];
+
+const zhCategoryNames: Record<string, string> = {
+  coding: "编码",
+  writing: "写作",
+  design: "设计",
+  seo: "SEO",
+  marketing: "营销",
+  devops: "DevOps",
+  productivity: "效率",
+  voice: "语音",
+  video: "视频",
+  analytics: "数据分析",
+  education: "教育",
+  "customer-service": "客服",
+};
 
 export default function Header() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -112,7 +127,7 @@ export default function Header() {
                   aria-haspopup="menu"
                   className="group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 font-medium cursor-pointer"
                 >
-                  Categories
+                  {isZh ? "分类" : "Categories"}
                   <ChevronDown className="w-3.5 h-3.5 opacity-50" />
                 </span>
               </DropdownMenuTrigger>
@@ -121,7 +136,7 @@ export default function Header() {
                   <DropdownMenuItem key={cat.id}>
                     <Link href={p(cat.href)} className="flex items-center gap-3 px-2 py-1.5 w-full">
                       <span className="text-lg">{cat.icon}</span>
-                      <span className="text-sm">{cat.name}</span>
+                      <span className="text-sm">{isZh ? zhCategoryNames[cat.id] || cat.name : cat.name}</span>
                     </Link>
                   </DropdownMenuItem>
                 ))}
@@ -130,31 +145,36 @@ export default function Header() {
 
             <Link href={p("/best/coding")}>
               <Button variant="ghost" size="sm" className="text-sm font-medium">
-                Top Picks
+                {isZh ? "精选" : "Top Picks"}
+              </Button>
+            </Link>
+            <Link href={p("/github")}>
+              <Button variant="ghost" size="sm" className="text-sm font-medium">
+                {isZh ? "GitHub 榜" : "GitHub"}
               </Button>
             </Link>
             <Link href={p("/blog")}>
               <Button variant="ghost" size="sm" className="text-sm font-medium">
-                Blog
+                {isZh ? "博客" : "Blog"}
               </Button>
             </Link>
             <Link href={p("/submit")}>
               <Button variant="ghost" size="sm" className="text-sm font-medium">
-                Submit Tool
+                {isZh ? "提交工具" : "Submit Tool"}
               </Button>
             </Link>
           </nav>
 
           {/* Search Bar */}
-          <form onSubmit={handleSearch} className="flex-1 max-w-md mx-auto">
-            <div className="relative w-full">
+          <form onSubmit={handleSearch} className="flex-1 min-w-0 max-w-md mx-auto">
+            <div className="relative w-full min-w-0">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4 pointer-events-none" />
               <Input
                 type="text"
-                placeholder="Search AI tools..."
+                placeholder={isZh ? "搜索 AI 工具..." : "Search AI tools..."}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-9 pl-9 pr-4 text-sm bg-muted/50 border-transparent focus:bg-background focus:border-primary/30"
+                className="h-9 pl-9 pr-4 text-sm bg-muted/50 border-transparent focus:bg-background focus:border-primary/30 min-w-0"
               />
             </div>
           </form>
@@ -185,14 +205,14 @@ export default function Header() {
               )}
             </Button>
 
-            <Link href="/login">
-              <Button variant="ghost" size="sm" className="text-sm hidden sm:inline-flex">
-                Sign In
-              </Button>
-            </Link>
-            <Link href="/login">
-              <Button size="sm" className="text-sm hidden sm:inline-flex">
-                Get Started
+            <Link href={p("/bookmarks")}>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-sm hidden sm:inline-flex"
+                aria-label={isZh ? "我的收藏" : "My Bookmarks"}
+              >
+                <Bookmark className="w-4 h-4" />
               </Button>
             </Link>
 
@@ -218,7 +238,7 @@ export default function Header() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4 pointer-events-none" />
                 <Input
                   type="text"
-                  placeholder="Search AI tools..."
+                  placeholder={isZh ? "搜索 AI 工具..." : "Search AI tools..."}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-9 h-10"
@@ -227,29 +247,36 @@ export default function Header() {
             </form>
 
             <Link
-              href="/best/coding"
+              href={p("/best/coding")}
               className="block px-3 py-2 text-sm font-medium rounded-md hover:bg-muted"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Top Picks
+              {isZh ? "精选" : "Top Picks"}
             </Link>
             <Link
-              href="/blog"
+              href={p("/github")}
+              className="block px-3 py-2 text-sm font-medium rounded-md hover:bg-muted"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              {isZh ? "GitHub 榜" : "GitHub Rankings"}
+            </Link>
+            <Link
+              href={p("/blog")}
               className="block px-3 py-2 text-sm rounded-md hover:bg-muted"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Blog
+              {isZh ? "博客" : "Blog"}
             </Link>
             <Link
-              href="/submit"
+              href={p("/submit")}
               className="block px-3 py-2 text-sm rounded-md hover:bg-muted"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Submit Tool
+              {isZh ? "提交工具" : "Submit Tool"}
             </Link>
 
             <div className="px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              Categories
+              {isZh ? "分类" : "Categories"}
             </div>
             {categories.map((cat) => (
               <Link
@@ -259,7 +286,7 @@ export default function Header() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span>{cat.icon}</span>
-                <span>{cat.name}</span>
+                <span>{isZh ? zhCategoryNames[cat.id] || cat.name : cat.name}</span>
               </Link>
             ))}
 
@@ -279,7 +306,9 @@ export default function Header() {
                 )}
               </Button>
               <span className="text-sm text-muted-foreground">
-                {theme === "dark" ? "Dark mode" : "Light mode"}
+                {theme === "dark"
+                  ? isZh ? "深色模式" : "Dark mode"
+                  : isZh ? "浅色模式" : "Light mode"}
               </span>
             </div>
           </div>

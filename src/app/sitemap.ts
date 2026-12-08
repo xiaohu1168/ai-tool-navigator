@@ -1,5 +1,6 @@
 import { getAllTools, getCategories } from '@/lib/tools';
 import { getBlogPosts } from '@/lib/db';
+import { getGithubRankings } from '@/lib/github';
 
 export default async function sitemap() {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://heyaihub.com';
@@ -110,8 +111,51 @@ export default async function sitemap() {
     priority: 0.8,
   }));
 
+  let githubUpdated = new Date();
+  let githubCategories: { id: string }[] = [];
+  try {
+    const rankings = getGithubRankings();
+    githubUpdated = new Date(rankings.generated_at);
+    githubCategories = rankings.categories;
+  } catch {
+    githubCategories = [
+      { id: 'coding' },
+      { id: 'agents' },
+      { id: 'local-llm' },
+      { id: 'rag' },
+    ];
+  }
+
+  const githubPages = [
+    {
+      url: baseUrl + '/github',
+      lastModified: githubUpdated,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+    ...githubCategories.map((cat) => ({
+      url: baseUrl + '/github/' + cat.id,
+      lastModified: githubUpdated,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
+    {
+      url: baseUrl + '/zh/github',
+      lastModified: githubUpdated,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+    ...githubCategories.map((cat) => ({
+      url: baseUrl + '/zh/github/' + cat.id,
+      lastModified: githubUpdated,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
+  ];
+
   return [
     ...staticPages, ...blogPages, ...bestOfPages, ...categoryPages, ...toolPages,
     ...zhStaticPages, ...zhBlogPages, ...zhToolPages, ...zhCategoryPages, ...zhBestPages,
+    ...githubPages,
   ];
 }

@@ -3,7 +3,11 @@ import { Eye, ArrowLeft } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AdBanner from "@/components/AdBanner";
-import { getBlogPostBySlug, incrementBlogPostViews } from "@/lib/db";
+import SponsoredSlot from "@/components/SponsoredSlot";
+import MarkdownContent from "@/components/MarkdownContent";
+import { getBlogPostBySlug, getBlogPosts, incrementBlogPostViews } from "@/lib/db";
+import { formatPostDate } from "@/lib/format";
+import { zhBlogCategory } from "@/lib/blogCategories";
 
 export const dynamic = "force-dynamic";
 
@@ -22,9 +26,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
   if (!post) return { title: "文章未找到" };
+
+  // 未翻译的中文页渲染的是英文原文 — noindex 防止与英文页重复内容竞争
+  const isTranslated = !!(post.title_zh && post.content_zh);
+  const robots: Record<string, string | boolean | string[]> = {
+    ...(isTranslated
+      ? { index: true, follow: true }
+      : { index: false, follow: true }),
+  };
+
   return {
     title: `${post.title_zh || post.title} | Hey AI Hub`,
     description: (post.content_zh || post.content).replace(/\*\*/g, '').replace(/#{1,6}\s/g, '').substring(0, 160).trim() + '...',
+    robots,
     openGraph: {
       images: [
         {
@@ -36,7 +50,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ],
     },
     alternates: {
-      canonical: `https://heyaihub.com/zh/blog/${post.slug}`,
+      // 未翻译时 canonical 指向英文页，权重集中
+      canonical: isTranslated
+        ? `https://heyaihub.com/zh/blog/${post.slug}`
+        : `https://heyaihub.com/blog/${post.slug}`,
+      languages: {
+        en: `https://heyaihub.com/blog/${post.slug}`,
+        zh: `https://heyaihub.com/zh/blog/${post.slug}`,
+      },
     },
   };
 }
@@ -50,6 +71,14 @@ export default async function ZhBlogPostPage({ params }: { params: Promise<{ slu
     if (dbPost) post = dbPost as unknown as BlogPost;
     if (post) incrementBlogPostViews(slug).catch(() => {});
   } catch { /* ignore */ }
+
+  let relatedArticles: BlogPost[] = [];
+  if (post) {
+    try {
+      const allPosts = await getBlogPosts();
+      relatedArticles = allPosts.filter((p: any) => p.category === post.category && p.slug !== post.slug).slice(0, 3);
+    } catch { /* ignore */ }
+  }
 
   if (!post) {
     return (
@@ -93,7 +122,7 @@ export default async function ZhBlogPostPage({ params }: { params: Promise<{ slu
               dateModified: post.date,
               author: { "@type": "Organization", name: "Hey AI Hub" },
               publisher: { "@type": "Organization", name: "Hey AI Hub", url: "https://heyaihub.com" },
-              articleSection: post.category,
+              articleSection: zhBlogCategory(post.category),
               mainEntityOfPage: { "@type": "WebPage", "@id": `https://heyaihub.com/zh/blog/${post.slug}` },
             }),
           }}
@@ -106,20 +135,43 @@ export default async function ZhBlogPostPage({ params }: { params: Promise<{ slu
           <h1 className="text-3xl md:text-4xl font-bold mb-3">{post.title_zh || post.title}</h1>
           <div className="flex items-center gap-3 text-sm text-muted-foreground flex-wrap">
             <span className="bg-primary/10 text-primary px-2.5 py-0.5 rounded-full text-xs font-medium">
-              {post.category}
+              {zhBlogCategory(post.category)}
             </span>
-            <span>最后更新：{post.date}</span>
+            <span>最后更新：{formatPostDate(post.date, true)}</span>
             <span className="flex items-center gap-1">
               <Eye className="w-3.5 h-3.5" /> 浏览量 {post.views}
             </span>
           </div>
         </div>
 
-        <article className="prose prose-sm md:prose-base prose-slate max-w-none leading-relaxed text-muted-foreground whitespace-pre-line">
-          {post.content_zh || post.content}
-        </article>
+        <MarkdownContent content={post.content_zh || post.content} />
+
+        <SponsoredSlot />
 
         <AdBanner />
+
+        {relatedArticles.length > 0 && (
+          <div className="mt-8">
+            <h2 className="text-lg font-semibold mb-4 text-foreground">相关文章</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {relatedArticles.map((a: any) => (
+                <Link
+                  key={a.slug}
+                  href={`/zh/blog/${a.slug}`}
+                  className="block border border-border rounded-lg p-4 hover:border-primary transition-colors"
+                >
+                  <div className="text-xs font-medium text-primary mb-1">
+                    {zhBlogCategory(a.category)}
+                  </div>
+                  <div className="text-sm font-medium text-foreground line-clamp-2">{a.title_zh || a.title}</div>
+                  <div className="text-xs text-muted-foreground mt-1">
+                    {formatPostDate(a.date, true)}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="mt-8 pt-6 border-t border-border">
           <Link href="/zh/blog" className="text-sm text-primary hover:underline inline-flex items-center gap-1">

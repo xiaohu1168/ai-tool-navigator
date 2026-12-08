@@ -89,12 +89,12 @@ function addSecurityHeaders(response: NextResponse): void {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://heyaihub.com';
   const cspValue = [
     `default-src 'self'`,
-    `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.gstatic.com`,
+    `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.gstatic.com https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google`,
     `style-src 'self' 'unsafe-inline'`,
     `img-src 'self' data: https: http:`,
     `font-src 'self'`,
-    `connect-src 'self' ${siteUrl} https://www.google-analytics.com https://www.googletagmanager.com`,
-    `frame-src 'self' https://www.google.com https://pagead2.googlesyndication.com`,
+    `connect-src 'self' ${siteUrl} https://www.google-analytics.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google`,
+    `frame-src 'self' https://www.google.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google`,
     `object-src 'none'`,
     `base-uri 'self'`,
     `form-action 'self'`,

@@ -7,7 +7,12 @@
       "Bash(cp \"C:/Users/wangxiaoping/Desktop/agnes-ai-generation-skill-master/agnes-ai-generation-skill-master/scripts/agnes_api.py\" ~/.claude/skills/agnes-ai-generation/)",
       "Bash(cp \"C:/Users/wangxiaoping/Desktop/agnes-ai-generation-skill-master/agnes-ai-generation-skill-master/references/api.md\" ~/.claude/skills/agnes-ai-generation/)",
       "Bash(ls -la \"C:/Users/wangxiaoping/Desktop/新建文件夹/\" 2>&1)",
-      "Read(//c/Users/wangxiaoping/Desktop/新建文件夹/**)"
+      "Read(//c/Users/wangxiaoping/Desktop/新建文件夹/**)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" https://heyaihub.com/robots.txt)",
+      "Bash(curl -s https://heyaihub.com/robots.txt)",
+      "Bash(curl -s https://heyaihub.com/sitemap.xml)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" https://heyaihub.com/login)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" https://heyaihub.com/admin)"
     ]
   }
 }

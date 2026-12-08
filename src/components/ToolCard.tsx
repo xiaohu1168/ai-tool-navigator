@@ -43,7 +43,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
           <div className="flex items-center gap-1.5 flex-shrink-0">
             {tool.featured && (
               <Badge variant="secondary" className="bg-yellow-50 text-yellow-700 border-yellow-200 text-[10px] px-1.5 py-0 h-5" aria-label="Featured tool">
-                Featured
+                {pathname.startsWith("/zh") ? "精选" : "Featured"}
               </Badge>
             )}
             <button
@@ -69,8 +69,8 @@ export default function ToolCard({ tool }: ToolCardProps) {
         </p>
         <span id={`desc-${tool.slug}`} className="sr-only">{tool.description_zh || tool.description}</span>
 
-        {/* Rating */}
-        <div className="flex items-center gap-1.5 mb-3" aria-label={`Rating: ${tool.rating} out of 5 stars`}>
+        {/* Editor score — not presented as a user rating (we have no user reviews). */}
+        <div className="flex items-center gap-1.5 mb-3" aria-label={`Editor score: ${tool.rating} out of 5`}>
           <div className="flex" aria-hidden="true">
             {[1, 2, 3, 4, 5].map((star) => (
               <Star
@@ -79,7 +79,15 @@ export default function ToolCard({ tool }: ToolCardProps) {
               />
             ))}
           </div>
-          <span className="text-xs text-muted-foreground font-medium">{tool.rating}</span>
+          <span className="text-xs text-muted-foreground font-medium">
+            {pathname.startsWith("/zh") ? "编辑评分" : "Editor score"} {tool.rating}
+          </span>
+          <Link
+            href={pathname.startsWith("/zh") ? "/zh/editorial" : "/editorial"}
+            className="text-[10px] text-muted-foreground underline decoration-dotted hover:text-primary"
+          >
+            {pathname.startsWith("/zh") ? "评分标准" : "How we score"}
+          </Link>
         </div>
 
         {/* Tags */}
@@ -100,7 +108,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
               className="text-xs font-medium text-primary hover:underline"
               aria-label={`Read full review of ${tool.name}`}
             >
-              Review
+              {pathname.startsWith("/zh") ? "评测" : "Review"}
             </Link>
             {hasValidUrl ? (
               <a
@@ -110,7 +118,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
                 className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                 aria-label={`Visit ${tool.name} website`}
               >
-                Visit <ExternalLink className="w-3 h-3" />
+                {pathname.startsWith("/zh") ? "访问" : "Visit"} <ExternalLink className="w-3 h-3" />
               </a>
             ) : (
               <Link
@@ -118,7 +126,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
                 className="flex items-center gap-1 text-xs font-medium text-muted-foreground"
                 aria-label={`View details for ${tool.name}`}
               >
-                Details <ExternalLink className="w-3 h-3" />
+                {pathname.startsWith("/zh") ? "详情" : "Details"} <ExternalLink className="w-3 h-3" />
               </Link>
             )}
           </div>

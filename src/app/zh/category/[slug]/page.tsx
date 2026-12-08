@@ -4,6 +4,7 @@ import ToolCard from '@/components/ToolCard';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import AdInContent from '@/components/AdBanner';
+import SponsoredSlot from '@/components/SponsoredSlot';
 
 export const dynamic = "force-dynamic";
 
@@ -70,13 +71,16 @@ export default async function ZhCategoryPage({ params }: { params: Promise<{ slu
       <main className='flex-1 max-w-7xl mx-auto px-3 md:px-4 py-5 md:py-8 w-full'>
         <div className='flex items-center justify-between mb-2'>
           <span className='text-xs text-gray-400'>
-            <Link href={'/zh/best/' + slug} className='hover:text-blue-600'>查看排名列表 -</Link>
+            <Link href={'/zh/best/' + slug} className='hover:text-primary'>
+              {slug === 'voice' || slug === 'video' ? '阅读编辑评测' : '查看排名列表'} -
+            </Link>
           </span>
         </div>
         <div className='mb-5 md:mb-8'>
           <h1 className='text-2xl md:text-3xl font-bold mb-2'>{category.icon} {category.name} 分类工具</h1>
           <p className='text-sm md:text-base text-muted-foreground'>{category.description}</p>
         </div>
+        <SponsoredSlot />
         <div className='bg-gray-50 rounded-xl p-4 md:p-6 mb-5 md:mb-8 border border-border'>
           <h2 className='font-semibold mb-3 text-base md:text-lg'>关于 {category.name} 工具</h2>
           <p className='text-xs md:text-sm text-foreground leading-relaxed'>{guide}</p>

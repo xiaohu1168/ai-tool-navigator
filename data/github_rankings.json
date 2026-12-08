@@ -1,0 +1,1740 @@
+{
+  "generated_at": "2026-12-08T03:38:29.979Z",
+  "source": "GitHub REST API",
+  "categories": [
+    {
+      "id": "coding",
+      "name": "AI Coding",
+      "name_zh": "AI 编程"
+    },
+    {
+      "id": "agents",
+      "name": "AI Agents",
+      "name_zh": "AI Agent"
+    },
+    {
+      "id": "local-llm",
+      "name": "Local LLM",
+      "name_zh": "本地大模型"
+    },
+    {
+      "id": "rag",
+      "name": "RAG & Knowledge",
+      "name_zh": "RAG 与知识库"
+    }
+  ],
+  "stats": {
+    "repos": 40,
+    "stars": 3231765
+  },
+  "repos": [
+    {
+      "repo": "deepseek-ai/deepseek-harness",
+      "category": "agents",
+      "name": "DeepSeek Harness",
+      "why_zh": "DeepSeek 开源的 Agent 运行框架，插件化设计，适合研究多工具协作与 Agent 工作流。",
+      "why_en": "DeepSeek's open-source, plugin-based agent harness for multi-tool workflows.",
+      "tags": [
+        "framework",
+        "plugins"
+      ],
+      "stars": 292014,
+      "forks": 36679,
+      "language": "TypeScript",
+      "license": "MIT",
+      "pushed_at": "2026-12-05T14:05:59Z",
+      "created_at": "2026-08-13T11:56:32Z",
+      "archived": false,
+      "description": "DeepSeek Harness: Everything is a Plugin.",
+      "topics": [
+        "ai-agents",
+        "cordis",
+        "dsh",
+        "dsh-plugin"
+      ],
+      "html_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "homepage": "https://deepseek.com/harness",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 292014
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 1,
+      "rank_category": 1
+    },
+    {
+      "repo": "ollama/ollama",
+      "category": "local-llm",
+      "name": "Ollama",
+      "why_zh": "本地运行大模型最省心的入口，一条命令拉取并运行模型，适合个人开发者和原型验证。",
+      "why_en": "The easiest way to run LLMs locally with a single command.",
+      "tags": [
+        "runtime",
+        "CLI"
+      ],
+      "stars": 189532,
+      "forks": 19464,
+      "language": "Go",
+      "license": "MIT",
+      "pushed_at": "2026-12-08T02:00:45Z",
+      "created_at": "2023-06-26T19:39:32Z",
+      "archived": false,
+      "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+      "topics": [
+        "deepseek",
+        "gemma",
+        "glm",
+        "go",
+        "golang",
+        "gpt-oss",
+        "llama",
+        "llm",
+        "llms",
+        "minimax",
+        "mistral",
+        "muse",
+        "ollama",
+        "qwen"
+      ],
+      "html_url": "https://github.com/ollama/ollama",
+      "homepage": "https://ollama.com",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 189532
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 2,
+      "rank_category": 1
+    },
+    {
+      "repo": "Significant-Gravitas/AutoGPT",
+      "category": "agents",
+      "name": "AutoGPT",
+      "why_zh": "最早出圈的自主 Agent 项目，现已发展为可搭建和运行 Agent 工作流的平台。",
+      "why_en": "The project that popularized autonomous agents, now a platform for building and running agent workflows.",
+      "tags": [
+        "autonomous",
+        "platform"
+      ],
+      "stars": 188348,
+      "forks": 45815,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-08T03:03:21Z",
+      "created_at": "2023-03-16T09:21:07Z",
+      "archived": false,
+      "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+      "topics": [
+        "agentic-ai",
+        "agentic-workflow",
+        "agents",
+        "ai",
+        "ai-agent-builder",
+        "ai-agents",
+        "artificial-intelligence",
+        "automation",
+        "autonomous-agents",
+        "claude",
+        "gpt",
+        "llm",
+        "mcp",
+        "mcp-client",
+        "n8n-alternative",
+        "no-code",
+        "openai",
+        "python",
+        "self-hosted",
+        "workflow-automation"
+      ],
+      "html_url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "homepage": "https://agpt.co",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 188348
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 3,
+      "rank_category": 2
+    },
+    {
+      "repo": "huggingface/transformers",
+      "category": "local-llm",
+      "name": "Transformers",
+      "why_zh": "Hugging Face 的模型与推理库，覆盖几乎所有主流开源模型，适合需要完全自定义的开发者。",
+      "why_en": "Hugging Face's model and inference library covering most open models.",
+      "tags": [
+        "library",
+        "models"
+      ],
+      "stars": 169729,
+      "forks": 35430,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T00:52:21Z",
+      "created_at": "2018-10-29T13:56:00Z",
+      "archived": false,
+      "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
+      "topics": [
+        "audio",
+        "deep-learning",
+        "deepseek",
+        "gemma",
+        "glm",
+        "hacktoberfest",
+        "llm",
+        "machine-learning",
+        "model-hub",
+        "natural-language-processing",
+        "nlp",
+        "pretrained-models",
+        "python",
+        "pytorch",
+        "pytorch-transformers",
+        "qwen",
+        "speech-recognition",
+        "transformer",
+        "vlm"
+      ],
+      "html_url": "https://github.com/huggingface/transformers",
+      "homepage": "https://huggingface.co/transformers",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 169729
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 4,
+      "rank_category": 2
+    },
+    {
+      "repo": "langgenius/dify",
+      "category": "rag",
+      "name": "Dify",
+      "why_zh": "开源 LLM 应用开发平台，内置 RAG、工作流和 Agent 能力，适合快速搭建知识库应用。",
+      "why_en": "An open-source LLM app platform with built-in RAG, workflows, and agents.",
+      "tags": [
+        "platform",
+        "workflow"
+      ],
+      "stars": 162605,
+      "forks": 25705,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-08T03:18:55Z",
+      "created_at": "2023-04-12T07:40:24Z",
+      "archived": false,
+      "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+      "topics": [
+        "agent",
+        "agentic-ai",
+        "agentic-framework",
+        "agentic-workflow",
+        "ai",
+        "automation",
+        "claude",
+        "deepseek",
+        "genai",
+        "gpt",
+        "llm",
+        "low-code",
+        "mcp",
+        "nextjs",
+        "no-code",
+        "openai",
+        "python",
+        "skills",
+        "workflow"
+      ],
+      "html_url": "https://github.com/langgenius/dify",
+      "homepage": "https://dify.ai",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 162605
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 5,
+      "rank_category": 1
+    },
+    {
+      "repo": "open-webui/open-webui",
+      "category": "local-llm",
+      "name": "Open WebUI",
+      "why_zh": "自托管的本地 AI 聊天界面，可连接 Ollama 和 OpenAI 兼容接口，适合搭建团队内部助手。",
+      "why_en": "A self-hosted chat UI for Ollama and OpenAI-compatible endpoints.",
+      "tags": [
+        "UI",
+        "self-hosted"
+      ],
+      "stars": 160494,
+      "forks": 23287,
+      "language": "Svelte",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-08T03:10:25Z",
+      "created_at": "2023-10-06T22:08:27Z",
+      "archived": false,
+      "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+      "topics": [
+        "ai",
+        "llm",
+        "llm-ui",
+        "llm-webui",
+        "llms",
+        "mcp",
+        "ollama",
+        "ollama-webui",
+        "open-webui",
+        "openai",
+        "openapi",
+        "rag",
+        "self-hosted",
+        "ui",
+        "webui"
+      ],
+      "html_url": "https://github.com/open-webui/open-webui",
+      "homepage": "https://openwebui.com",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 160494
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 6,
+      "rank_category": 3
+    },
+    {
+      "repo": "langchain-ai/langchain",
+      "category": "agents",
+      "name": "LangChain",
+      "why_zh": "最常用的 LLM 应用开发框架之一，工具链和生态完整，适合构建复杂 Agent 与 RAG 应用。",
+      "why_en": "One of the most widely used LLM application frameworks, with a broad tooling ecosystem.",
+      "tags": [
+        "framework",
+        "ecosystem"
+      ],
+      "stars": 150494,
+      "forks": 25246,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-08T02:52:47Z",
+      "created_at": "2022-10-17T02:58:36Z",
+      "archived": false,
+      "description": "The agent engineering platform.",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "deepagents",
+        "enterprise",
+        "framework",
+        "gemini",
+        "generative-ai",
+        "langchain",
+        "langgraph",
+        "llm",
+        "multiagent",
+        "open-source",
+        "openai",
+        "pydantic",
+        "python",
+        "rag",
+        "typescript"
+      ],
+      "html_url": "https://github.com/langchain-ai/langchain",
+      "homepage": "https://docs.langchain.com/langchain/",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 150494
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 7,
+      "rank_category": 3
+    },
+    {
+      "repo": "ggml-org/llama.cpp",
+      "category": "local-llm",
+      "name": "llama.cpp",
+      "why_zh": "C++ 实现的本地推理引擎，CPU、Mac 和各类显卡都能跑，是很多本地工具的共同底座。",
+      "why_en": "A C++ inference engine that runs LLMs on CPUs, Macs, and many GPUs.",
+      "tags": [
+        "inference",
+        "C++"
+      ],
+      "stars": 138086,
+      "forks": 26806,
+      "language": "C++",
+      "license": "MIT",
+      "pushed_at": "2026-12-07T22:32:59Z",
+      "created_at": "2023-03-10T18:58:00Z",
+      "archived": false,
+      "description": "LLM inference in C/C++",
+      "topics": [
+        "ggml"
+      ],
+      "html_url": "https://github.com/ggml-org/llama.cpp",
+      "homepage": "https://llama.app",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 138086
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 8,
+      "rank_category": 4
+    },
+    {
+      "repo": "openai/codex",
+      "category": "coding",
+      "name": "OpenAI Codex CLI",
+      "why_zh": "OpenAI 官方的开源终端编程 Agent，能读改代码、运行命令，适合喜欢命令行的开发者。",
+      "why_en": "OpenAI's open-source terminal coding agent that can read and edit code and run commands.",
+      "tags": [
+        "CLI",
+        "agent"
+      ],
+      "stars": 137563,
+      "forks": 21775,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T03:07:34Z",
+      "created_at": "2025-04-13T05:37:54Z",
+      "archived": false,
+      "description": "Lightweight coding agent that runs in your terminal",
+      "topics": [],
+      "html_url": "https://github.com/openai/codex",
+      "homepage": null,
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 137563
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 9,
+      "rank_category": 1
+    },
+    {
+      "repo": "browser-use/browser-use",
+      "category": "agents",
+      "name": "Browser Use",
+      "why_zh": "让 AI Agent 操作浏览器的开源框架，适合网页自动化、信息采集和端到端任务。",
+      "why_en": "An open-source framework that lets AI agents control a browser for automation and web tasks.",
+      "tags": [
+        "browser",
+        "automation"
+      ],
+      "stars": 122993,
+      "forks": 13782,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-07T17:30:46Z",
+      "created_at": "2024-10-31T16:00:56Z",
+      "archived": false,
+      "description": "Browser Use: open source browser agent infrastructure",
+      "topics": [
+        "ai-agents",
+        "ai-tools",
+        "browser-agent",
+        "browser-automation",
+        "browser-use",
+        "cdp",
+        "cloud-browser",
+        "computer-use",
+        "headless-browser",
+        "llm",
+        "mcp",
+        "playwright",
+        "python",
+        "remote-browser",
+        "stealth-browser",
+        "web-automation",
+        "web-scraping"
+      ],
+      "html_url": "https://github.com/browser-use/browser-use",
+      "homepage": "https://browser-use.com",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 122993
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 10,
+      "rank_category": 4
+    },
+    {
+      "repo": "google-gemini/gemini-cli",
+      "category": "coding",
+      "name": "Gemini CLI",
+      "why_zh": "Google 官方的开源终端 AI Agent，接入 Gemini 模型，适合在命令行里完成编码与自动化任务。",
+      "why_en": "Google's open-source terminal AI agent powered by Gemini.",
+      "tags": [
+        "CLI",
+        "agent"
+      ],
+      "stars": 109749,
+      "forks": 15105,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T01:39:05Z",
+      "created_at": "2025-04-17T17:04:31Z",
+      "archived": false,
+      "description": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "cli",
+        "gemini",
+        "gemini-api",
+        "mcp-client",
+        "mcp-server"
+      ],
+      "html_url": "https://github.com/google-gemini/gemini-cli",
+      "homepage": "https://geminicli.com",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 109749
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 11,
+      "rank_category": 2
+    },
+    {
+      "repo": "vllm-project/vllm",
+      "category": "local-llm",
+      "name": "vLLM",
+      "why_zh": "高吞吐的本地/服务端推理引擎，适合部署 API 和批量推理，显存利用率高。",
+      "why_en": "A high-throughput inference engine for serving LLM APIs and batch workloads.",
+      "tags": [
+        "serving",
+        "GPU"
+      ],
+      "stars": 98433,
+      "forks": 25849,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T03:18:08Z",
+      "created_at": "2023-02-09T11:23:20Z",
+      "archived": false,
+      "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "topics": [
+        "amd",
+        "blackwell",
+        "cuda",
+        "deepseek",
+        "deepseek-v3",
+        "gpt",
+        "gpt-oss",
+        "inference",
+        "kimi",
+        "llama",
+        "llm",
+        "llm-serving",
+        "model-serving",
+        "moe",
+        "openai",
+        "pytorch",
+        "qwen",
+        "qwen3",
+        "tpu",
+        "transformer"
+      ],
+      "html_url": "https://github.com/vllm-project/vllm",
+      "homepage": "https://vllm.ai",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 98433
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 12,
+      "rank_category": 5
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "category": "rag",
+      "name": "RAGFlow",
+      "why_zh": "专注深度文档理解的 RAG 引擎，适合处理复杂 PDF、表格和扫描件知识库。",
+      "why_en": "A RAG engine focused on deep document understanding for complex PDFs and tables.",
+      "tags": [
+        "RAG",
+        "documents"
+      ],
+      "stars": 95284,
+      "forks": 11545,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T03:17:01Z",
+      "created_at": "2023-12-12T06:13:13Z",
+      "archived": false,
+      "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
+      "topics": [
+        "agent-harness",
+        "agent-native-database",
+        "agentic-ai",
+        "agentic-retrieval",
+        "agentic-search",
+        "ai",
+        "ai-agents",
+        "context-engine",
+        "context-engineering",
+        "context-management",
+        "harness-engineering",
+        "knowledge-compilation",
+        "rag",
+        "retrieval-augmented-generation",
+        "retrieval-harness",
+        "search-harness"
+      ],
+      "html_url": "https://github.com/infiniflow/ragflow",
+      "homepage": "https://ragflow.io",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 95284
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 13,
+      "rank_category": 2
+    },
+    {
+      "repo": "OpenHands/OpenHands",
+      "category": "coding",
+      "name": "OpenHands",
+      "why_zh": "开源的自主软件工程 Agent，可浏览代码、改文件、跑测试，适合做任务型开发实验。",
+      "why_en": "An open-source autonomous software engineering agent that can browse code, edit files, and run tests.",
+      "tags": [
+        "agent",
+        "autonomous"
+      ],
+      "stars": 95105,
+      "forks": 12776,
+      "language": "TypeScript",
+      "license": "MIT",
+      "pushed_at": "2026-12-08T02:19:14Z",
+      "created_at": "2024-03-13T03:33:31Z",
+      "archived": false,
+      "description": "🙌 OpenHands: AI-Driven Development",
+      "topics": [
+        "agent",
+        "artificial-intelligence",
+        "chatgpt",
+        "claude-ai",
+        "cli",
+        "developer-tools",
+        "gpt",
+        "llm",
+        "openai"
+      ],
+      "html_url": "https://github.com/OpenHands/OpenHands",
+      "homepage": "https://openhands.dev",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 95105
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 14,
+      "rank_category": 3
+    },
+    {
+      "repo": "cline/cline",
+      "category": "coding",
+      "name": "Cline",
+      "why_zh": "VS Code 里的开源编程 Agent，支持多模型、文件编辑和终端操作，适合边写边审的开发者。",
+      "why_en": "An open-source coding agent inside VS Code with multi-model support and human-in-the-loop approval.",
+      "tags": [
+        "IDE",
+        "agent"
+      ],
+      "stars": 72110,
+      "forks": 8055,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T02:30:30Z",
+      "created_at": "2024-07-06T07:28:10Z",
+      "archived": false,
+      "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
+      "topics": [],
+      "html_url": "https://github.com/cline/cline",
+      "homepage": "https://cline.bot",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 72110
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 15,
+      "rank_category": 4
+    },
+    {
+      "repo": "openinterpreter/openinterpreter",
+      "category": "coding",
+      "name": "Open Interpreter",
+      "why_zh": "让模型直接在本机执行代码的开源工具，适合数据处理、自动化和快速原型。",
+      "why_en": "An open-source tool that lets models run code locally for data work, automation, and prototyping.",
+      "tags": [
+        "local",
+        "automation"
+      ],
+      "stars": 69039,
+      "forks": 5954,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T02:30:00Z",
+      "created_at": "2023-07-14T07:10:44Z",
+      "archived": false,
+      "description": "A coding agent for open models like Kimi K3.1 and GLM 5.3",
+      "topics": [
+        "acp",
+        "coding-agent",
+        "deepseek",
+        "kimi",
+        "python",
+        "qwen",
+        "rust"
+      ],
+      "html_url": "https://github.com/openinterpreter/openinterpreter",
+      "homepage": "http://openinterpreter.com/",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 69039
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 16,
+      "rank_category": 5
+    },
+    {
+      "repo": "Mintplex-Labs/anything-llm",
+      "category": "rag",
+      "name": "AnythingLLM",
+      "why_zh": "开箱即用的私有知识库助手，支持本地模型和多种文档格式，适合个人与小团队。",
+      "why_en": "A ready-to-use private knowledge base assistant supporting local models and many document formats.",
+      "tags": [
+        "app",
+        "private"
+      ],
+      "stars": 68991,
+      "forks": 7830,
+      "language": "JavaScript",
+      "license": "MIT",
+      "pushed_at": "2026-12-07T23:06:49Z",
+      "created_at": "2023-06-04T02:29:14Z",
+      "archived": false,
+      "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
+      "topics": [
+        "agent-computer",
+        "agent-harness",
+        "agent-orchestration",
+        "agentic-ai",
+        "agentic-workflow",
+        "ai-agents",
+        "computer-use",
+        "hermes-agent",
+        "llm",
+        "local-ai",
+        "localai",
+        "multimodal",
+        "rag",
+        "self-hosted-ai",
+        "vector-database"
+      ],
+      "html_url": "https://github.com/Mintplex-Labs/anything-llm",
+      "homepage": "https://anythingllm.com",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 68991
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 17,
+      "rank_category": 3
+    },
+    {
+      "repo": "crewAIInc/crewAI",
+      "category": "agents",
+      "name": "CrewAI",
+      "why_zh": "面向多 Agent 协作的开源框架，用角色和任务编排团队式工作流，上手相对直接。",
+      "why_en": "An open-source framework for orchestrating role-based multi-agent teams.",
+      "tags": [
+        "multi-agent",
+        "orchestration"
+      ],
+      "stars": 61616,
+      "forks": 9423,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-07T19:05:42Z",
+      "created_at": "2023-10-27T03:26:59Z",
+      "archived": false,
+      "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "aiagentframework",
+        "llms"
+      ],
+      "html_url": "https://github.com/crewAIInc/crewAI",
+      "homepage": "https://crewai.com",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 61616
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 18,
+      "rank_category": 5
+    },
+    {
+      "repo": "aaif-goose/goose",
+      "category": "coding",
+      "name": "Goose",
+      "why_zh": "开源的本地 AI Agent，可连接多种模型并执行开发任务，强调可扩展的插件体系。",
+      "why_en": "An open-source local AI agent with an extensible plugin system for development tasks.",
+      "tags": [
+        "agent",
+        "MCP"
+      ],
+      "stars": 57421,
+      "forks": 6759,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T02:21:09Z",
+      "created_at": null,
+      "archived": false,
+      "description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
+      "topics": [
+        "acp",
+        "ai",
+        "ai-agents",
+        "mcp"
+      ],
+      "html_url": "https://github.com/aaif-goose/goose",
+      "homepage": "https://goose-docs.ai/",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 57421
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 19,
+      "rank_category": 6
+    },
+    {
+      "repo": "run-llama/llama_index",
+      "category": "rag",
+      "name": "LlamaIndex",
+      "why_zh": "RAG 应用开发框架，数据连接器和检索组件丰富，适合需要深度定制的团队。",
+      "why_en": "A RAG framework with extensive data connectors and retrieval components.",
+      "tags": [
+        "framework",
+        "RAG"
+      ],
+      "stars": 53187,
+      "forks": 8754,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-08T02:45:04Z",
+      "created_at": "2022-11-02T04:24:54Z",
+      "archived": false,
+      "description": "LlamaIndex is the document processing platform for AI",
+      "topics": [
+        "agents",
+        "application",
+        "data",
+        "fine-tuning",
+        "framework",
+        "llamaindex",
+        "llm",
+        "multi-agents",
+        "rag",
+        "vector-database"
+      ],
+      "html_url": "https://github.com/run-llama/llama_index",
+      "homepage": "https://developers.llamaindex.ai",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 53187
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 20,
+      "rank_category": 4
+    },
+    {
+      "repo": "mudler/LocalAI",
+      "category": "local-llm",
+      "name": "LocalAI",
+      "why_zh": "兼容 OpenAI API 的自托管推理服务，支持文本、图像和语音模型，适合替换云端接口。",
+      "why_en": "A self-hosted OpenAI-compatible inference server for text, image, and audio models.",
+      "tags": [
+        "API",
+        "self-hosted"
+      ],
+      "stars": 50745,
+      "forks": 4673,
+      "language": "Go",
+      "license": "MIT",
+      "pushed_at": "2026-12-08T01:12:49Z",
+      "created_at": "2023-03-18T22:58:02Z",
+      "archived": false,
+      "description": "LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.",
+      "topics": [
+        "agents",
+        "ai",
+        "api",
+        "audio-generation",
+        "decentralized",
+        "distributed",
+        "image-generation",
+        "libp2p",
+        "llama",
+        "llm",
+        "mcp",
+        "musicgen",
+        "object-detection",
+        "rerank",
+        "stable-diffusion",
+        "text-generation",
+        "tts"
+      ],
+      "html_url": "https://github.com/mudler/LocalAI",
+      "homepage": "https://localai.io",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 50745
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 21,
+      "rank_category": 6
+    },
+    {
+      "repo": "Aider-AI/aider",
+      "category": "coding",
+      "name": "Aider",
+      "why_zh": "老牌开源终端结对编程工具，擅长基于 Git 的多文件修改，适合追求可控性的开发者。",
+      "why_en": "A veteran open-source pair programmer in the terminal, strong at Git-aware multi-file edits.",
+      "tags": [
+        "CLI",
+        "Git"
+      ],
+      "stars": 50395,
+      "forks": 5167,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-05-22T14:02:20Z",
+      "created_at": "2023-05-09T18:57:49Z",
+      "archived": false,
+      "description": "aider is AI pair programming in your terminal",
+      "topics": [
+        "anthropic",
+        "chatgpt",
+        "claude-3",
+        "cli",
+        "command-line",
+        "gemini",
+        "gpt-3",
+        "gpt-35-turbo",
+        "gpt-4",
+        "gpt-4o",
+        "llama",
+        "openai",
+        "sonnet"
+      ],
+      "html_url": "https://github.com/Aider-AI/aider",
+      "homepage": "https://aider.chat/",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 50395
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 22,
+      "rank_category": 7
+    },
+    {
+      "repo": "exo-explore/exo",
+      "category": "local-llm",
+      "name": "exo",
+      "why_zh": "把多台日常设备组成本地 AI 集群的开源项目，适合用闲置手机、笔记本跑大模型。",
+      "why_en": "An open-source project that turns everyday devices into a local AI cluster.",
+      "tags": [
+        "cluster",
+        "distributed"
+      ],
+      "stars": 48725,
+      "forks": 3646,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-06T22:00:57Z",
+      "created_at": "2024-06-24T18:36:22Z",
+      "archived": false,
+      "description": "Run frontier AI locally.",
+      "topics": [],
+      "html_url": "https://github.com/exo-explore/exo",
+      "homepage": null,
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 48725
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 23,
+      "rank_category": 7
+    },
+    {
+      "repo": "milvus-io/milvus",
+      "category": "rag",
+      "name": "Milvus",
+      "why_zh": "面向大规模向量检索的开源数据库，适合高并发、海量向量的生产环境。",
+      "why_en": "An open-source vector database built for large-scale, high-concurrency retrieval.",
+      "tags": [
+        "vector-db",
+        "scale"
+      ],
+      "stars": 46827,
+      "forks": 4360,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T03:16:21Z",
+      "created_at": "2019-09-16T06:43:43Z",
+      "archived": false,
+      "description": "Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search",
+      "topics": [
+        "anns",
+        "cloud-native",
+        "diskann",
+        "distributed",
+        "embedding-database",
+        "embedding-similarity",
+        "embedding-store",
+        "faiss",
+        "golang",
+        "hnsw",
+        "image-search",
+        "llm",
+        "nearest-neighbor-search",
+        "rag",
+        "vector-database",
+        "vector-search",
+        "vector-similarity",
+        "vector-store"
+      ],
+      "html_url": "https://github.com/milvus-io/milvus",
+      "homepage": "https://milvus.io",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 46827
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 24,
+      "rank_category": 5
+    },
+    {
+      "repo": "janhq/jan",
+      "category": "local-llm",
+      "name": "Jan",
+      "why_zh": "开源的本地 AI 桌面应用，界面友好，适合不想碰命令行的个人用户。",
+      "why_en": "An open-source desktop app for running local AI models with a friendly UI.",
+      "tags": [
+        "desktop",
+        "UI"
+      ],
+      "stars": 46509,
+      "forks": 3345,
+      "language": "Rust",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-11-23T07:01:13Z",
+      "created_at": "2023-08-17T02:17:10Z",
+      "archived": false,
+      "description": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
+      "topics": [
+        "chatgpt",
+        "gpt",
+        "llamacpp",
+        "llm",
+        "localai",
+        "open-source",
+        "self-hosted",
+        "tauri"
+      ],
+      "html_url": "https://github.com/janhq/jan",
+      "homepage": "https://jan.ai/",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 46509
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 25,
+      "rank_category": 8
+    },
+    {
+      "repo": "langchain-ai/langgraph",
+      "category": "agents",
+      "name": "LangGraph",
+      "why_zh": "LangChain 团队的有状态 Agent 编排框架，适合需要分支、循环和人工审核的复杂流程。",
+      "why_en": "A stateful agent orchestration framework for branching, looping, and human-in-the-loop workflows.",
+      "tags": [
+        "graph",
+        "stateful"
+      ],
+      "stars": 45972,
+      "forks": 7975,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-08T00:40:53Z",
+      "created_at": "2023-08-09T18:33:12Z",
+      "archived": false,
+      "description": "Build resilient agents.",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "chatgpt",
+        "deepagents",
+        "enterprise",
+        "framework",
+        "gemini",
+        "generative-ai",
+        "langchain",
+        "langgraph",
+        "llm",
+        "multiagent",
+        "open-source",
+        "openai",
+        "pydantic",
+        "python",
+        "rag"
+      ],
+      "html_url": "https://github.com/langchain-ai/langgraph",
+      "homepage": "https://docs.langchain.com/oss/python/langgraph/",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 45972
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 26,
+      "rank_category": 6
+    },
+    {
+      "repo": "agno-agi/agno",
+      "category": "agents",
+      "name": "Agno",
+      "why_zh": "轻量高性能的开源 Agent 框架，强调速度、内存和结构化输出，适合快速搭建生产级 Agent。",
+      "why_en": "A lightweight, high-performance agent framework focused on speed, memory, and structured output.",
+      "tags": [
+        "framework",
+        "performance"
+      ],
+      "stars": 43423,
+      "forks": 6406,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-07T18:57:15Z",
+      "created_at": "2022-05-04T15:23:02Z",
+      "archived": false,
+      "description": "The self-managing agent platform",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "developer-tools",
+        "python"
+      ],
+      "html_url": "https://github.com/agno-agi/agno",
+      "homepage": "https://docs.agno.com",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 43423
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 27,
+      "rank_category": 7
+    },
+    {
+      "repo": "sgl-project/sglang",
+      "category": "local-llm",
+      "name": "SGLang",
+      "why_zh": "面向高性能推理和结构化生成的开源框架，适合对吞吐和延迟有要求的服务端场景。",
+      "why_en": "A high-performance inference framework for structured generation and serving.",
+      "tags": [
+        "serving",
+        "performance"
+      ],
+      "stars": 39543,
+      "forks": 11277,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T03:18:35Z",
+      "created_at": "2024-01-08T04:15:52Z",
+      "archived": false,
+      "description": "SGLang is a high-performance serving framework for large language models and multimodal models.",
+      "topics": [
+        "attention",
+        "blackwell",
+        "cuda",
+        "deepseek",
+        "diffusion",
+        "glm",
+        "gpt-oss",
+        "inference",
+        "llama",
+        "llm",
+        "minimax",
+        "moe",
+        "qwen",
+        "qwen-image",
+        "reinforcement-learning",
+        "transformer",
+        "vlm",
+        "wan"
+      ],
+      "html_url": "https://github.com/sgl-project/sglang",
+      "homepage": "https://sglang.io",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 39543
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 28,
+      "rank_category": 9
+    },
+    {
+      "repo": "microsoft/graphrag",
+      "category": "rag",
+      "name": "GraphRAG",
+      "why_zh": "微软开源的图谱增强 RAG 方案，适合需要跨文档关联和全局总结的知识库。",
+      "why_en": "Microsoft's graph-based RAG approach for cross-document reasoning and global summaries.",
+      "tags": [
+        "graph",
+        "Microsoft"
+      ],
+      "stars": 36957,
+      "forks": 3920,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-07T07:49:32Z",
+      "created_at": "2024-03-27T17:57:52Z",
+      "archived": false,
+      "description": "A modular graph-based Retrieval-Augmented Generation (RAG) system",
+      "topics": [
+        "gpt",
+        "gpt-4",
+        "gpt4",
+        "graphrag",
+        "llm",
+        "llms",
+        "rag"
+      ],
+      "html_url": "https://github.com/microsoft/graphrag",
+      "homepage": "https://microsoft.github.io/graphrag/",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 36957
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 29,
+      "rank_category": 6
+    },
+    {
+      "repo": "continuedev/continue",
+      "category": "coding",
+      "name": "Continue",
+      "why_zh": "可自托管的开源 IDE 编程助手，支持 VS Code 和 JetBrains，适合想接入私有模型的团队。",
+      "why_en": "A self-hostable open-source IDE assistant for VS Code and JetBrains.",
+      "tags": [
+        "IDE",
+        "self-hosted"
+      ],
+      "stars": 36638,
+      "forks": 5611,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T00:01:42Z",
+      "created_at": "2023-05-24T03:39:39Z",
+      "archived": false,
+      "description": "open-source coding agent",
+      "topics": [
+        "agent",
+        "ai",
+        "cli",
+        "developer-tools",
+        "open-source"
+      ],
+      "html_url": "https://github.com/continuedev/continue",
+      "homepage": "https://continue.dev",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 36638
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 30,
+      "rank_category": 8
+    },
+    {
+      "repo": "qdrant/qdrant",
+      "category": "rag",
+      "name": "Qdrant",
+      "why_zh": "Rust 编写的高性能向量数据库，过滤和混合检索能力强，适合生产级 RAG。",
+      "why_en": "A high-performance Rust vector database with strong filtering and hybrid search.",
+      "tags": [
+        "vector-db",
+        "Rust"
+      ],
+      "stars": 35923,
+      "forks": 2890,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T03:13:51Z",
+      "created_at": "2020-05-30T21:37:01Z",
+      "archived": false,
+      "description": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/",
+      "topics": [
+        "ai-search",
+        "ai-search-engine",
+        "embeddings-similarity",
+        "hnsw",
+        "hybrid-search",
+        "image-search",
+        "knn-algorithm",
+        "machine-learning",
+        "mlops",
+        "nearest-neighbor-search",
+        "neural-network",
+        "neural-search",
+        "recommender-system",
+        "search",
+        "search-engine",
+        "search-engines",
+        "similarity-search",
+        "vector-database",
+        "vector-search",
+        "vector-search-engine"
+      ],
+      "html_url": "https://github.com/qdrant/qdrant",
+      "homepage": "https://qdrant.tech",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 35923
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 31,
+      "rank_category": 7
+    },
+    {
+      "repo": "TabbyML/tabby",
+      "category": "coding",
+      "name": "Tabby",
+      "why_zh": "可自托管的开源代码补全服务器，适合企业内网和隐私敏感场景。",
+      "why_en": "A self-hosted open-source code completion server for private and air-gapped environments.",
+      "tags": [
+        "completion",
+        "self-hosted"
+      ],
+      "stars": 33940,
+      "forks": 1805,
+      "language": "Rust",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-06-30T20:38:02Z",
+      "created_at": "2023-03-16T09:18:01Z",
+      "archived": false,
+      "description": "Self-hosted AI coding assistant",
+      "topics": [
+        "ai",
+        "codegen",
+        "coding-assistant",
+        "coding-language",
+        "developer-experience",
+        "developer-tools",
+        "gen-ai",
+        "ide",
+        "llms"
+      ],
+      "html_url": "https://github.com/TabbyML/tabby",
+      "homepage": "https://tabbyml.com",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 33940
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 32,
+      "rank_category": 9
+    },
+    {
+      "repo": "QwenLM/qwen-code",
+      "category": "coding",
+      "name": "Qwen Code",
+      "why_zh": "阿里 Qwen 团队开源的终端编程 Agent，对中文场景和 Qwen 模型支持更友好。",
+      "why_en": "An open-source terminal coding agent from the Qwen team, optimized for Qwen models.",
+      "tags": [
+        "CLI",
+        "Qwen"
+      ],
+      "stars": 31193,
+      "forks": 3615,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T03:18:09Z",
+      "created_at": "2025-06-26T01:37:46Z",
+      "archived": false,
+      "description": "An open-source AI coding agent that lives in your terminal.",
+      "topics": [
+        "agentic",
+        "ai",
+        "ai-agent",
+        "ai-coding",
+        "cli",
+        "coding-agent",
+        "developer-tools",
+        "llm",
+        "mcp",
+        "qwen",
+        "terminal",
+        "typescript"
+      ],
+      "html_url": "https://github.com/QwenLM/qwen-code",
+      "homepage": "https://qwenlm.github.io/qwen-code-docs/en/users/overview",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 31193
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 33,
+      "rank_category": 10
+    },
+    {
+      "repo": "openai/openai-agents-python",
+      "category": "agents",
+      "name": "OpenAI Agents SDK",
+      "why_zh": "OpenAI 官方开源的多 Agent SDK，提供任务交接、护栏和追踪能力。",
+      "why_en": "OpenAI's open-source SDK for multi-agent handoffs, guardrails, and tracing.",
+      "tags": [
+        "SDK",
+        "OpenAI"
+      ],
+      "stars": 31083,
+      "forks": 5189,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-08T03:18:36Z",
+      "created_at": "2025-03-11T03:42:36Z",
+      "archived": false,
+      "description": "A lightweight, powerful framework for multi-agent workflows",
+      "topics": [
+        "agents",
+        "ai",
+        "framework",
+        "harness",
+        "llm",
+        "openai",
+        "python"
+      ],
+      "html_url": "https://github.com/openai/openai-agents-python",
+      "homepage": "https://openai.github.io/openai-agents-python/",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 31083
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 34,
+      "rank_category": 8
+    },
+    {
+      "repo": "huggingface/smolagents",
+      "category": "agents",
+      "name": "Smolagents",
+      "why_zh": "Hugging Face 开源的轻量 Agent 库，代码量小、概念少，适合快速理解和实验 Agent。",
+      "why_en": "Hugging Face's lightweight agent library, designed for minimal code and fast experimentation.",
+      "tags": [
+        "lightweight",
+        "Hugging Face"
+      ],
+      "stars": 30714,
+      "forks": 3308,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-06T08:04:20Z",
+      "created_at": "2024-12-05T11:28:04Z",
+      "archived": false,
+      "description": "🤗 smolagents: a barebones library for agents that think in code.",
+      "topics": [],
+      "html_url": "https://github.com/huggingface/smolagents",
+      "homepage": "https://huggingface.co/docs/smolagents",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 30714
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 35,
+      "rank_category": 9
+    },
+    {
+      "repo": "chroma-core/chroma",
+      "category": "rag",
+      "name": "Chroma",
+      "why_zh": "轻量易用的开源向量数据库，适合原型和中小规模 RAG 应用快速起步。",
+      "why_en": "A lightweight open-source vector database for prototypes and small-to-medium RAG apps.",
+      "tags": [
+        "vector-db",
+        "lightweight"
+      ],
+      "stars": 29847,
+      "forks": 2652,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-04T21:09:34Z",
+      "created_at": "2022-10-05T17:58:44Z",
+      "archived": false,
+      "description": "Search infrastructure for AI",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "database",
+        "rust",
+        "rust-lang"
+      ],
+      "html_url": "https://github.com/chroma-core/chroma",
+      "homepage": "https://www.trychroma.com/",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 29847
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 36,
+      "rank_category": 8
+    },
+    {
+      "repo": "deepset-ai/haystack",
+      "category": "rag",
+      "name": "Haystack",
+      "why_zh": "老牌 RAG/搜索框架，组件化和管道设计成熟，适合构建可维护的生产级检索系统。",
+      "why_en": "A mature RAG and search framework with composable pipelines.",
+      "tags": [
+        "framework",
+        "search"
+      ],
+      "stars": 27182,
+      "forks": 3549,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T02:11:46Z",
+      "created_at": "2019-11-14T09:05:28Z",
+      "archived": false,
+      "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.",
+      "topics": [
+        "agent-framework",
+        "agentic-ai",
+        "agentic-rag",
+        "agents",
+        "ai",
+        "ai-agents",
+        "context-engineering",
+        "framework",
+        "genai",
+        "generative-ai",
+        "information-retrieval",
+        "large-language-models",
+        "llm",
+        "mcp",
+        "multi-agent",
+        "orchestration",
+        "python",
+        "rag",
+        "retrieval-augmented-generation",
+        "semantic-search"
+      ],
+      "html_url": "https://github.com/deepset-ai/haystack",
+      "homepage": "https://haystack.deepset.ai",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 27182
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 37,
+      "rank_category": 9
+    },
+    {
+      "repo": "mozilla-ai/llamafile",
+      "category": "local-llm",
+      "name": "llamafile",
+      "why_zh": "把模型和运行时打包成单个可执行文件，跨平台分发方便，适合离线演示和边缘设备。",
+      "why_en": "Packages a model and runtime into one executable for offline and edge use.",
+      "tags": [
+        "portable",
+        "offline"
+      ],
+      "stars": 26806,
+      "forks": 1687,
+      "language": "C++",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-07T21:31:43Z",
+      "created_at": "2023-09-10T21:12:32Z",
+      "archived": false,
+      "description": "Distribute and run LLMs with a single file.",
+      "topics": [
+        "cross-platform",
+        "gguf",
+        "llama-cpp",
+        "local-ai",
+        "local-inference",
+        "local-llm",
+        "open-source-ai",
+        "single-file-executable",
+        "speech-to-text"
+      ],
+      "html_url": "https://github.com/mozilla-ai/llamafile",
+      "homepage": "https://docs.mozilla.ai/llamafile",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 26806
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 38,
+      "rank_category": 10
+    },
+    {
+      "repo": "pgvector/pgvector",
+      "category": "rag",
+      "name": "pgvector",
+      "why_zh": "PostgreSQL 的向量扩展，让现有数据库直接支持相似度检索，适合不想引入新数据库的团队。",
+      "why_en": "A PostgreSQL extension that adds vector similarity search to an existing database.",
+      "tags": [
+        "PostgreSQL",
+        "vector"
+      ],
+      "stars": 23957,
+      "forks": 1424,
+      "language": "C",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-08T03:17:08Z",
+      "created_at": "2021-04-20T21:13:52Z",
+      "archived": false,
+      "description": "Open-source vector similarity search for Postgres",
+      "topics": [
+        "approximate-nearest-neighbor-search",
+        "nearest-neighbor-search"
+      ],
+      "html_url": "https://github.com/pgvector/pgvector",
+      "homepage": null,
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 23957
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 39,
+      "rank_category": 10
+    },
+    {
+      "repo": "google/adk-python",
+      "category": "agents",
+      "name": "Google ADK",
+      "why_zh": "Google 开源的代码优先 Agent 工具包，覆盖构建、评估与部署，适合接入 Gemini 生态。",
+      "why_en": "Google's code-first Python toolkit for building, evaluating, and deploying agents, with tight Gemini integration.",
+      "tags": [
+        "multi-agent",
+        "Google"
+      ],
+      "stars": 22593,
+      "forks": 4523,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-08T03:00:57Z",
+      "created_at": "2025-04-01T20:44:40Z",
+      "archived": false,
+      "description": "An open-source, code-first Python toolkit for building, evaluating, and deploying sophisticated AI agents with flexibility and control.",
+      "topics": [
+        "agent",
+        "agentic",
+        "agentic-ai",
+        "agents",
+        "agents-sdk",
+        "ai",
+        "ai-agents",
+        "aiagentframework",
+        "genai",
+        "genai-chatbot",
+        "llm",
+        "llms",
+        "multi-agent",
+        "multi-agent-systems",
+        "multi-agents",
+        "multi-agents-collaboration"
+      ],
+      "html_url": "https://github.com/google/adk-python",
+      "homepage": "https://google.github.io/adk-docs/",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 22593
+        }
+      ],
+      "stars_7d": null,
+      "rank_overall": 40,
+      "rank_category": 10
+    }
+  ]
+}

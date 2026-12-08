@@ -38,9 +38,12 @@ function AdSlot({
     if (!isAdSenseEnabled() || !adRef.current) return;
     if (consent !== "yes") return;
     try {
-      if (typeof window.adsbygoogle === "undefined") return;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (window.adsbygoogle as any).push({});
+      // AdSense 脚本是 async 加载的。如果它还没就绪，先自己初始化推送队列：
+      // 脚本加载完成后会自动处理队列里的 push（AdSense 官方标准写法）。
+      // 之前这里遇到 undefined 直接 return，会导致广告永远不请求。
+      const w = window as unknown as { adsbygoogle?: unknown[] };
+      w.adsbygoogle = w.adsbygoogle || [];
+      w.adsbygoogle.push({});
     } catch {
       // ignore ads loading errors
     }

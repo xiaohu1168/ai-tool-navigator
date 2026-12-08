@@ -1,0 +1,325 @@
+[
+  {
+    "repo": "openai/codex",
+    "category": "coding",
+    "name": "OpenAI Codex CLI",
+    "why_zh": "OpenAI 官方的开源终端编程 Agent，能读改代码、运行命令，适合喜欢命令行的开发者。",
+    "why_en": "OpenAI's open-source terminal coding agent that can read and edit code and run commands.",
+    "tags": ["CLI", "agent"]
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "category": "coding",
+    "name": "Gemini CLI",
+    "why_zh": "Google 官方的开源终端 AI Agent，接入 Gemini 模型，适合在命令行里完成编码与自动化任务。",
+    "why_en": "Google's open-source terminal AI agent powered by Gemini.",
+    "tags": ["CLI", "agent"]
+  },
+  {
+    "repo": "OpenHands/OpenHands",
+    "category": "coding",
+    "name": "OpenHands",
+    "why_zh": "开源的自主软件工程 Agent，可浏览代码、改文件、跑测试，适合做任务型开发实验。",
+    "why_en": "An open-source autonomous software engineering agent that can browse code, edit files, and run tests.",
+    "tags": ["agent", "autonomous"]
+  },
+  {
+    "repo": "cline/cline",
+    "category": "coding",
+    "name": "Cline",
+    "why_zh": "VS Code 里的开源编程 Agent，支持多模型、文件编辑和终端操作，适合边写边审的开发者。",
+    "why_en": "An open-source coding agent inside VS Code with multi-model support and human-in-the-loop approval.",
+    "tags": ["IDE", "agent"]
+  },
+  {
+    "repo": "openinterpreter/openinterpreter",
+    "category": "coding",
+    "name": "Open Interpreter",
+    "why_zh": "让模型直接在本机执行代码的开源工具，适合数据处理、自动化和快速原型。",
+    "why_en": "An open-source tool that lets models run code locally for data work, automation, and prototyping.",
+    "tags": ["local", "automation"]
+  },
+  {
+    "repo": "aaif-goose/goose",
+    "category": "coding",
+    "name": "Goose",
+    "why_zh": "开源的本地 AI Agent，可连接多种模型并执行开发任务，强调可扩展的插件体系。",
+    "why_en": "An open-source local AI agent with an extensible plugin system for development tasks.",
+    "tags": ["agent", "MCP"]
+  },
+  {
+    "repo": "Aider-AI/aider",
+    "category": "coding",
+    "name": "Aider",
+    "why_zh": "老牌开源终端结对编程工具，擅长基于 Git 的多文件修改，适合追求可控性的开发者。",
+    "why_en": "A veteran open-source pair programmer in the terminal, strong at Git-aware multi-file edits.",
+    "tags": ["CLI", "Git"]
+  },
+  {
+    "repo": "continuedev/continue",
+    "category": "coding",
+    "name": "Continue",
+    "why_zh": "可自托管的开源 IDE 编程助手，支持 VS Code 和 JetBrains，适合想接入私有模型的团队。",
+    "why_en": "A self-hostable open-source IDE assistant for VS Code and JetBrains.",
+    "tags": ["IDE", "self-hosted"]
+  },
+  {
+    "repo": "TabbyML/tabby",
+    "category": "coding",
+    "name": "Tabby",
+    "why_zh": "可自托管的开源代码补全服务器，适合企业内网和隐私敏感场景。",
+    "why_en": "A self-hosted open-source code completion server for private and air-gapped environments.",
+    "tags": ["completion", "self-hosted"]
+  },
+  {
+    "repo": "QwenLM/qwen-code",
+    "category": "coding",
+    "name": "Qwen Code",
+    "why_zh": "阿里 Qwen 团队开源的终端编程 Agent，对中文场景和 Qwen 模型支持更友好。",
+    "why_en": "An open-source terminal coding agent from the Qwen team, optimized for Qwen models.",
+    "tags": ["CLI", "Qwen"]
+  },
+
+  {
+    "repo": "deepseek-ai/deepseek-harness",
+    "category": "agents",
+    "name": "DeepSeek Harness",
+    "why_zh": "DeepSeek 开源的 Agent 运行框架，插件化设计，适合研究多工具协作与 Agent 工作流。",
+    "why_en": "DeepSeek's open-source, plugin-based agent harness for multi-tool workflows.",
+    "tags": ["framework", "plugins"]
+  },
+  {
+    "repo": "Significant-Gravitas/AutoGPT",
+    "category": "agents",
+    "name": "AutoGPT",
+    "why_zh": "最早出圈的自主 Agent 项目，现已发展为可搭建和运行 Agent 工作流的平台。",
+    "why_en": "The project that popularized autonomous agents, now a platform for building and running agent workflows.",
+    "tags": ["autonomous", "platform"]
+  },
+  {
+    "repo": "langchain-ai/langchain",
+    "category": "agents",
+    "name": "LangChain",
+    "why_zh": "最常用的 LLM 应用开发框架之一，工具链和生态完整，适合构建复杂 Agent 与 RAG 应用。",
+    "why_en": "One of the most widely used LLM application frameworks, with a broad tooling ecosystem.",
+    "tags": ["framework", "ecosystem"]
+  },
+  {
+    "repo": "browser-use/browser-use",
+    "category": "agents",
+    "name": "Browser Use",
+    "why_zh": "让 AI Agent 操作浏览器的开源框架，适合网页自动化、信息采集和端到端任务。",
+    "why_en": "An open-source framework that lets AI agents control a browser for automation and web tasks.",
+    "tags": ["browser", "automation"]
+  },
+  {
+    "repo": "google/adk-python",
+    "category": "agents",
+    "name": "Google ADK",
+    "why_zh": "Google 开源的代码优先 Agent 工具包，覆盖构建、评估与部署，适合接入 Gemini 生态。",
+    "why_en": "Google's code-first Python toolkit for building, evaluating, and deploying agents, with tight Gemini integration.",
+    "tags": ["multi-agent", "Google"]
+  },
+  {
+    "repo": "crewAIInc/crewAI",
+    "category": "agents",
+    "name": "CrewAI",
+    "why_zh": "面向多 Agent 协作的开源框架，用角色和任务编排团队式工作流，上手相对直接。",
+    "why_en": "An open-source framework for orchestrating role-based multi-agent teams.",
+    "tags": ["multi-agent", "orchestration"]
+  },
+  {
+    "repo": "langchain-ai/langgraph",
+    "category": "agents",
+    "name": "LangGraph",
+    "why_zh": "LangChain 团队的有状态 Agent 编排框架，适合需要分支、循环和人工审核的复杂流程。",
+    "why_en": "A stateful agent orchestration framework for branching, looping, and human-in-the-loop workflows.",
+    "tags": ["graph", "stateful"]
+  },
+  {
+    "repo": "agno-agi/agno",
+    "category": "agents",
+    "name": "Agno",
+    "why_zh": "轻量高性能的开源 Agent 框架，强调速度、内存和结构化输出，适合快速搭建生产级 Agent。",
+    "why_en": "A lightweight, high-performance agent framework focused on speed, memory, and structured output.",
+    "tags": ["framework", "performance"]
+  },
+  {
+    "repo": "openai/openai-agents-python",
+    "category": "agents",
+    "name": "OpenAI Agents SDK",
+    "why_zh": "OpenAI 官方开源的多 Agent SDK，提供任务交接、护栏和追踪能力。",
+    "why_en": "OpenAI's open-source SDK for multi-agent handoffs, guardrails, and tracing.",
+    "tags": ["SDK", "OpenAI"]
+  },
+  {
+    "repo": "huggingface/smolagents",
+    "category": "agents",
+    "name": "Smolagents",
+    "why_zh": "Hugging Face 开源的轻量 Agent 库，代码量小、概念少，适合快速理解和实验 Agent。",
+    "why_en": "Hugging Face's lightweight agent library, designed for minimal code and fast experimentation.",
+    "tags": ["lightweight", "Hugging Face"]
+  },
+
+  {
+    "repo": "ollama/ollama",
+    "category": "local-llm",
+    "name": "Ollama",
+    "why_zh": "本地运行大模型最省心的入口，一条命令拉取并运行模型，适合个人开发者和原型验证。",
+    "why_en": "The easiest way to run LLMs locally with a single command.",
+    "tags": ["runtime", "CLI"]
+  },
+  {
+    "repo": "ggml-org/llama.cpp",
+    "category": "local-llm",
+    "name": "llama.cpp",
+    "why_zh": "C++ 实现的本地推理引擎，CPU、Mac 和各类显卡都能跑，是很多本地工具的共同底座。",
+    "why_en": "A C++ inference engine that runs LLMs on CPUs, Macs, and many GPUs.",
+    "tags": ["inference", "C++"]
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "category": "local-llm",
+    "name": "vLLM",
+    "why_zh": "高吞吐的本地/服务端推理引擎，适合部署 API 和批量推理，显存利用率高。",
+    "why_en": "A high-throughput inference engine for serving LLM APIs and batch workloads.",
+    "tags": ["serving", "GPU"]
+  },
+  {
+    "repo": "huggingface/transformers",
+    "category": "local-llm",
+    "name": "Transformers",
+    "why_zh": "Hugging Face 的模型与推理库，覆盖几乎所有主流开源模型，适合需要完全自定义的开发者。",
+    "why_en": "Hugging Face's model and inference library covering most open models.",
+    "tags": ["library", "models"]
+  },
+  {
+    "repo": "open-webui/open-webui",
+    "category": "local-llm",
+    "name": "Open WebUI",
+    "why_zh": "自托管的本地 AI 聊天界面，可连接 Ollama 和 OpenAI 兼容接口，适合搭建团队内部助手。",
+    "why_en": "A self-hosted chat UI for Ollama and OpenAI-compatible endpoints.",
+    "tags": ["UI", "self-hosted"]
+  },
+  {
+    "repo": "mudler/LocalAI",
+    "category": "local-llm",
+    "name": "LocalAI",
+    "why_zh": "兼容 OpenAI API 的自托管推理服务，支持文本、图像和语音模型，适合替换云端接口。",
+    "why_en": "A self-hosted OpenAI-compatible inference server for text, image, and audio models.",
+    "tags": ["API", "self-hosted"]
+  },
+  {
+    "repo": "exo-explore/exo",
+    "category": "local-llm",
+    "name": "exo",
+    "why_zh": "把多台日常设备组成本地 AI 集群的开源项目，适合用闲置手机、笔记本跑大模型。",
+    "why_en": "An open-source project that turns everyday devices into a local AI cluster.",
+    "tags": ["cluster", "distributed"]
+  },
+  {
+    "repo": "janhq/jan",
+    "category": "local-llm",
+    "name": "Jan",
+    "why_zh": "开源的本地 AI 桌面应用，界面友好，适合不想碰命令行的个人用户。",
+    "why_en": "An open-source desktop app for running local AI models with a friendly UI.",
+    "tags": ["desktop", "UI"]
+  },
+  {
+    "repo": "sgl-project/sglang",
+    "category": "local-llm",
+    "name": "SGLang",
+    "why_zh": "面向高性能推理和结构化生成的开源框架，适合对吞吐和延迟有要求的服务端场景。",
+    "why_en": "A high-performance inference framework for structured generation and serving.",
+    "tags": ["serving", "performance"]
+  },
+  {
+    "repo": "mozilla-ai/llamafile",
+    "category": "local-llm",
+    "name": "llamafile",
+    "why_zh": "把模型和运行时打包成单个可执行文件，跨平台分发方便，适合离线演示和边缘设备。",
+    "why_en": "Packages a model and runtime into one executable for offline and edge use.",
+    "tags": ["portable", "offline"]
+  },
+
+  {
+    "repo": "langgenius/dify",
+    "category": "rag",
+    "name": "Dify",
+    "why_zh": "开源 LLM 应用开发平台，内置 RAG、工作流和 Agent 能力，适合快速搭建知识库应用。",
+    "why_en": "An open-source LLM app platform with built-in RAG, workflows, and agents.",
+    "tags": ["platform", "workflow"]
+  },
+  {
+    "repo": "infiniflow/ragflow",
+    "category": "rag",
+    "name": "RAGFlow",
+    "why_zh": "专注深度文档理解的 RAG 引擎，适合处理复杂 PDF、表格和扫描件知识库。",
+    "why_en": "A RAG engine focused on deep document understanding for complex PDFs and tables.",
+    "tags": ["RAG", "documents"]
+  },
+  {
+    "repo": "Mintplex-Labs/anything-llm",
+    "category": "rag",
+    "name": "AnythingLLM",
+    "why_zh": "开箱即用的私有知识库助手，支持本地模型和多种文档格式，适合个人与小团队。",
+    "why_en": "A ready-to-use private knowledge base assistant supporting local models and many document formats.",
+    "tags": ["app", "private"]
+  },
+  {
+    "repo": "run-llama/llama_index",
+    "category": "rag",
+    "name": "LlamaIndex",
+    "why_zh": "RAG 应用开发框架，数据连接器和检索组件丰富，适合需要深度定制的团队。",
+    "why_en": "A RAG framework with extensive data connectors and retrieval components.",
+    "tags": ["framework", "RAG"]
+  },
+  {
+    "repo": "milvus-io/milvus",
+    "category": "rag",
+    "name": "Milvus",
+    "why_zh": "面向大规模向量检索的开源数据库，适合高并发、海量向量的生产环境。",
+    "why_en": "An open-source vector database built for large-scale, high-concurrency retrieval.",
+    "tags": ["vector-db", "scale"]
+  },
+  {
+    "repo": "microsoft/graphrag",
+    "category": "rag",
+    "name": "GraphRAG",
+    "why_zh": "微软开源的图谱增强 RAG 方案，适合需要跨文档关联和全局总结的知识库。",
+    "why_en": "Microsoft's graph-based RAG approach for cross-document reasoning and global summaries.",
+    "tags": ["graph", "Microsoft"]
+  },
+  {
+    "repo": "qdrant/qdrant",
+    "category": "rag",
+    "name": "Qdrant",
+    "why_zh": "Rust 编写的高性能向量数据库，过滤和混合检索能力强，适合生产级 RAG。",
+    "why_en": "A high-performance Rust vector database with strong filtering and hybrid search.",
+    "tags": ["vector-db", "Rust"]
+  },
+  {
+    "repo": "chroma-core/chroma",
+    "category": "rag",
+    "name": "Chroma",
+    "why_zh": "轻量易用的开源向量数据库，适合原型和中小规模 RAG 应用快速起步。",
+    "why_en": "A lightweight open-source vector database for prototypes and small-to-medium RAG apps.",
+    "tags": ["vector-db", "lightweight"]
+  },
+  {
+    "repo": "deepset-ai/haystack",
+    "category": "rag",
+    "name": "Haystack",
+    "why_zh": "老牌 RAG/搜索框架，组件化和管道设计成熟，适合构建可维护的生产级检索系统。",
+    "why_en": "A mature RAG and search framework with composable pipelines.",
+    "tags": ["framework", "search"]
+  },
+  {
+    "repo": "pgvector/pgvector",
+    "category": "rag",
+    "name": "pgvector",
+    "why_zh": "PostgreSQL 的向量扩展，让现有数据库直接支持相似度检索，适合不想引入新数据库的团队。",
+    "why_en": "A PostgreSQL extension that adds vector similarity search to an existing database.",
+    "tags": ["PostgreSQL", "vector"]
+  }
+]

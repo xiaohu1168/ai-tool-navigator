@@ -1,10 +1,13 @@
 import Link from 'next/link';
-import { getToolBySlug, getCategories, type Category, getAffiliateLinksByToolSlug, getPromptsByToolSlug, type AffiliateLink, type Prompt } from '@/lib/tools';
+import { getToolBySlug, getCategories, type Category, getAffiliateLinksByToolSlug, getPromptsByToolSlug, type AffiliateLink, type Prompt, getAllTools } from '@/lib/tools';
+import ToolCard from '@/components/ToolCard';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import AdInContent from '@/components/AdBanner';
+import SponsoredSlot from '@/components/SponsoredSlot';
 import { CopyButton, PromptSection } from '@/components/PromptSection';
 import AffiliateLinkClickTracker from '@/components/AffiliateLinkClickTracker';
+import RecordToolView from '@/components/RecordToolView';
 import { Star, ExternalLink } from 'lucide-react';
 
 export const dynamic = "force-dynamic";
@@ -13,9 +16,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const tool = await getToolBySlug(slug);
   if (!tool) return { title: '工具未找到' };
+
+  // 未翻译中文描述的页面 — noindex + canonical 指向英文页，权重集中
+  const isTranslated = !!tool.description_zh;
+
   return {
     title: tool.name + ' - 评测与价格',
-    description: tool.description,
+    description: tool.description_zh || tool.description,
+    robots: isTranslated
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     openGraph: {
       images: [
         {
@@ -27,7 +37,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ],
     },
     alternates: {
-      canonical: `https://heyaihub.com/tools/${tool.slug}`,
+      canonical: isTranslated
+        ? `https://heyaihub.com/zh/tools/${tool.slug}`
+        : `https://heyaihub.com/tools/${tool.slug}`,
     },
   };
 }
@@ -46,10 +58,21 @@ export default async function ZhToolDetailPage({ params }: { params: Promise<{ s
   const category = categories.find((c: any) => c.id === tool.category);
   const affiliateLinks = await getAffiliateLinksByToolSlug(slug);
   const prompts = await getPromptsByToolSlug(slug);
+  const allTools = await getAllTools();
+  const relatedTools = allTools.filter((t) => t.category === tool.category && t.slug !== slug).slice(0, 3);
+
+  const toolNameToSlug = new Map(allTools.map((t) => [t.name.toLowerCase(), t.slug]));
+  const altNames = tool.alternatives ? tool.alternatives.split(/,\s*/).map((s) => s.trim()).filter(Boolean) : [];
+  const altLinks = altNames.map((name) => ({
+    name,
+    slug: toolNameToSlug.get(name.toLowerCase()) || null,
+  }));
+
   return (
     <div className='min-h-screen flex flex-col'>
       <Header />
       <main className='flex-1 max-w-4xl mx-auto px-3 md:px-4 py-5 md:py-8 w-full'>
+        <RecordToolView slug={slug} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -135,13 +158,45 @@ export default async function ZhToolDetailPage({ params }: { params: Promise<{ s
           <div className='bg-blue-50 dark:bg-blue-950/30 rounded-xl p-4 border border-blue-200 dark:border-blue-900/40'><h2 className='font-semibold text-blue-900 dark:text-blue-300 mb-2 text-sm'>适合人群</h2><p className='text-xs text-blue-800 dark:text-blue-400'>{tool.for_whom}</p></div>
           <div className='bg-muted/50 rounded-xl p-4 border border-border'><h2 className='font-semibold text-muted-foreground mb-2 text-sm'>不适合</h2><p className='text-xs text-muted-foreground'>{tool.not_for}</p></div>
         </div>
-        {tool.alternatives && <div className='mb-5 md:mb-8'><h2 className='font-semibold mb-2 text-sm text-foreground'>类似工具</h2><p className='text-xs text-muted-foreground'>{tool.alternatives}</p></div>}
+        <SponsoredSlot />
+        {altLinks.length > 0 && (
+          <div className='mb-5 md:mb-8'>
+            <h2 className='font-semibold mb-2 text-sm text-foreground'>类似工具</h2>
+            <div className='flex flex-wrap gap-2'>
+              {altLinks.map((alt) => (
+                alt.slug ? (
+                  <Link
+                    key={alt.name}
+                    href={`/zh/tools/${alt.slug}`}
+                    className='text-xs bg-muted text-foreground px-3 py-1.5 rounded-full hover:bg-primary/10 hover:text-primary transition-colors'
+                  >
+                    {alt.name}
+                  </Link>
+                ) : (
+                  <span key={alt.name} className='text-xs bg-muted text-muted-foreground px-3 py-1.5 rounded-full'>
+                    {alt.name}
+                  </span>
+                )
+              ))}
+            </div>
+          </div>
+        )}
         {prompts.length > 0 && (
           <div className='mb-5 md:mb-8'>
             <h2 className='font-semibold mb-4 text-base text-foreground'>{tool.name}</h2>
             {prompts.map((p, i) => (
               <PromptSection key={i} prompt={{ title: p.title, prompt_text: p.prompt_text, use_case: p.use_case }} index={i} />
             ))}
+          </div>
+        )}
+        {relatedTools.length > 0 && (
+          <div className="mb-6 md:mb-8">
+            <h2 className="text-base font-semibold mb-4 text-foreground">你可能还想看</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {relatedTools.map((t) => (
+                <ToolCard key={t.id} tool={t} />
+              ))}
+            </div>
           </div>
         )}
         <AffiliateLinkClickTracker links={affiliateLinks} toolSlug={slug} />

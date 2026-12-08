@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "seo-wizard",
+    "description_zh": "一款强大的 AI SEO 工具。",
+    "for_whom_zh": "普通用户",
+    "not_for_zh": "企业团队"
+  },
+  {
+    "slug": "codepilot-ai",
+    "description_zh": "一款强大的 AI 编程工具。",
+    "for_whom_zh": "普通用户",
+    "not_for_zh": "企业团队"
+  }
+]

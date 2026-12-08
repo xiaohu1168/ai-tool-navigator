@@ -42,7 +42,7 @@ const faqsZh = [
   },
   {
     q: "如何联系你们？",
-    a: "邮件联系：hello@heyaihub.com，处理问题、建议或合作咨询。",
+    a: "邮件联系：wangxiaoping618@gmail.com，处理问题、建议或合作咨询。",
   },
 ];
 

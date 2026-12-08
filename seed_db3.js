@@ -63,6 +63,7 @@ async function seed() {
           tags: safeArr(t.tags), pros: safeArr(t.pros), cons: safeArr(t.cons),
           for_whom: t.for_whom || '', not_for: t.not_for || '', alternatives: t.alternatives || '',
           privacy: t.privacy || null, updated: t.updated || null,
+          category_id: catId,
         },
         create: {
           slug: t.slug, name: t.name, description: t.description, url: t.url,
@@ -135,6 +136,15 @@ async function seed() {
   console.log('\nSyncing all blog posts...');
   const { syncBlogPosts } = require('./scripts/sync-blog-posts.js');
   await syncBlogPosts(prisma);
+
+  // ── Fill missing Chinese translations (non-critical) ──
+  try {
+    console.log('\nSyncing Chinese translations...');
+    const { syncTranslations } = require('./scripts/sync-translations-zh.js');
+    await syncTranslations(prisma);
+  } catch (err) {
+    console.log(`[WARN] Chinese translation sync skipped: ${err.message}`);
+  }
 
   await prisma.$disconnect();
   console.log('Done!');
