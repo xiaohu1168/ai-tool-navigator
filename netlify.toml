@@ -20,6 +20,26 @@
   to = "/sitemap.xml"
   status = 200
 
+# Common alternate sitemap paths should point at the real XML sitemap,
+# otherwise Google Search Console can report "Sitemap is HTML".
+[[redirects]]
+  from = "/sitemap"
+  to = "/sitemap.xml"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sitemap_index.xml"
+  to = "/sitemap.xml"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sitemap-index.xml"
+  to = "/sitemap.xml"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/feed.xml"
   to = "/feed.xml"
