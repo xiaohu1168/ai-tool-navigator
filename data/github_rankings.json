@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T03:38:29.979Z",
+  "generated_at": "2026-12-14T19:19:21.608Z",
   "source": "GitHub REST API",
   "categories": [
     {
@@ -25,7 +25,7 @@
   ],
   "stats": {
     "repos": 40,
-    "stars": 3231765
+    "stars": 3244192
   },
   "repos": [
     {
@@ -38,11 +38,11 @@
         "framework",
         "plugins"
       ],
-      "stars": 292014,
-      "forks": 36679,
+      "stars": 295006,
+      "forks": 37102,
       "language": "TypeScript",
       "license": "MIT",
-      "pushed_at": "2026-12-05T14:05:59Z",
+      "pushed_at": "2026-12-14T08:37:38Z",
       "created_at": "2026-08-13T11:56:32Z",
       "archived": false,
       "description": "DeepSeek Harness: Everything is a Plugin.",
@@ -58,9 +58,14 @@
         {
           "date": "2026-12-08",
           "stars": 292014
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 295006
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:09.818Z",
       "rank_overall": 1,
       "rank_category": 1
     },
@@ -74,11 +79,11 @@
         "runtime",
         "CLI"
       ],
-      "stars": 189532,
-      "forks": 19464,
+      "stars": 190234,
+      "forks": 19606,
       "language": "Go",
       "license": "MIT",
-      "pushed_at": "2026-12-08T02:00:45Z",
+      "pushed_at": "2026-12-14T18:57:18Z",
       "created_at": "2023-06-26T19:39:32Z",
       "archived": false,
       "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
@@ -104,9 +109,14 @@
         {
           "date": "2026-12-08",
           "stars": 189532
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 190234
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:14.012Z",
       "rank_overall": 2,
       "rank_category": 1
     },
@@ -120,11 +130,11 @@
         "autonomous",
         "platform"
       ],
-      "stars": 188348,
-      "forks": 45815,
+      "stars": 188511,
+      "forks": 45789,
       "language": "Python",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-08T03:03:21Z",
+      "pushed_at": "2026-12-14T19:18:46Z",
       "created_at": "2023-03-16T09:21:07Z",
       "archived": false,
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
@@ -156,9 +166,14 @@
         {
           "date": "2026-12-08",
           "stars": 188348
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 188511
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:10.268Z",
       "rank_overall": 3,
       "rank_category": 2
     },
@@ -172,11 +187,11 @@
         "library",
         "models"
       ],
-      "stars": 169729,
-      "forks": 35430,
+      "stars": 169815,
+      "forks": 35499,
       "language": "Python",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T00:52:21Z",
+      "pushed_at": "2026-12-14T19:11:55Z",
       "created_at": "2018-10-29T13:56:00Z",
       "archived": false,
       "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
@@ -207,9 +222,14 @@
         {
           "date": "2026-12-08",
           "stars": 169729
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 169815
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:15.260Z",
       "rank_overall": 4,
       "rank_category": 2
     },
@@ -223,11 +243,11 @@
         "platform",
         "workflow"
       ],
-      "stars": 162605,
-      "forks": 25705,
+      "stars": 163060,
+      "forks": 25810,
       "language": "Python",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-08T03:18:55Z",
+      "pushed_at": "2026-12-14T15:43:56Z",
       "created_at": "2023-04-12T07:40:24Z",
       "archived": false,
       "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
@@ -258,9 +278,14 @@
         {
           "date": "2026-12-08",
           "stars": 162605
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 163060
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:18.124Z",
       "rank_overall": 5,
       "rank_category": 1
     },
@@ -274,11 +299,11 @@
         "UI",
         "self-hosted"
       ],
-      "stars": 160494,
-      "forks": 23287,
+      "stars": 161070,
+      "forks": 23344,
       "language": "Svelte",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-08T03:10:25Z",
+      "pushed_at": "2026-12-14T19:18:47Z",
       "created_at": "2023-10-06T22:08:27Z",
       "archived": false,
       "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
@@ -305,9 +330,14 @@
         {
           "date": "2026-12-08",
           "stars": 160494
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 161070
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:15.708Z",
       "rank_overall": 6,
       "rank_category": 3
     },
@@ -321,11 +351,11 @@
         "framework",
         "ecosystem"
       ],
-      "stars": 150494,
-      "forks": 25246,
+      "stars": 150797,
+      "forks": 25293,
       "language": "Python",
       "license": "MIT",
-      "pushed_at": "2026-12-08T02:52:47Z",
+      "pushed_at": "2026-12-14T18:51:07Z",
       "created_at": "2022-10-17T02:58:36Z",
       "archived": false,
       "description": "The agent engineering platform.",
@@ -357,9 +387,14 @@
         {
           "date": "2026-12-08",
           "stars": 150494
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 150797
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:10.728Z",
       "rank_overall": 7,
       "rank_category": 3
     },
@@ -373,11 +408,11 @@
         "inference",
         "C++"
       ],
-      "stars": 138086,
-      "forks": 26806,
+      "stars": 139255,
+      "forks": 27186,
       "language": "C++",
       "license": "MIT",
-      "pushed_at": "2026-12-07T22:32:59Z",
+      "pushed_at": "2026-12-14T19:12:04Z",
       "created_at": "2023-03-10T18:58:00Z",
       "archived": false,
       "description": "LLM inference in C/C++",
@@ -390,9 +425,14 @@
         {
           "date": "2026-12-08",
           "stars": 138086
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 139255
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:14.401Z",
       "rank_overall": 8,
       "rank_category": 4
     },
@@ -406,11 +446,11 @@
         "CLI",
         "agent"
       ],
-      "stars": 137563,
-      "forks": 21775,
+      "stars": 138474,
+      "forks": 21922,
       "language": "Rust",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T03:07:34Z",
+      "pushed_at": "2026-12-14T19:17:52Z",
       "created_at": "2025-04-13T05:37:54Z",
       "archived": false,
       "description": "Lightweight coding agent that runs in your terminal",
@@ -421,9 +461,14 @@
         {
           "date": "2026-12-08",
           "stars": 137563
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 138474
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:05.449Z",
       "rank_overall": 9,
       "rank_category": 1
     },
@@ -437,19 +482,20 @@
         "browser",
         "automation"
       ],
-      "stars": 122993,
-      "forks": 13782,
+      "stars": 123463,
+      "forks": 13836,
       "language": "Python",
       "license": "MIT",
-      "pushed_at": "2026-12-07T17:30:46Z",
+      "pushed_at": "2026-12-14T11:26:35Z",
       "created_at": "2024-10-31T16:00:56Z",
       "archived": false,
-      "description": "Browser Use: open source browser agent infrastructure",
+      "description": "Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.",
       "topics": [
         "ai-agents",
         "ai-tools",
         "browser-agent",
         "browser-automation",
+        "browser-infrastructure",
         "browser-use",
         "cdp",
         "cloud-browser",
@@ -470,9 +516,14 @@
         {
           "date": "2026-12-08",
           "stars": 122993
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 123463
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:11.103Z",
       "rank_overall": 10,
       "rank_category": 4
     },
@@ -486,11 +537,11 @@
         "CLI",
         "agent"
       ],
-      "stars": 109749,
-      "forks": 15105,
+      "stars": 109968,
+      "forks": 15160,
       "language": "TypeScript",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T01:39:05Z",
+      "pushed_at": "2026-12-14T11:16:39Z",
       "created_at": "2025-04-17T17:04:31Z",
       "archived": false,
       "description": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
@@ -509,9 +560,14 @@
         {
           "date": "2026-12-08",
           "stars": 109749
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 109968
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:05.911Z",
       "rank_overall": 11,
       "rank_category": 2
     },
@@ -525,11 +581,11 @@
         "serving",
         "GPU"
       ],
-      "stars": 98433,
-      "forks": 25849,
+      "stars": 98878,
+      "forks": 26205,
       "language": "Python",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T03:18:08Z",
+      "pushed_at": "2026-12-14T18:32:38Z",
       "created_at": "2023-02-09T11:23:20Z",
       "archived": false,
       "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
@@ -561,11 +617,62 @@
         {
           "date": "2026-12-08",
           "stars": 98433
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 98878
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:14.823Z",
       "rank_overall": 12,
       "rank_category": 5
+    },
+    {
+      "repo": "OpenHands/OpenHands",
+      "category": "coding",
+      "name": "OpenHands",
+      "why_zh": "开源的自主软件工程 Agent，可浏览代码、改文件、跑测试，适合做任务型开发实验。",
+      "why_en": "An open-source autonomous software engineering agent that can browse code, edit files, and run tests.",
+      "tags": [
+        "agent",
+        "autonomous"
+      ],
+      "stars": 95548,
+      "forks": 12838,
+      "language": "TypeScript",
+      "license": "MIT",
+      "pushed_at": "2026-12-14T16:53:22Z",
+      "created_at": "2024-03-13T03:33:31Z",
+      "archived": false,
+      "description": "🙌 OpenHands: AI-Driven Development",
+      "topics": [
+        "agent",
+        "artificial-intelligence",
+        "chatgpt",
+        "claude-ai",
+        "cli",
+        "developer-tools",
+        "gpt",
+        "llm",
+        "openai"
+      ],
+      "html_url": "https://github.com/OpenHands/OpenHands",
+      "homepage": "https://openhands.dev",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 95105
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 95548
+        }
+      ],
+      "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:06.325Z",
+      "rank_overall": 13,
+      "rank_category": 3
     },
     {
       "repo": "infiniflow/ragflow",
@@ -577,11 +684,11 @@
         "RAG",
         "documents"
       ],
-      "stars": 95284,
-      "forks": 11545,
+      "stars": 95541,
+      "forks": 11608,
       "language": "Go",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T03:17:01Z",
+      "pushed_at": "2026-12-14T13:45:03Z",
       "created_at": "2023-12-12T06:13:13Z",
       "archived": false,
       "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
@@ -609,52 +716,16 @@
         {
           "date": "2026-12-08",
           "stars": 95284
-        }
-      ],
-      "stars_7d": null,
-      "rank_overall": 13,
-      "rank_category": 2
-    },
-    {
-      "repo": "OpenHands/OpenHands",
-      "category": "coding",
-      "name": "OpenHands",
-      "why_zh": "开源的自主软件工程 Agent，可浏览代码、改文件、跑测试，适合做任务型开发实验。",
-      "why_en": "An open-source autonomous software engineering agent that can browse code, edit files, and run tests.",
-      "tags": [
-        "agent",
-        "autonomous"
-      ],
-      "stars": 95105,
-      "forks": 12776,
-      "language": "TypeScript",
-      "license": "MIT",
-      "pushed_at": "2026-12-08T02:19:14Z",
-      "created_at": "2024-03-13T03:33:31Z",
-      "archived": false,
-      "description": "🙌 OpenHands: AI-Driven Development",
-      "topics": [
-        "agent",
-        "artificial-intelligence",
-        "chatgpt",
-        "claude-ai",
-        "cli",
-        "developer-tools",
-        "gpt",
-        "llm",
-        "openai"
-      ],
-      "html_url": "https://github.com/OpenHands/OpenHands",
-      "homepage": "https://openhands.dev",
-      "history": [
+        },
         {
-          "date": "2026-12-08",
-          "stars": 95105
+          "date": "2026-12-14",
+          "stars": 95541
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:18.523Z",
       "rank_overall": 14,
-      "rank_category": 3
+      "rank_category": 2
     },
     {
       "repo": "cline/cline",
@@ -666,11 +737,11 @@
         "IDE",
         "agent"
       ],
-      "stars": 72110,
-      "forks": 8055,
+      "stars": 72252,
+      "forks": 8117,
       "language": "TypeScript",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T02:30:30Z",
+      "pushed_at": "2026-12-13T10:31:22Z",
       "created_at": "2024-07-06T07:28:10Z",
       "archived": false,
       "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
@@ -681,50 +752,16 @@
         {
           "date": "2026-12-08",
           "stars": 72110
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 72252
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:06.739Z",
       "rank_overall": 15,
       "rank_category": 4
-    },
-    {
-      "repo": "openinterpreter/openinterpreter",
-      "category": "coding",
-      "name": "Open Interpreter",
-      "why_zh": "让模型直接在本机执行代码的开源工具，适合数据处理、自动化和快速原型。",
-      "why_en": "An open-source tool that lets models run code locally for data work, automation, and prototyping.",
-      "tags": [
-        "local",
-        "automation"
-      ],
-      "stars": 69039,
-      "forks": 5954,
-      "language": "Rust",
-      "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T02:30:00Z",
-      "created_at": "2023-07-14T07:10:44Z",
-      "archived": false,
-      "description": "A coding agent for open models like Kimi K3.1 and GLM 5.3",
-      "topics": [
-        "acp",
-        "coding-agent",
-        "deepseek",
-        "kimi",
-        "python",
-        "qwen",
-        "rust"
-      ],
-      "html_url": "https://github.com/openinterpreter/openinterpreter",
-      "homepage": "http://openinterpreter.com/",
-      "history": [
-        {
-          "date": "2026-12-08",
-          "stars": 69039
-        }
-      ],
-      "stars_7d": null,
-      "rank_overall": 16,
-      "rank_category": 5
     },
     {
       "repo": "Mintplex-Labs/anything-llm",
@@ -736,11 +773,11 @@
         "app",
         "private"
       ],
-      "stars": 68991,
-      "forks": 7830,
+      "stars": 69226,
+      "forks": 7860,
       "language": "JavaScript",
       "license": "MIT",
-      "pushed_at": "2026-12-07T23:06:49Z",
+      "pushed_at": "2026-12-14T19:18:56Z",
       "created_at": "2023-06-04T02:29:14Z",
       "archived": false,
       "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
@@ -767,11 +804,60 @@
         {
           "date": "2026-12-08",
           "stars": 68991
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 69226
         }
       ],
       "stars_7d": null,
-      "rank_overall": 17,
+      "fetched_at": "2026-12-14T19:19:18.928Z",
+      "rank_overall": 16,
       "rank_category": 3
+    },
+    {
+      "repo": "openinterpreter/openinterpreter",
+      "category": "coding",
+      "name": "Open Interpreter",
+      "why_zh": "让模型直接在本机执行代码的开源工具，适合数据处理、自动化和快速原型。",
+      "why_en": "An open-source tool that lets models run code locally for data work, automation, and prototyping.",
+      "tags": [
+        "local",
+        "automation"
+      ],
+      "stars": 69070,
+      "forks": 5949,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-14T07:46:15Z",
+      "created_at": "2023-07-14T07:10:44Z",
+      "archived": false,
+      "description": "A coding agent for open models like Kimi K3.1 and GLM 5.3",
+      "topics": [
+        "acp",
+        "coding-agent",
+        "deepseek",
+        "kimi",
+        "python",
+        "qwen",
+        "rust"
+      ],
+      "html_url": "https://github.com/openinterpreter/openinterpreter",
+      "homepage": "http://openinterpreter.com/",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "stars": 69039
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 69070
+        }
+      ],
+      "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:07.273Z",
+      "rank_overall": 17,
+      "rank_category": 5
     },
     {
       "repo": "crewAIInc/crewAI",
@@ -783,11 +869,11 @@
         "multi-agent",
         "orchestration"
       ],
-      "stars": 61616,
-      "forks": 9423,
+      "stars": 61871,
+      "forks": 9520,
       "language": "Python",
       "license": "MIT",
-      "pushed_at": "2026-12-07T19:05:42Z",
+      "pushed_at": "2026-12-14T18:31:58Z",
       "created_at": "2023-10-27T03:26:59Z",
       "archived": false,
       "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
@@ -804,9 +890,14 @@
         {
           "date": "2026-12-08",
           "stars": 61616
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 61871
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:11.979Z",
       "rank_overall": 18,
       "rank_category": 5
     },
@@ -820,12 +911,12 @@
         "agent",
         "MCP"
       ],
-      "stars": 57421,
-      "forks": 6759,
+      "stars": 57656,
+      "forks": 6781,
       "language": "Rust",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T02:21:09Z",
-      "created_at": null,
+      "pushed_at": "2026-12-14T18:16:45Z",
+      "created_at": "2024-08-23T19:03:36Z",
       "archived": false,
       "description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
       "topics": [
@@ -840,9 +931,14 @@
         {
           "date": "2026-12-08",
           "stars": 57421
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 57656
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:07.732Z",
       "rank_overall": 19,
       "rank_category": 6
     },
@@ -856,11 +952,11 @@
         "framework",
         "RAG"
       ],
-      "stars": 53187,
-      "forks": 8754,
+      "stars": 53263,
+      "forks": 8813,
       "language": "Python",
       "license": "MIT",
-      "pushed_at": "2026-12-08T02:45:04Z",
+      "pushed_at": "2026-12-14T18:11:20Z",
       "created_at": "2022-11-02T04:24:54Z",
       "archived": false,
       "description": "LlamaIndex is the document processing platform for AI",
@@ -882,9 +978,14 @@
         {
           "date": "2026-12-08",
           "stars": 53187
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 53263
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:19.327Z",
       "rank_overall": 20,
       "rank_category": 4
     },
@@ -898,11 +999,11 @@
         "API",
         "self-hosted"
       ],
-      "stars": 50745,
-      "forks": 4673,
+      "stars": 50877,
+      "forks": 4697,
       "language": "Go",
       "license": "MIT",
-      "pushed_at": "2026-12-08T01:12:49Z",
+      "pushed_at": "2026-12-14T18:28:55Z",
       "created_at": "2023-03-18T22:58:02Z",
       "archived": false,
       "description": "LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.",
@@ -931,9 +1032,14 @@
         {
           "date": "2026-12-08",
           "stars": 50745
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 50877
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:16.098Z",
       "rank_overall": 21,
       "rank_category": 6
     },
@@ -947,8 +1053,8 @@
         "CLI",
         "Git"
       ],
-      "stars": 50395,
-      "forks": 5167,
+      "stars": 50472,
+      "forks": 5180,
       "language": "Python",
       "license": "Apache-2.0",
       "pushed_at": "2026-05-22T14:02:20Z",
@@ -976,9 +1082,14 @@
         {
           "date": "2026-12-08",
           "stars": 50395
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 50472
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:08.137Z",
       "rank_overall": 22,
       "rank_category": 7
     },
@@ -992,8 +1103,8 @@
         "cluster",
         "distributed"
       ],
-      "stars": 48725,
-      "forks": 3646,
+      "stars": 48820,
+      "forks": 3652,
       "language": "Python",
       "license": "Apache-2.0",
       "pushed_at": "2026-11-06T22:00:57Z",
@@ -1007,9 +1118,14 @@
         {
           "date": "2026-12-08",
           "stars": 48725
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 48820
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:16.447Z",
       "rank_overall": 23,
       "rank_category": 7
     },
@@ -1023,11 +1139,11 @@
         "vector-db",
         "scale"
       ],
-      "stars": 46827,
-      "forks": 4360,
+      "stars": 46876,
+      "forks": 4373,
       "language": "Go",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T03:16:21Z",
+      "pushed_at": "2026-12-14T17:08:16Z",
       "created_at": "2019-09-16T06:43:43Z",
       "archived": false,
       "description": "Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search",
@@ -1057,9 +1173,14 @@
         {
           "date": "2026-12-08",
           "stars": 46827
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 46876
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:19.695Z",
       "rank_overall": 24,
       "rank_category": 5
     },
@@ -1073,8 +1194,8 @@
         "desktop",
         "UI"
       ],
-      "stars": 46509,
-      "forks": 3345,
+      "stars": 46665,
+      "forks": 3355,
       "language": "Rust",
       "license": "NOASSERTION",
       "pushed_at": "2026-11-23T07:01:13Z",
@@ -1097,9 +1218,14 @@
         {
           "date": "2026-12-08",
           "stars": 46509
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 46665
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:16.847Z",
       "rank_overall": 25,
       "rank_category": 8
     },
@@ -1113,11 +1239,11 @@
         "graph",
         "stateful"
       ],
-      "stars": 45972,
-      "forks": 7975,
+      "stars": 46321,
+      "forks": 8048,
       "language": "Python",
       "license": "MIT",
-      "pushed_at": "2026-12-08T00:40:53Z",
+      "pushed_at": "2026-12-14T16:51:36Z",
       "created_at": "2023-08-09T18:33:12Z",
       "archived": false,
       "description": "Build resilient agents.",
@@ -1147,9 +1273,14 @@
         {
           "date": "2026-12-08",
           "stars": 45972
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 46321
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:12.405Z",
       "rank_overall": 26,
       "rank_category": 6
     },
@@ -1163,11 +1294,11 @@
         "framework",
         "performance"
       ],
-      "stars": 43423,
-      "forks": 6406,
+      "stars": 43501,
+      "forks": 6452,
       "language": "Python",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-07T18:57:15Z",
+      "pushed_at": "2026-12-14T15:42:40Z",
       "created_at": "2022-05-04T15:23:02Z",
       "archived": false,
       "description": "The self-managing agent platform",
@@ -1184,9 +1315,14 @@
         {
           "date": "2026-12-08",
           "stars": 43423
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 43501
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:12.813Z",
       "rank_overall": 27,
       "rank_category": 7
     },
@@ -1200,11 +1336,11 @@
         "serving",
         "performance"
       ],
-      "stars": 39543,
-      "forks": 11277,
+      "stars": 39838,
+      "forks": 11541,
       "language": "Python",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T03:18:35Z",
+      "pushed_at": "2026-12-14T19:16:56Z",
       "created_at": "2024-01-08T04:15:52Z",
       "archived": false,
       "description": "SGLang is a high-performance serving framework for large language models and multimodal models.",
@@ -1234,9 +1370,14 @@
         {
           "date": "2026-12-08",
           "stars": 39543
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 39838
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:17.244Z",
       "rank_overall": 28,
       "rank_category": 9
     },
@@ -1250,11 +1391,11 @@
         "graph",
         "Microsoft"
       ],
-      "stars": 36957,
-      "forks": 3920,
+      "stars": 37066,
+      "forks": 3932,
       "language": "Python",
       "license": "MIT",
-      "pushed_at": "2026-12-07T07:49:32Z",
+      "pushed_at": "2026-12-14T17:08:38Z",
       "created_at": "2024-03-27T17:57:52Z",
       "archived": false,
       "description": "A modular graph-based Retrieval-Augmented Generation (RAG) system",
@@ -1273,9 +1414,14 @@
         {
           "date": "2026-12-08",
           "stars": 36957
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 37066
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:20.079Z",
       "rank_overall": 29,
       "rank_category": 6
     },
@@ -1289,11 +1435,11 @@
         "IDE",
         "self-hosted"
       ],
-      "stars": 36638,
-      "forks": 5611,
+      "stars": 36677,
+      "forks": 5636,
       "language": "TypeScript",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T00:01:42Z",
+      "pushed_at": "2026-12-09T10:05:43Z",
       "created_at": "2023-05-24T03:39:39Z",
       "archived": false,
       "description": "open-source coding agent",
@@ -1310,9 +1456,14 @@
         {
           "date": "2026-12-08",
           "stars": 36638
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 36677
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:08.588Z",
       "rank_overall": 30,
       "rank_category": 8
     },
@@ -1326,11 +1477,11 @@
         "vector-db",
         "Rust"
       ],
-      "stars": 35923,
-      "forks": 2890,
+      "stars": 36046,
+      "forks": 2916,
       "language": "Rust",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T03:13:51Z",
+      "pushed_at": "2026-12-14T19:02:01Z",
       "created_at": "2020-05-30T21:37:01Z",
       "archived": false,
       "description": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/",
@@ -1362,9 +1513,14 @@
         {
           "date": "2026-12-08",
           "stars": 35923
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 36046
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:20.500Z",
       "rank_overall": 31,
       "rank_category": 7
     },
@@ -1378,13 +1534,13 @@
         "completion",
         "self-hosted"
       ],
-      "stars": 33940,
-      "forks": 1805,
+      "stars": 33934,
+      "forks": 1804,
       "language": "Rust",
       "license": "NOASSERTION",
       "pushed_at": "2026-06-30T20:38:02Z",
       "created_at": "2023-03-16T09:18:01Z",
-      "archived": false,
+      "archived": true,
       "description": "Self-hosted AI coding assistant",
       "topics": [
         "ai",
@@ -1403,9 +1559,14 @@
         {
           "date": "2026-12-08",
           "stars": 33940
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 33934
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:08.957Z",
       "rank_overall": 32,
       "rank_category": 9
     },
@@ -1419,11 +1580,11 @@
         "CLI",
         "Qwen"
       ],
-      "stars": 31193,
-      "forks": 3615,
+      "stars": 31378,
+      "forks": 3639,
       "language": "TypeScript",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T03:18:09Z",
+      "pushed_at": "2026-12-14T19:06:54Z",
       "created_at": "2025-06-26T01:37:46Z",
       "archived": false,
       "description": "An open-source AI coding agent that lives in your terminal.",
@@ -1447,9 +1608,14 @@
         {
           "date": "2026-12-08",
           "stars": 31193
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 31378
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:09.441Z",
       "rank_overall": 33,
       "rank_category": 10
     },
@@ -1463,11 +1629,11 @@
         "SDK",
         "OpenAI"
       ],
-      "stars": 31083,
-      "forks": 5189,
+      "stars": 31244,
+      "forks": 5244,
       "language": "Python",
       "license": "MIT",
-      "pushed_at": "2026-12-08T03:18:36Z",
+      "pushed_at": "2026-12-14T19:19:10Z",
       "created_at": "2025-03-11T03:42:36Z",
       "archived": false,
       "description": "A lightweight, powerful framework for multi-agent workflows",
@@ -1486,9 +1652,14 @@
         {
           "date": "2026-12-08",
           "stars": 31083
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 31244
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:13.259Z",
       "rank_overall": 34,
       "rank_category": 8
     },
@@ -1502,11 +1673,11 @@
         "lightweight",
         "Hugging Face"
       ],
-      "stars": 30714,
-      "forks": 3308,
+      "stars": 30820,
+      "forks": 3341,
       "language": "Python",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-06T08:04:20Z",
+      "pushed_at": "2026-12-14T14:56:17Z",
       "created_at": "2024-12-05T11:28:04Z",
       "archived": false,
       "description": "🤗 smolagents: a barebones library for agents that think in code.",
@@ -1517,9 +1688,14 @@
         {
           "date": "2026-12-08",
           "stars": 30714
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 30820
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:13.655Z",
       "rank_overall": 35,
       "rank_category": 9
     },
@@ -1533,11 +1709,11 @@
         "vector-db",
         "lightweight"
       ],
-      "stars": 29847,
-      "forks": 2652,
+      "stars": 29882,
+      "forks": 2669,
       "language": "Rust",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-04T21:09:34Z",
+      "pushed_at": "2026-12-11T21:11:13Z",
       "created_at": "2022-10-05T17:58:44Z",
       "archived": false,
       "description": "Search infrastructure for AI",
@@ -1555,9 +1731,14 @@
         {
           "date": "2026-12-08",
           "stars": 29847
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 29882
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:20.846Z",
       "rank_overall": 36,
       "rank_category": 8
     },
@@ -1571,11 +1752,11 @@
         "framework",
         "search"
       ],
-      "stars": 27182,
-      "forks": 3549,
+      "stars": 27229,
+      "forks": 3587,
       "language": "Python",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T02:11:46Z",
+      "pushed_at": "2026-12-14T16:35:36Z",
       "created_at": "2019-11-14T09:05:28Z",
       "archived": false,
       "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.",
@@ -1607,9 +1788,14 @@
         {
           "date": "2026-12-08",
           "stars": 27182
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 27229
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:21.222Z",
       "rank_overall": 37,
       "rank_category": 9
     },
@@ -1623,11 +1809,11 @@
         "portable",
         "offline"
       ],
-      "stars": 26806,
-      "forks": 1687,
+      "stars": 26905,
+      "forks": 1676,
       "language": "C++",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-07T21:31:43Z",
+      "pushed_at": "2026-12-14T16:56:33Z",
       "created_at": "2023-09-10T21:12:32Z",
       "archived": false,
       "description": "Distribute and run LLMs with a single file.",
@@ -1648,9 +1834,14 @@
         {
           "date": "2026-12-08",
           "stars": 26806
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 26905
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:17.690Z",
       "rank_overall": 38,
       "rank_category": 10
     },
@@ -1664,11 +1855,11 @@
         "PostgreSQL",
         "vector"
       ],
-      "stars": 23957,
-      "forks": 1424,
+      "stars": 24023,
+      "forks": 1434,
       "language": "C",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-08T03:17:08Z",
+      "pushed_at": "2026-12-11T23:06:55Z",
       "created_at": "2021-04-20T21:13:52Z",
       "archived": false,
       "description": "Open-source vector similarity search for Postgres",
@@ -1682,9 +1873,14 @@
         {
           "date": "2026-12-08",
           "stars": 23957
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 24023
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:21.607Z",
       "rank_overall": 39,
       "rank_category": 10
     },
@@ -1698,11 +1894,11 @@
         "multi-agent",
         "Google"
       ],
-      "stars": 22593,
-      "forks": 4523,
+      "stars": 22660,
+      "forks": 4565,
       "language": "Python",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-08T03:00:57Z",
+      "pushed_at": "2026-12-14T19:13:43Z",
       "created_at": "2025-04-01T20:44:40Z",
       "archived": false,
       "description": "An open-source, code-first Python toolkit for building, evaluating, and deploying sophisticated AI agents with flexibility and control.",
@@ -1730,9 +1926,14 @@
         {
           "date": "2026-12-08",
           "stars": 22593
+        },
+        {
+          "date": "2026-12-14",
+          "stars": 22660
         }
       ],
       "stars_7d": null,
+      "fetched_at": "2026-12-14T19:19:11.549Z",
       "rank_overall": 40,
       "rank_category": 10
     }
